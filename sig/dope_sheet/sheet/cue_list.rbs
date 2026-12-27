@@ -9,7 +9,7 @@ module DopeSheet
       NONE: CueList
 
       # The list `cues`, or a list of the cues in an Array.
-      def self.of: (Array[Cue] | CueList | Rerun cues) -> (CueList | Rerun)
+      def self.of: (Array[Cue] | CueList | Rerun | Mix cues) -> (CueList | Rerun | Mix)
 
       # A list of `cues`, each put in its place in turn.
       def self.gather: (Array[Cue] cues) -> CueList
@@ -23,6 +23,10 @@ module DopeSheet
       # the order they were added.
       attr_reader cues: Array[Cue]
 
+      # Puts `cue` in its place among `row`, which is in order: after every cue that
+      # falls by its time.
+      def self.place: (Cue cue, Array[Cue] row) -> Array[Cue]
+
       # The list with `cue` in its place.
       def add: (Cue cue) -> CueList
 
@@ -31,8 +35,6 @@ module DopeSheet
 
       # The cues as `clock` gives them.
       def on: (Clock clock) -> Rerun
-
-      private def place: (Float time) -> Integer
     end
   end
 end

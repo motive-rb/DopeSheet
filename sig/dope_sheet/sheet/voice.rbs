@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Sheet
+    # Cues that are worked out for each range that's asked about, since a clock can
+    # give them without end.
+    module Voice : Clock::_Cued
+      # Every cue, in order. Raises ArgumentError when a clock that gives them may never
+      # stop.
+      def cues: () -> Array[Cue]
+
+      # These with `cue` too, after any of these that fall at its time.
+      def add: (Cue cue) -> Mix
+
+      # These as `clock` gives them.
+      def on: (Clock clock) -> Rerun
+    end
+  end
+end

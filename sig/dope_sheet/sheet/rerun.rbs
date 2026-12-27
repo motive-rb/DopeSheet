@@ -3,39 +3,25 @@
 
 module DopeSheet
   class Sheet
-    # The cues of a scene on a Clock, and those that were cued on the sheet after it
-    # was put there.
+    # The cues of a scene on a Clock.
     class Rerun < Data
-      # The cues of `scene` as `clock` gives them, and those in `added`, at the film's
-      # times.
-      def self.new: (scene: CueList | Rerun, clock: Clock, added: CueList) -> instance
+      include Voice
 
-      def initialize: (scene: CueList | Rerun, clock: Clock, added: CueList) -> void
+      # The cues of `scene` as `clock` gives them.
+      def self.new: (scene: Clock::_Cued, clock: Clock) -> instance
+
+      def initialize: (scene: Clock::_Cued, clock: Clock) -> void
 
       # The cues of the scene.
-      attr_reader scene: CueList | Rerun
+      attr_reader scene: Clock::_Cued
 
       # The clock that runs the scene.
       attr_reader clock: Clock
 
-      # The cues of the film.
-      attr_reader added: CueList
-
-      # Every cue, in order. Raises ArgumentError when the clock may never stop.
-      def cues: () -> Array[Cue]
-
       # The cues that come in `range`, in order.
       def cues_in: (Range[Float?] range) -> Array[Cue]
 
-      # These with `cue` too.
-      def add: (Cue cue) -> Rerun
-
-      # These as `clock` gives them.
-      def on: (Clock clock) -> Rerun
-
       private def played: (Range[Float?] range) -> Array[Cue]
-
-      private def passed: (Range[Float?] range) -> Array[Cue]
     end
   end
 end

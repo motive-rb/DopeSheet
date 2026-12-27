@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Sheet
+    # The cues of scenes, together with those that were cued on the sheet itself.
+    class Mix < Data
+      include Voice
+
+      # The cues of `scenes`, and those in `own`.
+      def self.new: (scenes: Array[Clock::_Cued], own: CueList) -> instance
+
+      def initialize: (scenes: Array[Clock::_Cued], own: CueList) -> void
+
+      # What gives the cues of each scene.
+      attr_reader scenes: Array[Clock::_Cued]
+
+      # The cues of the sheet itself.
+      attr_reader own: CueList
+
+      # The cues that come in `range`, in order: of cues at one time, those of the
+      # scenes first, one scene after another.
+      def cues_in: (Range[Float?] range) -> Array[Cue]
+    end
+  end
+end

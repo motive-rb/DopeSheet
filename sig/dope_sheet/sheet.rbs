@@ -43,7 +43,7 @@ module DopeSheet
     # A sheet with `parts`, `cues`, and `beat`: none unless given.
     def self.new: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue], ?beat: Beat?) -> instance
 
-    def initialize: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue] | CueList | Rerun, ?beat: Beat?) -> void
+    def initialize: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue] | CueList | Rerun | Mix, ?beat: Beat?) -> void
 
     # The parts, by name.
     attr_reader parts: Hash[Symbol, _Part]
@@ -55,7 +55,7 @@ module DopeSheet
     def cues: () -> Array[Cue]
 
     # Everything the sheet has been given to cue.
-    attr_reader cue_list: CueList | Rerun
+    attr_reader cue_list: CueList | Rerun | Mix
 
     # The sheet's beat, or `nil`. A sheet on a Clock has none.
     attr_reader beat: Beat?
