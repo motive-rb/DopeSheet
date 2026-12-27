@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-27
+
 ### Changed
 
 - **Breaking:** A move or a key that leaves after an amount was added with `DopeSheet::Track#move_by` arrives exactly at the number you give it, where it used to arrive that amount away from it. If you allowed for the amount in the numbers of later moves, give them the numbers you mean. If you stopped the track with `from` only to be rid of the amount, you don't need to. An amount still adds to the move that's under way when it starts, and stays added to that move.
@@ -68,7 +70,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.4.0
 [0.3.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.3.1
 [0.3.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.3.0
 [0.2.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.2.0
