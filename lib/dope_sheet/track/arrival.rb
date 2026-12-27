@@ -6,9 +6,15 @@
 module DopeSheet
   class Track
     class Arrival < Trip
-      def join(channel) = [self, *channel.trip(finish).onward(finish)].reduce(channel) { |longer, trip| longer.go(trip) }
+      def join(channel) = channel.trip(finish).by_way_of(self).reduce(channel) { |longer, trip| longer.go(trip) }
 
-      def onward(time) = over?(time) ? [] : [with(timing: timing.with(start: time))]
+      def by_way_of(stop) = [stop.on(self), *onward(stop.finish)]
+
+      def on(way) = leaving([start, way.start].max)
+
+      private def onward(time) = over?(time) ? [] : [leaving(time)]
+
+      private def leaving(time) = with(timing: timing.with(start: time))
     end
   end
 end

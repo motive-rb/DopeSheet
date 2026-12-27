@@ -63,6 +63,15 @@ class TrackTest < Minitest::Test
     assert_equal [850.0, 0.0], [leap.at(2.25)[:x], leap.at(2.75)[:x]]
   end
 
+  # x sets off for 10 when y was going to arrive, at 3.5, but then y is sent
+  # somewhere else, so when a key at 3.8 is added, the last arrival is at 3.
+  def test_a_key_on_the_way_to_a_later_one_arrives_whenever_that_way_began
+    track = Track.new.key(0.0, x: 0.0, y: 0.0).key(3.0, x: 3.0).move(3.0, over: 0.5, y: 1.0).key(6.0, x: 10.0).move(3.2, over: 1.0, y: 5.0)
+    stopping = track.key(3.8, x: 7.0)
+
+    assert_equal [3.0, 7.0, 10.0], [3.5, 3.8, 6.0].map { stopping.at(it)[:x] }
+  end
+
   def test_a_key_among_others_changes_nothing_before_its_move_leaves
     track = DEAL.key(1.25, y: 0.0).key(1.5, x: 300.0)
 

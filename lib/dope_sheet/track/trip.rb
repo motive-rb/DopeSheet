@@ -32,7 +32,7 @@ module DopeSheet
 
       def join(channel) = channel.go(self)
 
-      def onward(_time) = []
+      def by_way_of(stop) = [stop]
 
       private def progress(time) = timing.progress(time)
     end

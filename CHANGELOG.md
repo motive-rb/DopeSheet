@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A key that you add to a `DopeSheet::Track` on a channel's way to a later key arrives at the number you give it. It missed the number when the channel had set off for the later key at the time that another channel's move was going to arrive, and you had since sent that other channel somewhere else.
+
 ## [0.5.4] - 2026-12-27
 
 ### Fixed
