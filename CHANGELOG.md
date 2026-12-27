@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-27
+
 ### Fixed
 
 - `DopeSheet::Track` and `DopeSheet::Dial` count two times within a microsecond of each other as one, where times that round, such as `0.1 + 0.2` and `0.3`, used to count as different. A track had no numbers at the time of its first key, and a move that started there raised an `ArgumentError`. A cut came one frame late. An amount that started with a move was gone once the move arrived. Of two moves that started together, the one added first could win.
@@ -113,7 +115,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.5.3...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.5.4...HEAD
+[0.5.4]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.4
 [0.5.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.3
 [0.5.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.2
 [0.5.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.1
