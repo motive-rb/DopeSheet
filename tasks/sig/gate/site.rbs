@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # A build of the documentation site from the files of the working tree,
+  # committed or not, with the releases that the repository's tags name, as
+  # the site that the next commit would publish. It writes outside the
+  # repository.
+  class Site
+    # The environment that names who commits the working tree's files, since
+    # Git refuses to commit where nobody has set an identity, as in CI.
+    IDENTITY: Hash[String, String]
+
+    # The site of the repository at +root+, built by +command+, to which
+    # <tt>--output</tt> and a folder are added.
+    def initialize: (String root, ?command: Array[String]) -> void
+
+    # Builds the site, and returns whether the command succeeded. It prints its
+    # own output. Raises RuntimeError when Git can't check the files out.
+    def run: () -> bool
+
+    @root: String
+
+    @command: Array[String]
+
+    private def snapshot: (String folder) -> String
+
+    private def parent: () -> Array[String]
+
+    private def build: (String folder, String commit) -> bool
+
+    private def check_out: (String commit, String checkout) -> String
+
+    private def git: (Array[String] arguments, ?env: Hash[String, String]) -> String
+
+    private def capture: (Array[String] arguments, ?env: Hash[String, String]) -> String?
+  end
+end
