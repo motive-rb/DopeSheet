@@ -3,7 +3,17 @@
 
 # The tools that the gate and the gem need, pinned exactly. Run each command
 # through mise, as `mise x -- bundle exec rake`, and mise first installs the
-# versions this file lists.
+# versions this file lists, each checked by the SHA-256 that mise.lock has for
+# it. After you change a tool here, run `mise lock`, and commit mise.lock and
+# .mise/locks/ too.
+
+# mise installs only what mise.lock has.
+[tool_config]
+locked = true
+
+[settings]
+# The systems that `mise lock` writes a download and a SHA-256 for.
+lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "windows-arm64", "windows-x64"]
 
 # mise run installs the tools below before it runs a task, so setup is only what
 # is left: the gems that Gemfile.lock locks, for each of the two Rubies.
@@ -12,14 +22,14 @@ description = "Install the gems, after mise installs the tools"
 run = ["bundle install", "bundle exec rake oldest_ruby:setup"]
 
 [tools]
-# pre-commit and the REUSE tool run on Python, and mise installs the REUSE tool
-# with uv, so that nobody has to install pip or pipx first.
+# pre-commit and the REUSE tool run on Python, and mise installs both with uv,
+# so that nobody has to install pip or pipx first.
 python = "3.15.3"
 uv = "0.14.0"
 
 # pre-commit runs the gate before each commit (.pre-commit-config.yaml), in a
 # clone where someone has run `pre-commit install`.
-pre-commit = "4.7.0"
+"pipx:pre-commit" = "4.7.0"
 
 # The REUSE tool checks that every file states its copyright and license (rake
 # reuse:lint). It detects the encoding of each file with libmagic, and falls
@@ -27,68 +37,65 @@ pre-commit = "4.7.0"
 # there, as on Windows.
 "pipx:reuse" = { version = "6.3.0", extras = "charset-normalizer" }
 
-# ShellCheck lints the shell scripts under bin/ (rake shellcheck).
+# ShellCheck lints the shell scripts under bin/ and .githooks/ (rake
+# shellcheck).
 shellcheck = "0.12.0"
 
 # Alibi fails the gate at each place where a check is switched off that has
-# no alibi in .config/alibi/ (rake alibi). This is the recipe of its README,
-# with each archive pinned by the SHA-256 that GitHub records for it. With
-# strip_components and bin_path, mise puts the alibi program on PATH and leaves
-# the Ruby inside the build off it. Alibi has no build for Windows on ARM64, so
-# there mise installs the x64 build, which Windows 11 runs under x64 emulation.
+# no alibi in .config/alibi/ (rake alibi). This is the recipe of its README:
+# with strip_components and bin_path, mise puts the alibi program on PATH and
+# leaves the Ruby inside the build off it. setdef's other tools here come the
+# same way. A tool with no build for Windows on ARM64 gets the x64 build there,
+# which Windows 11 runs under x64 emulation.
 [tools."github:setdef/Alibi"]
 version = "0.5.3"
 strip_components = 1
 bin_path = "."
-platforms.macos-arm64 = { asset_pattern = "alibi-arm64-darwin.tar.gz", checksum = "sha256:7754f56bac4ffc2b21e7e7f82257cb6fb9840375eca6e0d4ccb4063efd75a381" }
-platforms.linux-x64 = { asset_pattern = "alibi-x86_64-linux.tar.gz", checksum = "sha256:79b3521519c55885b643175c548659150bbe0878878fdc23b214297a42ba3378" }
-platforms.linux-arm64 = { asset_pattern = "alibi-aarch64-linux.tar.gz", checksum = "sha256:61870cb4d7f06873ad865bed1d3e28c956e5b834f97b75e41b8310e87f1d34d0" }
-platforms.windows-x64 = { asset_pattern = "alibi-x64-mingw-ucrt.zip", checksum = "sha256:c769b3abdcd3c5048cc0c6eff8904874070a03b42d81660ffefdeacba98f3958" }
-platforms.windows-arm64 = { asset_pattern = "alibi-x64-mingw-ucrt.zip", checksum = "sha256:c769b3abdcd3c5048cc0c6eff8904874070a03b42d81660ffefdeacba98f3958" }
+platforms.macos-arm64.asset_pattern = "alibi-arm64-darwin.tar.gz"
+platforms.linux-x64.asset_pattern = "alibi-x86_64-linux.tar.gz"
+platforms.linux-arm64.asset_pattern = "alibi-aarch64-linux.tar.gz"
+platforms.windows-x64.asset_pattern = "alibi-x64-mingw-ucrt.zip"
+platforms.windows-arm64.asset_pattern = "alibi-x64-mingw-ucrt.zip"
 
 # CrossLint checks the rules that span files, such as every relative link in
-# the Markdown leading somewhere (rake crosslint, .config/crosslint/). Each
-# archive carries the Ruby that CrossLint runs on, which strip_components and
-# bin_path keep off PATH, and is pinned by the SHA-256 that the release's
-# SHA256SUMS lists. CrossLint has no build for ARM64 Linux or Windows, so
-# Windows on ARM64 gets the x64 build, which Windows 11 runs under x64
-# emulation.
+# the Markdown leading somewhere (rake crosslint, .config/crosslint/). It has no
+# build for Linux on ARM64.
 [tools."github:setdef/CrossLint"]
 version = "0.5.0"
+os = ["linux/x64", "macos", "windows"]
 strip_components = 1
 bin_path = "."
-platforms.macos-arm64 = { asset_pattern = "crosslint-0.5.0-macos-aarch64.tar.gz", checksum = "sha256:d684b33b3dcd7f6dafc20f18109a66db68b9962bb70d02074687b98f5f5deb3b" }
-platforms.linux-x64 = { asset_pattern = "crosslint-0.5.0-linux-x86_64.tar.gz", checksum = "sha256:2ab2df4b8b132ebd9f0253c5b0d1245b5307895e3a26eb10d4e086137ee55fcd" }
-platforms.windows-x64 = { asset_pattern = "crosslint-0.5.0-windows-x86_64.zip", checksum = "sha256:ca412d5cb574c46afdf3845e39119397c61d76dc2cd1fee00050948a4d40c923" }
-platforms.windows-arm64 = { asset_pattern = "crosslint-0.5.0-windows-x86_64.zip", checksum = "sha256:ca412d5cb574c46afdf3845e39119397c61d76dc2cd1fee00050948a4d40c923" }
+platforms.macos-arm64.asset_pattern = "crosslint-*-macos-aarch64.tar.gz"
+platforms.linux-x64.asset_pattern = "crosslint-*-linux-x86_64.tar.gz"
+platforms.windows-x64.asset_pattern = "crosslint-*-windows-x86_64.zip"
+platforms.windows-arm64.asset_pattern = "crosslint-*-windows-x86_64.zip"
 
 # Conveyance fails the gate at each doc comment in a package's lib/ that
-# belongs on its declaration in sig/ (rake conveyance, .config/conveyance/).
-# Its archive carries its Ruby, as CrossLint's does, and it has no build for
-# ARM64 Linux or Windows either.
+# belongs on its declaration in sig/ (rake conveyance, .config/conveyance/). It
+# has no build for Linux on ARM64.
 [tools."github:setdef/Conveyance"]
 version = "0.2.8"
+os = ["linux/x64", "macos", "windows"]
 strip_components = 1
 bin_path = "."
-platforms.macos-arm64 = { asset_pattern = "Conveyance-arm64-darwin.tar.gz", checksum = "sha256:f9cd85ada2189b7217487b5facee7f40b2f8aef1f6c98421836e6df4eda70900" }
-platforms.linux-x64 = { asset_pattern = "Conveyance-x86_64-linux.tar.gz", checksum = "sha256:50d9819caee567cd722c78c71812bcf559a0e59ed8f6f1fd0ad550a491012944" }
-platforms.windows-x64 = { asset_pattern = "Conveyance-x64-mingw-ucrt.zip", checksum = "sha256:8fd009d812aba3d5546208d42144dc602f5dfdf753569c6bb7d689faa0487629" }
-platforms.windows-arm64 = { asset_pattern = "Conveyance-x64-mingw-ucrt.zip", checksum = "sha256:8fd009d812aba3d5546208d42144dc602f5dfdf753569c6bb7d689faa0487629" }
+platforms.macos-arm64.asset_pattern = "Conveyance-arm64-darwin.tar.gz"
+platforms.linux-x64.asset_pattern = "Conveyance-x86_64-linux.tar.gz"
+platforms.windows-x64.asset_pattern = "Conveyance-x64-mingw-ucrt.zip"
+platforms.windows-arm64.asset_pattern = "Conveyance-x64-mingw-ucrt.zip"
 
 # Cutter's command line, whose lint fails the gate at a mistake in
 # .config/cutter.yml or CHANGELOG.md that Cutter's workflows would refuse
 # (rake cutter). Keep it the release that the workflows in .github/workflows/
-# pin, so that the gate checks by their rules. Windows on ARM64 gets the x64
-# build, as for Alibi.
+# pin, so that the gate checks by their rules.
 [tools."github:setdef/Cutter"]
 version = "2.12.0"
 strip_components = 1
 bin_path = "."
-platforms.macos-arm64 = { asset_pattern = "cutter-arm64-darwin.tar.gz", checksum = "sha256:c123b5e5289a86858fde60ff1df4a93baa3ac320506604575665cdd809560bb5" }
-platforms.linux-x64 = { asset_pattern = "cutter-x86_64-linux.tar.gz", checksum = "sha256:1717fb44a348076f2b326ff8b2a6f61429ae4dc486b01966e1d4c24bdbc8fa2f" }
-platforms.linux-arm64 = { asset_pattern = "cutter-aarch64-linux.tar.gz", checksum = "sha256:614701864149936145c4bc5f415d86c54ed68c23eaea00af03346fd628f133d4" }
-platforms.windows-x64 = { asset_pattern = "cutter-x64-mingw-ucrt.zip", checksum = "sha256:29563768e83e4fccaddf85a68fc2c6347c2bd049a2530c87b4b595d04a42af1b" }
-platforms.windows-arm64 = { asset_pattern = "cutter-x64-mingw-ucrt.zip", checksum = "sha256:29563768e83e4fccaddf85a68fc2c6347c2bd049a2530c87b4b595d04a42af1b" }
+platforms.macos-arm64.asset_pattern = "cutter-arm64-darwin.tar.gz"
+platforms.linux-x64.asset_pattern = "cutter-x86_64-linux.tar.gz"
+platforms.linux-arm64.asset_pattern = "cutter-aarch64-linux.tar.gz"
+platforms.windows-x64.asset_pattern = "cutter-x64-mingw-ucrt.zip"
+platforms.windows-arm64.asset_pattern = "cutter-x64-mingw-ucrt.zip"
 
 # RDoculous builds the documentation site, as GitHub Pages serves it, and
 # fails the gate where it would stop the build (rake site,
@@ -98,26 +105,24 @@ platforms.windows-arm64 = { asset_pattern = "cutter-x64-mingw-ucrt.zip", checksu
 version = "0.12.2"
 strip_components = 1
 bin_path = "."
-platforms.macos-arm64 = { asset_pattern = "rdoculous-arm64-darwin.tar.gz", checksum = "sha256:375ba584000a2110f986dd73d80e69bfd22d6ee503766538dd3f87ff5d1600ac" }
-platforms.linux-x64 = { asset_pattern = "rdoculous-x86_64-linux.tar.gz", checksum = "sha256:dcb31a2bb4529570c0aaaa6989a690557172a67a04b499f6ee7e0b67ec3df655" }
-platforms.linux-arm64 = { asset_pattern = "rdoculous-aarch64-linux.tar.gz", checksum = "sha256:7113136edcacd0b982c7af8a4d87f08d7a931974ea664b1cac47399886919197" }
-platforms.windows-x64 = { asset_pattern = "rdoculous-x64-mingw-ucrt.zip", checksum = "sha256:8b2046e5bd4f9b3182c8b7ddfe470c07db1053023f5e694973079b89de9093dc" }
-platforms.windows-arm64 = { asset_pattern = "rdoculous-aarch64-mingw-ucrt.zip", checksum = "sha256:7ba7c3953dcac0504e01f9b84cd13b3b2294b6df2d4fbe0a85067665e85b8095" }
+platforms.macos-arm64.asset_pattern = "rdoculous-arm64-darwin.tar.gz"
+platforms.linux-x64.asset_pattern = "rdoculous-x86_64-linux.tar.gz"
+platforms.linux-arm64.asset_pattern = "rdoculous-aarch64-linux.tar.gz"
+platforms.windows-x64.asset_pattern = "rdoculous-x64-mingw-ucrt.zip"
+platforms.windows-arm64.asset_pattern = "rdoculous-aarch64-mingw-ucrt.zip"
 
 # Ruby 4.1.0, which the gate and the gem's users' newest tools run on:
-# Outfit's build of it, from the newest release of outfit-rb/builds, by the
-# URL and SHA-256 that the release's SHA256SUMS lists. Move the pin with each
-# release there. The version is the release's, since mise installs each
-# version of a tool into one folder that every project on the computer
-# shares, and each release builds Ruby anew. mise puts the archive's bin
-# folder on PATH.
+# Outfit's build of it, from the newest release of outfit-rb/builds. The version
+# is the release's, since mise installs each version of a tool into one folder
+# that every project on the computer shares, and each release builds Ruby anew.
+# mise puts the archive's bin folder on PATH.
 [tools."http:outfit-ruby"]
 version = "1.1.0"
-platforms.macos-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.macos.tar.gz", checksum = "sha256:c8001df4157af45b84954428d533d5b378e356d44abf433c3c42d6aa925c6412" }
-platforms.linux-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.x86_64_linux.tar.gz", checksum = "sha256:ec4e82abd81f6c62d3bbbfb6dc1308a7cc233b163b6a6f0aea7ed47f4ba2352d" }
-platforms.linux-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.arm64_linux.tar.gz", checksum = "sha256:35bda3f75083a5e970b054902f569b06dbcfd6979e850b3dcdbf8df33d348704" }
-platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.x86_64_windows.tar.gz", checksum = "sha256:cee1fcbfbd11ac63774e150b8d47f8bfd7287e13e6d337a95fc7f578095fa400" }
-platforms.windows-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.arm64_windows.tar.gz", checksum = "sha256:a110a2645727f6cd8791d1ac5199155fdfa583a59bf409ef15f09248e71599b5" }
+platforms.macos-arm64.url = "https://github.com/outfit-rb/builds/releases/download/v{{version}}/ruby-4.1.0.macos.tar.gz"
+platforms.linux-x64.url = "https://github.com/outfit-rb/builds/releases/download/v{{version}}/ruby-4.1.0.x86_64_linux.tar.gz"
+platforms.linux-arm64.url = "https://github.com/outfit-rb/builds/releases/download/v{{version}}/ruby-4.1.0.arm64_linux.tar.gz"
+platforms.windows-x64.url = "https://github.com/outfit-rb/builds/releases/download/v{{version}}/ruby-4.1.0.x86_64_windows.tar.gz"
+platforms.windows-arm64.url = "https://github.com/outfit-rb/builds/releases/download/v{{version}}/ruby-4.1.0.arm64_windows.tar.gz"
 
 # Ruby 4.0, the oldest that the gemspec allows, at its newest release, for the
 # tests of the gem (rake oldest_ruby:test). It comes after outfit-ruby, whose
