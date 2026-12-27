@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-27
+
 ### Added
 
 - `DopeSheet::Track#move` starts a move at the time you give it, for as long as you say, so moves in different channels can overlap. A move that starts while another is moving the same channel takes over from it, at the speed the channel has.
@@ -55,7 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.3.0
 [0.2.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.2.0
 [0.1.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.1.1
 [0.1.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.1.0
