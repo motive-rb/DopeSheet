@@ -23,6 +23,9 @@ module Gate
     # name, or else the name of the folder, as in <tt>rake test:tasks</tt>.
     def name: () -> String
 
+    # Whether the package is the gem, at the repository's root.
+    def gem?: () -> bool
+
     # The folder of the package's code, relative to #root.
     def lib: () -> String
 

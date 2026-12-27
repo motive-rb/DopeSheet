@@ -9,6 +9,8 @@ module Gate
 
     def name = File.basename(gemspec || path, ".gemspec")
 
+    def gem? = path == "."
+
     def lib = folder("lib")
 
     def sig = folder("sig")

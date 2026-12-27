@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # The oldest Ruby that the gemspec allows, which mise installs beside the
+  # Ruby that runs the gate (mise.toml).
+  class OldestRuby
+    # The Ruby in the folder +bin+.
+    def initialize: (?String bin) -> void
+
+    # Runs that Ruby with +arguments+, such as <tt>-S bundle install</tt>,
+    # and returns whether it succeeded. It prints its own output.
+    def run: (Array[String] arguments) -> bool
+
+    @bin: String
+  end
+end

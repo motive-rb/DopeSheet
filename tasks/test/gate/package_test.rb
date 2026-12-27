@@ -16,6 +16,8 @@ class PackageTest < Minitest::Test
     assert_equal "dope_sheet", gem(root).name
   end
 
+  def test_only_the_package_at_the_root_is_the_gem = assert_equal [false, true], Gate::Package.all(".").map(&:gem?)
+
   def test_the_tooling_is_named_for_its_folder = assert_equal "tasks", Gate::Package.new(root: ".", path: "tasks").name
 
   def test_the_gem_keeps_code_signatures_and_tests_in_folders_at_the_root

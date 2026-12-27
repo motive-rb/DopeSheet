@@ -74,31 +74,6 @@ jobs:
       - name: Run the gate
         run: mise x -- bundle exec rake
 
-  # The gem's tests on Ruby 4.0, the oldest the gemspec allows, since the gate
-  # runs on the Ruby that mise.toml pins. MISE_ENABLE_TOOLS leaves out the
-  # tools of mise.toml, that Ruby included.
-  oldest-ruby:
-    name: Tests on Ruby 4.0
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    env:
-      MISE_ENABLE_TOOLS: ruby
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
-        with:
-          version: 2026.12.20
-          install: false
-
-      - name: Install the bundle
-        run: mise x ruby@4.0.10 -- bundle install
-
-      - name: Run the gem's tests
-        run: mise x ruby@4.0.10 -- bundle exec rake test:dope_sheet
-
   # The gem a release publishes. Cutter writes the version into
   # dope_sheet.gemspec before it releases (.config/cutter.yml), so the gem
   # built from a commit that Cutter releases states the release's version.
@@ -141,7 +116,7 @@ jobs:
   # and version tags may use.
   release:
     name: Release
-    needs: [version, gate, oldest-ruby, package]
+    needs: [version, gate, package]
     if: ${{ !cancelled() }}
     uses: setdef/Cutter/.github/workflows/release.yml@245f05b4c758a70689a83c9ce91db830f723fba7 # v2.11.0
     permissions:
