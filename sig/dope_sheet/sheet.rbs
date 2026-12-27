@@ -2,37 +2,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  # A moment that something should mark, such as a sound or a burst of
-  # dust: when it falls, its #name, and #details, plain values for
-  # whatever marks it, such as where it falls or how high it sounds.
-  class Cue < Data
-    OTHER: Hash[Symbol, Symbol]
-
-    # A cue at `time` named `name`, with `details`, none unless given, and
-    # `direction`, which is `:forward` unless given.
-    def self.new: (time: Float, name: Symbol, ?details: Hash[Symbol, untyped], ?direction: Symbol) -> instance
-
-    def initialize: (time: Float, name: Symbol, ?details: Hash[Symbol, untyped], ?direction: Symbol) -> void
-
-    # When the cue falls.
-    attr_reader time: Float
-
-    # What the cue marks.
-    attr_reader name: Symbol
-
-    # Plain values for whatever marks the cue.
-    attr_reader details: Hash[Symbol, untyped]
-
-    # Which way time was running when the cue came: `:forward`, or `:backward` when
-    # a Clock was running the scene backward, so that its sound can be played
-    # backward too.
-    attr_reader direction: Symbol
-
-    # The cue as a clock gives it, at `time` in the film. When time goes `way` -1, it
-    # runs in the other direction.
-    def replayed: (Float time, Integer way) -> Cue
-  end
-
   # A dope sheet: the parts of a scene by name, the cues, in order of time,
   # and its beat, if it has one. Ask it where every part is at a time, and
   # which cues fall in a span. A sheet is a value: putting a part or a cue

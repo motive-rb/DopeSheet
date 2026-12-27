@@ -4,15 +4,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  class Cue < Data.define(:time, :name, :details, :direction)
-    OTHER = { forward: :backward, backward: :forward }.freeze
-    private_constant :OTHER
-
-    def initialize(time:, name:, details: {}, direction: :forward) = super
-
-    def replayed(time, way) = with(time:, direction: way.negative? ? OTHER.fetch(direction) : direction)
-  end
-
   class Sheet < Data.define(:parts, :cues, :beat)
     include Part
 
