@@ -44,8 +44,8 @@ platforms.linux-arm64.asset_pattern = "cutter-aarch64-linux.tar.gz"
 platforms.windows-x64.asset_pattern = "cutter-x64-mingw-ucrt.zip"
 platforms.windows-arm64.asset_pattern = "cutter-x64-mingw-ucrt.zip"
 
-# The gem's tests need only the gems outside the check group, several of which
-# compile.
+# The gem's tests don't need the bundle's check group, and several gems of that
+# group compile.
 [tasks.oldest_ruby]
 description = "Run the gem's tests on the oldest Ruby that the gemspec allows"
 tools.ruby = "4.0.10"
