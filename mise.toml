@@ -90,11 +90,6 @@ platforms.windows-x64.asset_pattern = "pym-*-x64-mingw-ucrt.gem"
 platforms.windows-arm64.asset_pattern = "pym-*-aarch64-mingw-ucrt.gem"
 
 [tools]
-# pre-commit and the REUSE tool run on Python, and mise installs both with uv,
-# so that nobody has to install pip or pipx first.
-python = "3.15.3"
-uv = "0.14.0"
-
 # pre-commit runs the gate before each commit (.pre-commit-config.yaml), in a
 # clone where someone has run `pre-commit install`.
 "pipx:pre-commit" = "4.7.0"
@@ -104,6 +99,14 @@ uv = "0.14.0"
 # back to charset-normalizer, which the extra installs, when libmagic isn't
 # there, as on Windows.
 "pipx:reuse" = { version = "6.3.0", extras = "charset-normalizer" }
+
+# pre-commit and the REUSE tool run on Python, and mise installs both with uv,
+# so that nobody has to install pip or pipx first. Python comes after them,
+# since mise puts the tools on PATH in this order, and every project on the
+# computer shares this Python, into which one may have installed another
+# release of either.
+python = "3.15.3"
+uv = "0.14.0"
 
 # ShellCheck lints the shell scripts under bin/ and .githooks/ (rake
 # shellcheck).
