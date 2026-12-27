@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # What a clock sees of a part through one window: its numbers at 17 times, and
+    # the smooth curve through them.
+    class Look < Data
+      PLACES: Array[Float]
+
+      WEIGHTS: Array[Array[Float]]
+
+      # A look at `part` through `window`.
+      def self.at: (_Part part, Window window) -> Look
+
+      # The look at `part` through `window` that found `points`.
+      def self.through: (Array[Point] points, part: _Part, window: Window) -> Look
+
+      # The look at `part` through `window` that found `points`, through which the
+      # curve `series` runs.
+      def self.new: (part: _Part, window: Window, points: Array[Point], series: Series) -> instance
+
+      def initialize: (part: _Part, window: Window, points: Array[Point], series: Series) -> void
+
+      # What the clock looked at.
+      attr_reader part: _Part
+
+      # What the clock looked through.
+      attr_reader window: Window
+
+      # The numbers that it found, in order of time.
+      attr_reader points: Array[Point]
+
+      # The curve through them, rounding and all.
+      attr_reader series: Series
+
+      # The curve through the numbers, without what's only rounding.
+      def curve: () -> Curve
+
+      # Whether the curve follows the part all the way. It doesn't where the part turns
+      # a corner or jumps.
+      def close?: () -> bool
+
+      # What looks closer at the part.
+      def closer: () -> Closer
+
+      private def self.terms: (Array[Float] numbers) -> Array[Float]
+
+      private def lens: () -> Lens
+
+      private def clear: () -> Series
+
+      private def height: () -> Float
+    end
+  end
+end

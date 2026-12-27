@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # What a part's numbers say about the scene's time.
+    interface _Teller
+      # What the scene's time does where `look` found those numbers.
+      def stretch: (Look look) -> (Stretch | Steady)
+    end
+
+    # How the scene's time runs through the film, worked out window by window as
+    # it's asked for, and remembered.
+    class Reel
+      @part: _Part
+
+      @teller: _Teller
+
+      @corners: _Corners
+
+      @stretches: Hash[Integer, Array[Stretch | Steady]]
+
+      # How time runs when `part` tells it, as `teller` reads the numbers. Raises
+      # TypeError for a part that doesn't answer a number.
+      def self.new: (_Part part, _Teller teller) -> instance
+
+      def initialize: (_Part part, _Teller teller) -> void
+
+      # How much of the scene's time goes by from `from` to `to`.
+      def elapsed: (Float from, Float to) -> Float
+
+      # The number of the window that `time` is in.
+      def index: (Float time) -> Integer
+
+      # The window numbered `index`.
+      def window: (Integer index) -> Window
+
+      private def indexes: (*Float times) -> Range[Integer]
+
+      private def gone: (Integer index, Float from, Float to) -> Float
+
+      private def stretches: (Integer index) -> Array[Stretch | Steady]
+    end
+  end
+end

@@ -17,6 +17,8 @@ module DopeSheet
   # A dial is a value: turning it answers a new dial and leaves the old one as it
   # was.
   class Dial < Data
+    include Cornered
+
     # A dial set to `setting` since before any time, whose turns move along `ease`,
     # an Ease curve, which is `:linear` unless given.
     def self.steady: (Float setting, ?ease: Ease::curve) -> Dial
@@ -55,5 +57,9 @@ module DopeSheet
 
     # Where the dial is before its first turn.
     def setting: () -> Float
+
+    # When the dial can turn a corner, for a Clock: when each turn starts, is halfway,
+    # and ends.
+    def corners: () -> Array[Float]
   end
 end

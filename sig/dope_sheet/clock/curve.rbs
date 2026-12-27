@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # A Series seen through a Lens: a smooth curve over the film's time, in seconds.
+    class Curve < Data
+      # The curve `series`, over the time that `lens` reaches.
+      def self.new: (lens: Lens, series: Series) -> instance
+
+      def initialize: (lens: Lens, series: Series) -> void
+
+      # What turns a time into a place on the curve.
+      attr_reader lens: Lens
+
+      # The curve by place.
+      attr_reader series: Series
+
+      # Where the curve is at `time`.
+      def at: (Float time) -> Float
+
+      # Whether the curve is as high at every time.
+      def steady?: () -> bool
+
+      # Where the curve is when it's steady.
+      def level: () -> Float
+
+      # How fast the curve rises at each time, in a second.
+      def slope: () -> Curve
+
+      # A curve that rises as fast at each time as this one is high.
+      def integral: () -> Curve
+    end
+  end
+end

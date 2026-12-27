@@ -20,6 +20,9 @@ module DopeSheet
       # When the trip arrives.
       def finish: () -> Float
 
+      # When the number can turn a corner on this leg.
+      def corners: () -> Array[Float]
+
       # The leg with `nudge` added too.
       def nudged: (Nudge nudge) -> Leg
 

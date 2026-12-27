@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # How steep the curve with #terms is at each place, as the terms of another
+    # Series.
+    class Slopes < Data
+      # The slopes of the curve with `terms`.
+      def self.new: (terms: Array[Float]) -> instance
+
+      def initialize: (terms: Array[Float]) -> void
+
+      # The terms of the curve.
+      attr_reader terms: Array[Float]
+
+      # The terms of its slope.
+      def to_a: () -> Array[Float]
+
+      private def every_other: (Integer index) -> Float
+
+      private def steeps: () -> Array[Float]
+    end
+
+    # How much is under the curve with #terms up to each place, as the terms of
+    # another Series.
+    class Areas < Data
+      # The areas under the curve with `terms`.
+      def self.new: (terms: Array[Float]) -> instance
+
+      def initialize: (terms: Array[Float]) -> void
+
+      # The terms of the curve.
+      attr_reader terms: Array[Float]
+
+      # The terms of a curve that rises from one place to another by the area between
+      # them.
+      def to_a: () -> Array[Float]
+
+      private def drops: () -> Array[Float]
+
+      private def after_next: () -> Array[Float]
+    end
+  end
+end

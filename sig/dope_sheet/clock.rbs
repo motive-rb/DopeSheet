@@ -1,0 +1,89 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  # What time it is in a scene, at any time in the film. With a clock, someone can
+  # slow a scene down, stop it, run it backward, or cut between moments of it.
+  #
+  # Tell a clock how fast time runs, with any part that answers a number, such as a
+  # Dial. At 1.0 the scene runs at full speed, at 0.0 it stands still, and at -1.0
+  # it runs backward:
+  #
+  #     ramp = DopeSheet::Clock.new(speed: DopeSheet::Dial.steady(1.0).turn(0.1, at: 4.0, over: 0.5))
+  #     ramp.at(4.0)                # => 4.0
+  #     ramp.at(6.0)                # => 4.425
+  #
+  # Or tell it what time it is, with any part whose number is the scene's time,
+  # such as one channel of a Track. This scene plays for 5 seconds, cuts back to its
+  # second 2, and plays on from there:
+  #
+  #     replays = DopeSheet::Track.new
+  #       .key(0.0, time: 0.0)
+  #       .key(5.0, time: 5.0)
+  #       .move(5.0, over: 0.0, time: 2.0)
+  #       .key(8.0, time: 5.0)
+  #     replay = DopeSheet::Clock.new(time: replays[:time])
+  #     replay.at(5.0)              # => 2.0
+  #
+  # Ask the scene about the time that the clock answers:
+  #
+  #     scene.at(ramp.at(6.0))      # where everything is, in slow motion
+  #
+  # A clock is a value, though it remembers what it has worked out.
+  class Clock < Data
+    @told: Speed | Hand
+
+    # A clock that `speed` tells how fast time runs, or that `time` tells what time
+    # it is. A clock that's told its speed is at 0 in the scene when the film is at
+    # 0, and it runs before that too.
+    #
+    # Raises ArgumentError unless it's given one of the two. Raises TypeError for a
+    # part that answers anything but a number, such as a whole Track.
+    def self.new: (?speed: _Part?, ?time: _Part?) -> instance
+
+    def initialize: (?speed: _Part?, ?time: _Part?) -> void
+
+    # What tells the clock how fast time runs, or `nil`.
+    attr_reader speed: _Part?
+
+    # What tells the clock what time it is, or `nil`.
+    attr_reader time: _Part?
+
+    # What time it is in the scene at `time` in the film.
+    #
+    # A clock that's told its speed adds up everything between 0 and `time` the
+    # first time you ask, and remembers it after that. In a game that turns the speed
+    # for hours, and makes another clock at each turn, that's more to add up every
+    # time. There, add up `elapsed` from one frame to the next instead: it takes no
+    # longer after thousands of turns.
+    def at: (Float time) -> Float
+
+    # How much of the scene's time goes by between `from` and `to` in the film. It's
+    # negative when time runs backward, and when `to` comes before `from`:
+    #
+    #     ramp.elapsed(4.5, 14.5)     # => 1.0
+    #     ramp.elapsed(14.5, 4.5)     # => -1.0
+    #
+    # What a jump passes over doesn't go by. In the 2 seconds around the cut of a
+    # replay, 2 seconds of the scene go by, though its time at the end of them is
+    # earlier than at the start:
+    #
+    #     replay.elapsed(4.0, 6.0)    # => 2.0
+    #
+    # The answer is exact, but for how a Float rounds, along every curve that Ease
+    # has, whatever takes over from what. For a curve or a part of yours, it's
+    # within a microsecond, corners and jumps included, once the clock has seen
+    # them. The clock looks at a curve of yours at least 32 times in each move, and
+    # at a part of yours at least 64 times a second, and it looks closer wherever
+    # what it sees isn't smooth. So it can miss what comes and goes between two
+    # looks: a dip that's shorter than a twentieth of the move, or than a fortieth of
+    # a second.
+    def elapsed: (Float from, Float to) -> Float
+
+    # What the clock is told, for Marshal, which can't save what it remembers.
+    def marshal_dump: () -> Hash[Symbol, _Part?]
+
+    # The clock that's told what `told` says, for Marshal.
+    def marshal_load: (Hash[Symbol, _Part?] told) -> void
+  end
+end

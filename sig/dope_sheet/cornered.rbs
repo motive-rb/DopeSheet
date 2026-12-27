@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  # Something that moves smoothly but for a few corners, and can say when they are.
+  interface _Cornered
+    # The times between which the number moves along one smooth curve, in any order.
+    # Before the first and after the last, it stays where it is.
+    def corners: () -> Array[Float]
+  end
+
+  # A part that answers one number and can say when its corners are, so that a Clock can add up
+  # how far it goes without searching for them.
+  module Cornered : _Cornered
+  end
+end

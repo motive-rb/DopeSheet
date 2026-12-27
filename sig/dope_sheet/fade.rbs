@@ -7,6 +7,8 @@ module DopeSheet
   # over #fade_in seconds from #start, and falls over #fade_out seconds
   # to #finish, steadily.
   class Fade < Data
+    include Cornered
+
     # A fade from `start` to `finish`, which is never unless given, over
     # `fade_in` and `fade_out` seconds, which are 0 unless given: a cut,
     # which shows from `start` and is gone at `finish`.
@@ -32,6 +34,10 @@ module DopeSheet
     # before #finish, as a share of its fade. A cut comes, and a fade is over,
     # from a microsecond before its time.
     def at: (Float time) -> Float
+
+    # When the fade can turn a corner, for a Clock: when it starts to rise or fall,
+    # and when it stops.
+    def corners: () -> Array[Float]
 
     private def rise: () -> In
 

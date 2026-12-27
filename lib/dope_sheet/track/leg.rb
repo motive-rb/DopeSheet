@@ -10,6 +10,8 @@ module DopeSheet
 
       def finish = trip.finish
 
+      def corners = [trip, trip.origin, nudges].flat_map(&:corners)
+
       def nudged(nudge) = with(nudges: nudges.add(nudge))
 
       def at(time) = nudges.at(time, trip.at(time))

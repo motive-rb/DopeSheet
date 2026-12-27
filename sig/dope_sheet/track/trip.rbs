@@ -55,6 +55,9 @@ module DopeSheet
       # still being added when this trip left.
       def landed: (Float time) -> Float
 
+      # When the number can turn a corner on this trip, wherever it left from.
+      def corners: () -> Array[Float]
+
       # What the channel does once it's on this trip instead of `leg`.
       def after: (Leg leg) -> Leg
 

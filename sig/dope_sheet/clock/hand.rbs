@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # How the scene's time runs when a part tells what it is, as the hand of a clock
+    # does.
+    class Hand
+      @part: _Part
+
+      @reel: Reel
+
+      # What the scene's time does where `look` found what it is.
+      def self.stretch: (Look look) -> (Stretch | Steady)
+
+      # Time that is what `part` says.
+      def self.new: (_Part part) -> instance
+
+      def initialize: (_Part part) -> void
+
+      # How much of the scene's time goes by from `from` to `to`.
+      def elapsed: (Float from, Float to) -> Float
+
+      # The scene's time at `time` in the film: what the part answers.
+      def at: (Float time) -> Float
+    end
+  end
+end

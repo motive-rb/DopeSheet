@@ -8,6 +8,8 @@ module DopeSheet
     class Rest < Data.define(:to)
       def at(_time) = to
 
+      def corners = []
+
       def going(_time) = Nudges::NONE
     end
   end

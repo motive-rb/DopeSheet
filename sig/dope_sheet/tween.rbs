@@ -6,6 +6,8 @@ module DopeSheet
   # along the easing curve #ease. A tween is a description, not a clock: ask
   # it where the number is at a time.
   class Tween < Data
+    include Cornered
+
     # A tween from `from` to `to` over `duration` seconds from `start`, which
     # is 0 unless given, along `ease` (an Ease curve), which is
     # `:linear` unless given.
@@ -33,6 +35,10 @@ module DopeSheet
     # plus the whole distance moved, which can differ from #to in the last bit
     # of a Float.
     def at: (Float time) -> Float
+
+    # When the number can turn a corner, for a Clock: when the tween starts, is
+    # halfway, and ends.
+    def corners: () -> Array[Float]
 
     private def eased: (Float time) -> Float
 

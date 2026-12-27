@@ -12,6 +12,8 @@ module DopeSheet
 
       def landed(time) = nudges.map { it.landed(time) }
 
+      def corners = nudges.flat_map(&:corners)
+
       def +(other) = with(nudges: nudges + other.nudges)
 
       def scaled(share) = with(nudges: nudges.map { it.scaled(share) })

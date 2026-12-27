@@ -7,6 +7,8 @@ module DopeSheet
     # take it, and the amounts added to those. It's a part, so it can go wherever a
     # part can go. Track#[] answers one, and a Dial turns one.
     class Channel < Data
+      include Cornered
+
       # A channel that does what's in `plan`.
       def self.new: (plan: Plan) -> instance
 
@@ -32,6 +34,10 @@ module DopeSheet
       # When the channel last arrived, or an amount had last been added, as of
       # `time`.
       def landed: (Float time) -> Float
+
+      # When the channel's number can turn a corner, for a Clock: when each move and
+      # each amount starts, is halfway, and ends.
+      def corners: () -> Array[Float]
 
       # The channel with `trip`, of any kind, too.
       def add: (Trip trip) -> Channel

@@ -5,6 +5,8 @@
 
 module DopeSheet
   class Fade < Data.define(:start, :finish, :fade_in, :fade_out)
+    include Cornered
+
     class In < Data.define(:start, :length)
       def at(time) = Moment.come?(start + length, time) ? 1.0 : share(time)
 
@@ -20,6 +22,8 @@ module DopeSheet
     def initialize(start:, finish: Float::INFINITY, fade_in: 0.0, fade_out: 0.0) = super
 
     def at(time) = [rise.at(time), fall.at(time)].min
+
+    def corners = [start, start + fade_in, finish - fade_out, finish]
 
     private def rise = In.new(start, fade_in)
 

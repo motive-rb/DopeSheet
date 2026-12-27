@@ -24,6 +24,8 @@ module DopeSheet
 
       def landed(time) = over?(time) ? finish : since
 
+      def corners = timing.corners
+
       def after(leg) = Leg.new(trip: with(origin: origin_after(leg), since: leg.landed(start)))
 
       def going(time) = origin.going(time).scaled(move.kept(progress(time)))

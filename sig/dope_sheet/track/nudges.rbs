@@ -25,6 +25,9 @@ module DopeSheet
       # infinity for the others.
       def landed: (Float time) -> Array[Float]
 
+      # When what's added can turn a corner.
+      def corners: () -> Array[Float]
+
       # These and those in `other`.
       def +: (Nudges other) -> Nudges
 

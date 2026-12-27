@@ -6,6 +6,8 @@
 module DopeSheet
   class Track
     class Channel < Data.define(:plan)
+      include Cornered
+
       def self.opening(trip) = new(plan: Plan.of(trip))
 
       def self.steady(number) = opening(Hold.from(-Float::INFINITY, number))
@@ -15,6 +17,8 @@ module DopeSheet
       def trip(time) = plan.latest(time).trip
 
       def landed(time) = plan.latest(time).landed(time)
+
+      def corners = plan.entries.flat_map { it.leg.corners }
 
       def add(trip) = trip.join(self)
 

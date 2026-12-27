@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # What cuts a film into windows, numbered in order of time.
+    interface _Corners
+      # The number of the window that `time` is in.
+      def index: (Float time) -> Integer
+
+      # The window numbered `index`.
+      def window: (Integer index) -> Window
+    end
+
+    # The corners of a part that can say when they are, and 0, from which a clock counts.
+    class Corners < Data
+      EARLY: Float
+
+      FOREVER: Float
+
+      TICK: Float
+
+      # The corners of `part`, or Ticks when it can't say.
+      def self.of: (_Part part) -> _Corners
+
+      # Corners at 0 and at `times`.
+      def self.at: (Array[Float] times) -> Corners
+
+      # Corners at `times`, in order, from before any film to after it.
+      def self.new: (times: Array[Float]) -> instance
+
+      def initialize: (times: Array[Float]) -> void
+
+      # When the corners are.
+      attr_reader times: Array[Float]
+
+      # The number of the window that `time` is in. A window starts at its corner.
+      def index: (Float time) -> Integer
+
+      # The window numbered `index`, from one corner to the next. The first is 1.
+      def window: (Integer index) -> Window
+    end
+
+    # What stands in for the corners of a part that can't say when they are: the
+    # ticks of a clock.
+    class Ticks < Data
+      # Ticks every `length` seconds.
+      def self.new: (length: Float) -> instance
+
+      def initialize: (length: Float) -> void
+
+      # The seconds from one tick to the next.
+      attr_reader length: Float
+
+      # The number of the window that `time` is in. The one from 0 is numbered 0.
+      def index: (Float time) -> Integer
+
+      # The window numbered `index`, from one tick to the next.
+      def window: (Integer index) -> Window
+    end
+  end
+end

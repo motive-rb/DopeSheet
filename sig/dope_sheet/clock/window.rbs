@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # The time from #from to #to in a film, through which a clock looks at a part.
+    class Window < Data
+      # A window from `from` to `to`, the last `early` seconds of which already show
+      # what comes after it: none unless given.
+      def self.new: (from: Float, to: Float, ?early: Float) -> instance
+
+      def initialize: (from: Float, to: Float, ?early: Float) -> void
+
+      # When the window starts.
+      attr_reader from: Float
+
+      # When the window ends.
+      attr_reader to: Float
+
+      # How long before its end the window shows what comes after it.
+      attr_reader early: Float
+
+      # What to look at the window through, which leaves out #early.
+      def lens: () -> Lens
+
+      # Whether the window is too narrow to look through.
+      def narrow?: () -> bool
+
+      # The times at `places` in the lens.
+      def times: (Array[Float] places) -> Array[Float]
+
+      # The time in the window that's nearest `time`.
+      def nearest: (Float time) -> Float
+
+      # How much of the time from `from` to `to` is in the window. It's negative when
+      # `to` comes before `from`.
+      def shared: (Float from, Float to) -> Float
+
+      # The window up to `time`.
+      def before: (Float time) -> Window
+
+      # The window from `time` on.
+      def after: (Float time) -> Window
+
+      # The window up to `first`, and from `last` on.
+      def outside: (Float first, Float last) -> [Window, Window]
+
+      # The first half of the window, and the second.
+      def halves: () -> [Window, Window]
+
+      private def latest: () -> Float
+
+      private def margin: () -> Float
+
+      private def halfway: () -> Float
+
+      private def half: () -> Float
+    end
+  end
+end

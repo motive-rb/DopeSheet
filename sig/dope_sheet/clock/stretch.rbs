@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # A stretch of the film in which the scene's time runs smoothly.
+    class Stretch < Data
+      # The stretch through `window` in which time runs as fast as `pace` says, and
+      # gets as far as `travel` says.
+      def self.of: (Window window, Curve pace, Curve travel) -> (Stretch | Steady)
+
+      # The stretch through `window` in which time gets as far as `travel` says.
+      def self.new: (window: Window, travel: Curve) -> instance
+
+      def initialize: (window: Window, travel: Curve) -> void
+
+      # When the stretch starts and ends.
+      attr_reader window: Window
+
+      # How far the scene's time has got, counted from anywhere.
+      attr_reader travel: Curve
+
+      # How much of the scene's time goes by from `from` to `to`, in this stretch.
+      def gone: (Float from, Float to) -> Float
+
+      private def traveled: (Float time) -> Float
+    end
+
+    # A stretch of the film in which the scene's time runs at one speed.
+    class Steady < Data
+      # The stretch through `window`, at the speed `rate`.
+      def self.new: (window: Window, rate: Float) -> instance
+
+      def initialize: (window: Window, rate: Float) -> void
+
+      # When the stretch starts and ends.
+      attr_reader window: Window
+
+      # How fast the scene's time runs.
+      attr_reader rate: Float
+
+      # How much of the scene's time goes by from `from` to `to`, in this stretch.
+      def gone: (Float from, Float to) -> Float
+    end
+  end
+end

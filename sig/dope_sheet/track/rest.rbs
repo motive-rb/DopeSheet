@@ -10,6 +10,9 @@ module DopeSheet
 
       # The amounts still being added at `time`.
       def going: (Float time) -> Nudges
+
+      # When the number can turn a corner.
+      def corners: () -> Array[Float]
     end
 
     # A channel that isn't moving.
@@ -27,6 +30,9 @@ module DopeSheet
 
       # None at any time.
       def going: (Float _time) -> Nudges
+
+      # None.
+      def corners: () -> Array[Float]
     end
   end
 end

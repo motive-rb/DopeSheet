@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `DopeSheet::Clock` says what time it is in a scene at any time in a film, so you can ask the scene where everything is in slow motion, backward, or in a replay. Tell it how fast time runs with `speed:`, such as a `DopeSheet::Dial`, or what time it is with `time:`, such as one channel of a `DopeSheet::Track`. Its `elapsed` says how much of the scene's time goes by between two times in the film.
+
 ## [0.6.0] - 2026-12-27
 
 ### Added

@@ -12,6 +12,8 @@ module DopeSheet
 
       def self.latest(trips) = at(trips.map(&:finish).max)
 
+      def corners = [start, (start + finish) / 2, finish]
+
       def starting?(time) = Moment.come?(time, start) && under_way?(time)
 
       def progress(time) = under_way?(time) ? share(time) : 1.0

@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # What turns a time in the film into a place in a Series, and back.
+    class Lens < Data
+      # A lens with `first` at its place -1 and `last` at its place 1.
+      def self.between: (Float first, Float last) -> Lens
+
+      # A lens that reaches `half` seconds to each side of `middle`.
+      def self.new: (middle: Float, half: Float) -> instance
+
+      def initialize: (middle: Float, half: Float) -> void
+
+      # The time at place 0.
+      attr_reader middle: Float
+
+      # The seconds from there to either end.
+      attr_reader half: Float
+
+      # The time at `place`.
+      def time: (Float place) -> Float
+
+      # The place of `time`.
+      def place: (Float time) -> Float
+
+      # How many places go by in a second.
+      def rate: () -> Float
+
+      # How far rounding can put a number off that's seen through the lens, as a share
+      # of it.
+      def blur: () -> Float
+
+      # Whether the lens is so narrow that rounding is much of what's seen through it.
+      def narrow?: () -> bool
+
+      private def size: () -> Float
+    end
+  end
+end

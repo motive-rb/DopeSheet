@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # A closer look at a part whose numbers don't lie on one smooth curve.
+    class Closer < Data
+      # A closer look at `part` through `window`, in which it has the numbers in
+      # `points`.
+      def self.new: (part: _Part, window: Window, points: Array[Point]) -> instance
+
+      def initialize: (part: _Part, window: Window, points: Array[Point]) -> void
+
+      # What the clock looks at.
+      attr_reader part: _Part
+
+      # What it looked through before.
+      attr_reader window: Window
+
+      # The numbers that it found then.
+      attr_reader points: Array[Point]
+
+      # A look at each side of a jump, or at each half of the window when the part
+      # doesn't jump. None is through a window that's too narrow for it.
+      def looks: () -> Array[Look]
+
+      private def windows: () -> [Window, Window]
+
+      private def jump: () -> Gap?
+
+      private def gaps: () -> Array[Gap]
+    end
+  end
+end

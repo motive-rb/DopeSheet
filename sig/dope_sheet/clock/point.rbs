@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # A part's number at one time.
+    class Point < Data
+      # The number of `part` at `time`. Raises TypeError when it answers anything but
+      # a number.
+      def self.of: (_Part part, Float time) -> Point
+
+      # The number `number` at `time`.
+      def self.new: (time: Float, number: Float) -> instance
+
+      def initialize: (time: Float, number: Float) -> void
+
+      # When the part had the number.
+      attr_reader time: Float
+
+      # The part's number.
+      attr_reader number: Float
+
+      # How far the number is from that of `other`.
+      def rise: (Point other) -> Float
+
+      private def self.number?: (untyped answer) -> true
+    end
+  end
+end

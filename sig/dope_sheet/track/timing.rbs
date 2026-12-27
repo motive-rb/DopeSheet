@@ -27,6 +27,10 @@ module DopeSheet
       # When the move ends.
       attr_reader finish: Float
 
+      # When a move along any curve that Ease names can turn a corner: at its start,
+      # halfway, as `:in_out_cubic` does, and at its end.
+      def corners: () -> Array[Float]
+
       # Whether the move has gone no further than its start by `time`. One that also
       # ends then has.
       def starting?: (Float time) -> bool

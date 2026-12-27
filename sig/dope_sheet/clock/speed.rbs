@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # How the scene's time runs when a part tells how fast.
+    class Speed
+      @reel: Reel
+
+      @start: Integer
+
+      @levels: Array[Float]
+
+      # What the scene's time does where `look` found how fast it runs.
+      def self.stretch: (Look look) -> (Stretch | Steady)
+
+      # Time that runs as fast as `part` says.
+      def self.new: (_Part part) -> instance
+
+      def initialize: (_Part part) -> void
+
+      # How much of the scene's time goes by from `from` to `to`.
+      def elapsed: (Float from, Float to) -> Float
+
+      # The scene's time at `time` in the film, counted from 0.
+      def at: (Float time) -> Float
+
+      private def counted: (Integer corner, Float time) -> Float
+
+      private def level: (Integer corner) -> Float
+
+      private def count_on: (Integer corner) -> void
+
+      private def length: (Integer corner) -> Float
+
+      private def window: (Integer corner) -> Window
+    end
+  end
+end
