@@ -19,6 +19,7 @@ namespace :oldest_ruby do
   desc "Install the gems for the oldest Ruby that the gemspec allows"
   task(:setup) { Gate::OldestRuby.new.run(%w[-S bundle install]) or abort }
 
+  # The tests run without Rake there, whose tasks load the gems of the checks.
   desc "Run the gem's tests on the oldest Ruby that the gemspec allows"
-  task(:test) { Gate::OldestRuby.new.run(["-S", "bundle", "exec", "rake", "test:#{PACKAGES.find(&:gem?).name}"]) or abort }
+  task(:test) { Gate::OldestRuby.new.run(["-S", "bundle", "exec", "ruby", *PACKAGES.find(&:gem?).test_arguments("tasks/run_tests.rb")]) or abort }
 end

@@ -51,6 +51,9 @@ module Gate
     # takes the package's folder and its test files.
     def test_command: (String runner) -> Array[String]
 
+    # The arguments that Ruby takes in #test_command.
+    def test_arguments: (String runner) -> Array[String]
+
     private def gemspec: () -> String?
 
     private def folder: (String name) -> String
