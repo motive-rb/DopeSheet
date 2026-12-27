@@ -23,9 +23,7 @@ module Gate
 
     def documented = [lib, sig].select { File.directory?(File.join(root, it)) }
 
-    def test_command(runner) = [Gem.ruby, *test_arguments(runner)]
-
-    def test_arguments(runner) = ["-w", "-I", lib, "-I", test, runner, path, *test_files]
+    def test_command(runner) = [Gem.ruby, "-w", "-I", lib, "-I", test, runner, path, *test_files]
 
     private def gemspec = Dir.glob("*.gemspec", base: File.join(root, path)).first
 

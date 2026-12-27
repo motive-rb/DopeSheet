@@ -11,11 +11,8 @@ module Gate
     # Runs that Ruby with +arguments+, such as <tt>-S bundle install</tt>,
     # and returns whether it succeeded. It prints its own output. The bundle
     # that the caller runs in, if it runs in one, belongs to another Ruby, so
-    # this Ruby starts outside it, with its folder first on PATH, and with the
-    # bundle's check group left out.
+    # this Ruby starts outside it, with its folder first on PATH.
     def run: (Array[String] arguments) -> bool
-
-    private def environment: () -> Hash[String, String]
 
     @bin: String
   end
