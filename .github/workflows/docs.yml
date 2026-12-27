@@ -6,9 +6,9 @@
 # GitHub Pages. .config/rdoculous/config.kdl holds its settings.
 #
 # The site has a workflow to itself, which the build cop doesn't watch:
-# publishing to GitHub Pages can fail for no commit's fault. The gate builds
-# the site before a push (rake site), so a commit that would stop the build
-# fails there.
+# publishing to GitHub Pages can fail for no commit's fault. checks.yml builds
+# the site for each push, so the build cop reverts a commit that stops the
+# build.
 
 name: Docs site
 
@@ -23,8 +23,8 @@ permissions: {}
 
 jobs:
   docs:
-    # Keep this release the one mise.toml lists, so that the gate checks what
-    # is published.
+    # Keep this release the one mise.toml lists, so that checks.yml builds what
+    # this workflow publishes.
     uses: setdef/RDoculous/.github/workflows/github-pages.yml@c0861a52d7dcc2263f9e4529892396d85dcaba3f # v0.12.2
     permissions:
       contents: read

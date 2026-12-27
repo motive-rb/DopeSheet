@@ -9,8 +9,8 @@ gemspec
 
 gem "rake", "~> 13.0"
 
-# What the tests need. With Rake, that is all the gem's tests need on the
-# oldest Ruby, which installs no other gem (rake oldest_ruby:test).
+# What the tests need, on the oldest Ruby too, where nothing else of the bundle
+# but Rake is installed (mise run oldest_ruby).
 group :test do
   gem "minitest", "~> 6.0"
   gem "simplecov", "~> 1.3"

@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 setdef
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// The settings of DopeSheet's documentation site, which
+// The settings of the project's documentation site, which
 // .github/workflows/docs.yml builds with RDoculous and publishes to GitHub
-// Pages, and which rake site builds in the gate. RDoculous reads them from
-// trunk's tip and applies them to every release, so use a setting only once
-// the release of RDoculous that the workflow pins has it.
+// Pages, and which `mise run site` builds. RDoculous reads them from trunk's
+// tip and applies them to every release, so use a setting only once the
+// release of RDoculous that the workflow pins has it.
 name "DopeSheet"
 theme "folio"
 

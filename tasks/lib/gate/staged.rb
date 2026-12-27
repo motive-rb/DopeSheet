@@ -14,7 +14,7 @@ module Gate
       @command = command
     end
 
-    def run = Dir.mktmpdir("dope_sheet-staged-") { checked_out(it) && command(it) }
+    def run = Dir.mktmpdir("gate-staged-") { checked_out(it) && command(it) }
 
     private def checked_out(folder) = git(["checkout-index", "--all", "--prefix=#{folder}/"], env: {}, chdir: @root) && git(%w[init --quiet], chdir: folder) && git(%w[add --all], chdir: folder)
 

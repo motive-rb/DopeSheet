@@ -2,17 +2,17 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Cutter's build cop (setdef/Cutter, docs/reference/build-cop.md at the commit
-# pinned here). When a run of Gate or CI on trunk fails, it runs the failed
+# pinned here). When a run of Checks or CI on trunk fails, it runs the failed
 # jobs again, and when they fail again, it finds the commit that broke trunk,
 # pushes a revert of it, and starts both workflows on trunk.
-# .config/cutter.yml lists Gate as its per-push workflow, whose red run shows
+# .config/cutter.yml lists Checks as its per-push workflow, whose red run shows
 # the commit.
 
 name: Build cop
 
 on:
   workflow_run:
-    workflows: [CI, Gate]
+    workflows: [CI, Checks]
     types: [completed]
   # GitHub sends no workflow_run event when a run that a workflow's token
   # started ends, such as the run after a revert or on a bisect/ branch.
@@ -33,7 +33,7 @@ jobs:
     name: Build cop
     uses: setdef/Cutter/.github/workflows/build-cop.yml@8499e0a2ebb88f1ea05ee57cdfb31d84cc85b06e # v2.12.0
     # contents: write, to push a revert and bisect/ branches. actions: write,
-    # to run failed jobs again and start CI, Gate, and, for the watch, this
+    # to run failed jobs again and start CI, Checks, and, for the watch, this
     # workflow. issues: write, to file the issues that say what it left for
     # a person.
     permissions:

@@ -15,11 +15,59 @@ locked = true
 # The systems that `mise lock` writes a download and a SHA-256 for.
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "windows-arm64", "windows-x64"]
 
-# mise run installs the tools below before it runs a task, so setup is only what
-# is left: the gems that Gemfile.lock locks, for each of the two Rubies.
+# mise run installs the tools under [tools] before it runs a task, so setup is
+# only what is left.
 [tasks.setup]
 description = "Install the gems, after mise installs the tools"
-run = ["bundle install", "bundle exec rake oldest_ruby:setup"]
+run = "bundle install"
+
+# The checks that would take the gate too long. GitHub Actions makes them for
+# each push to trunk (.github/workflows/checks.yml). mise installs the tools
+# under a task only when it runs the task, so bin/setup doesn't wait for them.
+[tasks.thorough]
+description = "Make the checks that are too slow for the gate"
+depends = ["cutter", "oldest_ruby", "site"]
+
+# Keep Cutter the release that the workflows in .github/workflows/ pin, so that
+# the check goes by their rules.
+[tasks.cutter]
+description = "Fail when Cutter's workflows would refuse .config/cutter.yml or CHANGELOG.md"
+run = "cutter lint"
+
+[tasks.cutter.tools."github:setdef/Cutter"]
+version = "2.12.0"
+strip_components = 1
+bin_path = "."
+platforms.macos-arm64.asset_pattern = "cutter-arm64-darwin.tar.gz"
+platforms.linux-x64.asset_pattern = "cutter-x86_64-linux.tar.gz"
+platforms.linux-arm64.asset_pattern = "cutter-aarch64-linux.tar.gz"
+platforms.windows-x64.asset_pattern = "cutter-x64-mingw-ucrt.zip"
+platforms.windows-arm64.asset_pattern = "cutter-x64-mingw-ucrt.zip"
+
+# The gem's tests need only the gems outside the check group, several of which
+# compile.
+[tasks.oldest_ruby]
+description = "Run the gem's tests on the oldest Ruby that the gemspec allows"
+tools.ruby = "4.0.10"
+env.BUNDLE_WITHOUT = "check"
+run = ["bundle install", "bundle exec ruby -w tasks/run_tests.rb ."]
+
+# RDoculous builds the last commit, and each release from its tag. Keep it the
+# release that .github/workflows/docs.yml pins, so that the check builds the
+# site that is published.
+[tasks.site]
+description = "Fail when RDoculous can't build the documentation site, as at a broken link"
+run = "rdoculous build"
+
+[tasks.site.tools."github:setdef/RDoculous"]
+version = "0.12.2"
+strip_components = 1
+bin_path = "."
+platforms.macos-arm64.asset_pattern = "rdoculous-arm64-darwin.tar.gz"
+platforms.linux-x64.asset_pattern = "rdoculous-x86_64-linux.tar.gz"
+platforms.linux-arm64.asset_pattern = "rdoculous-aarch64-linux.tar.gz"
+platforms.windows-x64.asset_pattern = "rdoculous-x64-mingw-ucrt.zip"
+platforms.windows-arm64.asset_pattern = "rdoculous-aarch64-mingw-ucrt.zip"
 
 [tools]
 # pre-commit and the REUSE tool run on Python, and mise installs both with uv,
@@ -83,34 +131,6 @@ platforms.linux-x64.asset_pattern = "Conveyance-x86_64-linux.tar.gz"
 platforms.windows-x64.asset_pattern = "Conveyance-x64-mingw-ucrt.zip"
 platforms.windows-arm64.asset_pattern = "Conveyance-x64-mingw-ucrt.zip"
 
-# Cutter's command line, whose lint fails the gate at a mistake in
-# .config/cutter.yml or CHANGELOG.md that Cutter's workflows would refuse
-# (rake cutter). Keep it the release that the workflows in .github/workflows/
-# pin, so that the gate checks by their rules.
-[tools."github:setdef/Cutter"]
-version = "2.12.0"
-strip_components = 1
-bin_path = "."
-platforms.macos-arm64.asset_pattern = "cutter-arm64-darwin.tar.gz"
-platforms.linux-x64.asset_pattern = "cutter-x86_64-linux.tar.gz"
-platforms.linux-arm64.asset_pattern = "cutter-aarch64-linux.tar.gz"
-platforms.windows-x64.asset_pattern = "cutter-x64-mingw-ucrt.zip"
-platforms.windows-arm64.asset_pattern = "cutter-x64-mingw-ucrt.zip"
-
-# RDoculous builds the documentation site, as GitHub Pages serves it, and
-# fails the gate where it would stop the build (rake site,
-# .config/rdoculous/config.kdl). Keep it the release that
-# .github/workflows/docs.yml pins, so that the gate checks what is published.
-[tools."github:setdef/RDoculous"]
-version = "0.12.2"
-strip_components = 1
-bin_path = "."
-platforms.macos-arm64.asset_pattern = "rdoculous-arm64-darwin.tar.gz"
-platforms.linux-x64.asset_pattern = "rdoculous-x86_64-linux.tar.gz"
-platforms.linux-arm64.asset_pattern = "rdoculous-aarch64-linux.tar.gz"
-platforms.windows-x64.asset_pattern = "rdoculous-x64-mingw-ucrt.zip"
-platforms.windows-arm64.asset_pattern = "rdoculous-aarch64-mingw-ucrt.zip"
-
 # Ruby 4.1.0, which the gate and the gem's users' newest tools run on:
 # Outfit's build of it, from the newest release of outfit-rb/builds. The version
 # is the release's, since mise installs each version of a tool into one folder
@@ -123,12 +143,3 @@ platforms.linux-x64.url = "https://github.com/outfit-rb/builds/releases/download
 platforms.linux-arm64.url = "https://github.com/outfit-rb/builds/releases/download/v{{version}}/ruby-4.1.0.arm64_linux.tar.gz"
 platforms.windows-x64.url = "https://github.com/outfit-rb/builds/releases/download/v{{version}}/ruby-4.1.0.x86_64_windows.tar.gz"
 platforms.windows-arm64.url = "https://github.com/outfit-rb/builds/releases/download/v{{version}}/ruby-4.1.0.arm64_windows.tar.gz"
-
-# Ruby 4.0, the oldest that the gemspec allows, at its newest release, for the
-# tests of the gem (rake oldest_ruby:test). It comes after outfit-ruby, whose
-# Ruby is then the one that `ruby` runs.
-[tools.ruby]
-version = "4.0.10"
-
-[env]
-OLDEST_RUBY_BIN = { value = "{% if tools.ruby is defined %}{{ tools.ruby.path }}/bin{% endif %}", tools = true }

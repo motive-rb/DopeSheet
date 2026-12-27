@@ -9,30 +9,18 @@ module Gate
 
     def name = File.basename(gemspec || path, ".gemspec")
 
-    def gem? = path == "."
-
     def lib = folder("lib")
 
     def sig = folder("sig")
 
-    def test = folder("test")
-
-    def lib_files = glob(lib, "**/*.rb")
-
-    def test_files = glob(test, "**/*_test.rb")
+    def lib_files = Dir.glob(File.join(lib, "**/*.rb"), base: root).sort
 
     def documented = [lib, sig].select { File.directory?(File.join(root, it)) }
-
-    def test_command(runner) = [Gem.ruby, *test_arguments(runner)]
-
-    def test_arguments(runner) = ["-w", "-I", lib, "-I", test, runner, path, *test_files]
 
     private def gemspec = Dir.glob("*.gemspec", base: File.join(root, path)).first
 
     # Pathname drops the "." of the gem at the root, so that every check prints
     # its folders as "lib" and "sig", not as "./lib" and "./sig".
     private def folder(name) = (Pathname(path) + name).to_s
-
-    private def glob(folder, pattern) = Dir.glob(File.join(folder, pattern), base: root).sort
   end
 end

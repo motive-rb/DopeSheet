@@ -5,7 +5,6 @@
 
 require "rubocop/rake_task"
 require_relative "lib/gate/alibi"
-require_relative "lib/gate/site"
 
 desc "Lint the shell scripts under bin/ and .githooks/"
 task :shellcheck do
@@ -38,18 +37,6 @@ end
 desc "Fail when a doc comment is above a definition in a package's lib/"
 task :conveyance do
   sh "conveyance", "check"
-end
-
-desc "Fail when Cutter's workflows would refuse .config/cutter.yml or CHANGELOG.md"
-task :cutter do
-  sh "cutter", "lint"
-end
-
-# The site as the next commit would publish it, so that a commit that would
-# stop its build fails here (.config/rdoculous/config.kdl).
-desc "Fail when RDoculous can't build the documentation site"
-task :site do
-  abort "rake site failed" unless Gate::Site.new(File.expand_path("..", __dir__)).run
 end
 
 # CrossLint lists the project's files with git, as RuboCop's task does, and

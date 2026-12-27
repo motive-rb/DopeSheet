@@ -30,7 +30,7 @@ class RunTestsTest < Minitest::Test
   RUBY
 
   TEST = <<~RUBY
-    require_relative "../lib/subject"
+    require "subject"
 
     class SubjectTest < Minitest::Test
       def test_runs = [true, false].each { assert Subject.all(it) }
@@ -68,9 +68,9 @@ class RunTestsTest < Minitest::Test
   end
 
   private def run_tests(subject, others = {})
-    Dir.mktmpdir("dope_sheet-run-tests-") do |package|
+    Dir.mktmpdir("gate-run-tests-") do |package|
       write(package, others.transform_keys { "lib/#{it}" }.merge("lib/subject.rb" => "#{subject}end\n", "test/subject_test.rb" => TEST))
-      Result.new(*Open3.capture2e(RbConfig.ruby, File.join(ROOT, "tasks/run_tests.rb"), package, File.join(package, "test/subject_test.rb"), chdir: ROOT))
+      Result.new(*Open3.capture2e(RbConfig.ruby, File.join(ROOT, "tasks/run_tests.rb"), package, chdir: ROOT))
     end
   end
 

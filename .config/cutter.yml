@@ -30,7 +30,7 @@ backports:
   fixed: []
   security: []
 
-# gate.yml gives each push a separate run, so its red run shows the build cop
+# checks.yml gives each push a separate run, so its red run shows the build cop
 # which commit broke trunk, without a bisection.
 build-cop:
-  per-push-workflow: gate.yml
+  per-push-workflow: checks.yml
