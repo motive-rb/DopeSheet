@@ -33,6 +33,8 @@ module DopeSheet
   #
   # A clock is a value, though it remembers what it has worked out.
   class Clock < Data
+    include Remembering
+
     @told: Speed | Hand
 
     @course: Course
@@ -94,11 +96,5 @@ module DopeSheet
     # The beat of a scene that the clock runs, for a Sheet: `nil`, since a Beat always
     # takes the same time.
     def beat: (Beat? _beat) -> nil
-
-    # What the clock is told, for Marshal, which can't save what it remembers.
-    def marshal_dump: () -> Hash[Symbol, _Part?]
-
-    # The clock that's told what `told` says, for Marshal.
-    def marshal_load: (Hash[Symbol, _Part?] told) -> void
   end
 end

@@ -20,6 +20,8 @@ module DopeSheet
       moment - time > GRAIN
     end
 
+    def self.since(moment, time) = [0.0, time - moment].max.round(6) #: Float
+
     def self.in?(moment, range) = come?(range.begin || -Float::INFINITY, moment) && by_end?(moment, range)
 
     def self.around(range) = Range.new((range.begin || -Float::INFINITY) - ROOM, (range.end || Float::INFINITY) + ROOM)

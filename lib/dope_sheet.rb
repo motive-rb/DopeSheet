@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require_relative "dope_sheet/moment"
+require_relative "dope_sheet/remembering"
 require_relative "dope_sheet/part"
 require_relative "dope_sheet/cornered"
 require_relative "dope_sheet/ease"

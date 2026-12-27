@@ -5,6 +5,8 @@
 
 module DopeSheet
   class Clock < Data.define(:speed, :time)
+    include Remembering
+
     def initialize(speed: nil, time: nil)
       told = [(Speed.new(speed) if speed), (Hand.new(time) if time)].compact
       raise ArgumentError, "tell a clock either its speed: or its time:" unless told.one?
@@ -23,12 +25,5 @@ module DopeSheet
     def play(scene) = Sheet::Rerun.new(scene:, clock: self)
 
     def beat(_beat) = nil
-
-    def marshal_dump
-      # What a clock remembers would keep Marshal from loading it.
-      to_h
-    end
-
-    def marshal_load(told) = initialize(**told)
   end
 end

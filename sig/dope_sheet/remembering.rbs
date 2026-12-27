@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  # A value that remembers what it has worked out, such as a Clock. Marshal saves what
+  # the value was made from, and makes it again.
+  module Remembering : Data
+    # What the value was made from, for Marshal, which can't save what it remembers.
+    def marshal_dump: () -> Hash[Symbol, untyped]
+
+    # The value that's made from `members`, for Marshal.
+    def marshal_load: (Hash[Symbol, untyped] members) -> void
+  end
+end
