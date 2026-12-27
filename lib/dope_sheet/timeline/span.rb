@@ -8,6 +8,8 @@ module DopeSheet
     class Span < Data.define(:start, :length)
       def self.laid(lengths, from) = lengths.transform_values { |length| new(start: from, length:).tap { from += length } }
 
+      def since(time) = [0.0, time - start].max.round(6) #: Float
+
       def self.past(spans) = spans.values.last&.then { it.start + it.length } || 0.0
     end
 

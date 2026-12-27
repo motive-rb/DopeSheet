@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  # When something starts, falls, or ends, as DopeSheet compares it with a time.
+  # Adding decimals rounds, so that `0.1 + 0.2` comes a hair after `0.3`, and a
+  # time within a microsecond of a moment counts as that moment.
+  module Moment
+    # A microsecond, in seconds: how far apart two times can be and still count as
+    # one.
+    GRAIN: Float
+
+    # Whether `moment` has come by `time`: at any time after it, and from a
+    # microsecond before it. One forever ago, at minus infinity, has always come.
+    def self.come?: (Float moment, Float time) -> bool
+
+    # Whether `moment` is still to come at `time`, by more than a microsecond.
+    def self.to_come?: (Float moment, Float time) -> bool
+  end
+end

@@ -15,12 +15,12 @@ module DopeSheet
 
     def end_of(name) = start_after(position(name)) || finish
 
-    def at(time) = (name = current(time)) && [name, (time - start_of(name)).round(6)]
+    def at(time) = (name = current(time)) && [name, self[name].since(time)]
 
     private def start_after(position) = spans.values.fetch(position + 1, nil)&.start
 
     private def position(name) = spans.keys.index(name) || raise(KeyError, "no span #{name.inspect}")
 
-    private def current(time) = spans.keys.reverse_each.find { start_of(it) <= time }
+    private def current(time) = spans.keys.reverse_each.find { Moment.come?(start_of(it), time) }
   end
 end

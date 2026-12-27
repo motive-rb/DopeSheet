@@ -39,6 +39,14 @@ module DopeSheet
     # it started, to the microsecond, so that a time on a frame lands where
     # the numbers say: <tt>[:ending, 0.1]</tt>, never 0.10000000000000009.
     # The last span goes on past #finish; before the first, +nil+.
+    #
+    # Adding up lengths rounds, so a span can start a hair after the time that
+    # it's meant to. A span has started from a microsecond before its start, and
+    # until its start, 0 seconds have gone:
+    #
+    #     film = DopeSheet::Timeline.of(hook: 0.1, pour: 0.2, sip: 1.0)
+    #     film.start_of(:sip)         # => 0.30000000000000004
+    #     film.at(0.3)                # => [:sip, 0.0]
     def at: (Float time) -> [untyped, Float]?
 
     private def start_after: (Integer position) -> Float?

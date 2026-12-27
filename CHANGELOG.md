@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `DopeSheet::Timeline#at` answers the scene that starts at a time, even when the scene's start, the sum of the lengths before it, rounds to a hair after that time. A cut that was meant to land on a frame could land one frame late. A scene counts as started from a microsecond before its start.
+
 ## [0.5.0] - 2026-12-27
 
 ### Added

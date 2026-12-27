@@ -16,6 +16,10 @@ module DopeSheet
       # How long the span is: as long as it was given, or as its share.
       attr_reader length: Float
 
+      # How many seconds of the span have gone by +time+, to the microsecond: 0
+      # until it starts, and more than #length once it's over.
+      def since: (Float time) -> Float
+
       # Spans of +lengths+, by name, laid end to end from +from+.
       def self.laid: (Hash[untyped, Float] lengths, Float from) -> Hash[untyped, Span]
 

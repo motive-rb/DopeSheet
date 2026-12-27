@@ -3,6 +3,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+require_relative "dope_sheet/moment"
 require_relative "dope_sheet/ease"
 require_relative "dope_sheet/tween"
 require_relative "dope_sheet/track"

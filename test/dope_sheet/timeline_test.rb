@@ -22,6 +22,20 @@ class TimelineTest < Minitest::Test
 
   def test_time_into_a_scene_is_counted_to_the_microsecond = assert_equal [:ending, 0.1], FILM.at(3.6)
 
+  # Scenes of whole numbers of frames, whose lengths add up to a hair before or
+  # after the frame that each cut is on.
+  def test_a_cut_on_a_frame_is_never_a_frame_late = [24, 30, 60].each do |rate|
+    random = Random.new(rate)
+    frames = (:a..:z).to_h { [it, random.rand(1..200)] }
+    film = Timeline.of(**frames.transform_values { it.fdiv(rate) })
+    cuts = frames.values.each_with_index.map { |_, scenes| frames.values.first(scenes).sum.fdiv(rate) }
+
+    assert_equal frames.keys.map { [it, 0.0] }, cuts.map { film.at(it) }, rate
+    assert_equal frames.keys.map { [it, 0.0] }, cuts.map { film.at(it.round(6)) }, rate
+  end
+
+  def test_a_scene_has_not_started_more_than_a_microsecond_before_it = assert_equal [[:opening, 3.499998], [:ending, 0.0]], [FILM.at(3.499998), FILM.at(3.4999991)]
+
   def test_the_last_scene_goes_on = assert_equal [:ending, 6.5], FILM.at(10.0)
 
   def test_before_the_first_scene_there_is_none = assert_nil FILM.at(-1.0)
