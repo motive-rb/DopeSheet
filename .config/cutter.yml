@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# yaml-language-server: $schema=https://raw.githubusercontent.com/setdef/Cutter/8499e0a2ebb88f1ea05ee57cdfb31d84cc85b06e/schema/cutter.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/setdef/Cutter/ea5412b8eb13e4fa490505cbf46f12c7009a6623/schema/cutter.schema.json
 
 # The settings of setdef/Cutter's version, release, and build cop workflows,
 # which .github/workflows/ci.yml and build-cop.yml call

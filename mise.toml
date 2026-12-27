@@ -35,7 +35,7 @@ description = "Fail when Cutter's workflows would refuse .config/cutter.yml or C
 run = "cutter lint"
 
 [tasks.cutter.tools."github:setdef/Cutter"]
-version = "2.12.0"
+version = "2.12.3"
 strip_components = 1
 bin_path = "."
 platforms.macos-arm64.asset_pattern = "cutter-arm64-darwin.tar.gz"
@@ -60,7 +60,7 @@ description = "Fail when RDoculous can't build the documentation site, as at a b
 run = "rdoculous build"
 
 [tasks.site.tools."github:setdef/RDoculous"]
-version = "0.12.2"
+version = "0.12.4"
 strip_components = 1
 bin_path = "."
 platforms.macos-arm64.asset_pattern = "rdoculous-arm64-darwin.tar.gz"
