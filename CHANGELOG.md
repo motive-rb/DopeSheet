@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-27
+
 ### Fixed
 
 - `DopeSheet::Timeline#at` answers the scene that starts at a time, even when the scene's start, the sum of the lengths before it, rounds to a hair after that time. A cut that was meant to land on a frame could land one frame late. A scene counts as started from a microsecond before its start.
@@ -94,7 +96,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.1
 [0.5.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.0
 [0.4.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.4.0
 [0.3.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.3.1
