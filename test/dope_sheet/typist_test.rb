@@ -31,5 +31,7 @@ class TypistTest < Minitest::Test
     assert_equal 8, TYPING.count_at(2.0)
   end
 
+  def test_a_key_has_been_typed_from_a_microsecond_before_its_time = assert_equal ["a", "ab"], [0.299_998, 0.3].map { DopeSheet::Typing.new(string: "ab", times: [0.1, 0.1 + 0.2]).shown_at(it) }
+
   def test_an_empty_string_has_no_keys = assert_empty TYPIST.type("", at: 1.0).times
 end

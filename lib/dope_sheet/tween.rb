@@ -11,10 +11,12 @@ module DopeSheet
 
     def progress(time) = duration.positive? ? eased(time) : 1.0
 
-    def done?(time) = time - start >= duration
+    def done?(time) = Moment.come?(start + duration, time)
 
     private def travel(share) = (to - from) * share
 
-    private def eased(time) = Ease.call(ease, (time - start) / duration)
+    private def eased(time) = Ease.call(ease, gone(time))
+
+    private def gone(time) = done?(time) ? 1.0 : (time - start) / duration
   end
 end

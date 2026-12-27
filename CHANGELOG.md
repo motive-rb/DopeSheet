@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `DopeSheet::Typing`, `DopeSheet::Tween`, and `DopeSheet::Fade` count a time up to a microsecond before a key falls, a tween ends, or a fade cuts or ends as that moment. A tween from `0.1` for `0.2` seconds wasn't done at `0.3`, and a key typed at `0.1 + 0.2` hadn't been typed by then.
+
 ## [0.5.2] - 2026-12-27
 
 ### Fixed

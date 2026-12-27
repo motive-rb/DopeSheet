@@ -54,8 +54,8 @@ module DopeSheet
     # When each character is typed.
     attr_reader times: Array[Float]
 
-    # How many characters have been typed by +time+, a key at +time+
-    # included.
+    # How many characters have been typed by +time+, a key at +time+ or within a
+    # microsecond after it included.
     def count_at: (Float time) -> Integer
 
     # What has been typed by +time+.

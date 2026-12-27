@@ -30,5 +30,13 @@ class TweenTest < Minitest::Test
 
   def test_a_tween_with_no_duration_is_already_at_its_end = assert_equal [1.0, 1.9], [Tween.new(from: 1.0, to: 1.9, duration: 0).then { [it.progress(-1), it.at(-1)] }].flatten
 
+  # From 0.1 for 0.2 seconds, which add up to a hair more than 0.3.
+  def test_is_done_and_at_its_end_from_a_microsecond_before_it
+    slide = Tween.new(from: 0.0, to: 10.0, duration: 0.2, start: 0.1)
+
+    assert_equal [false, true], [slide.done?(0.299_998), slide.done?(0.3)]
+    assert_equal [1.0, 10.0], [slide.progress(0.3), slide.at(0.3)]
+  end
+
   def test_is_done_once_its_duration_has_passed = assert_equal [false, true, true], [RING.done?(0.35), RING.done?(0.36), RING.with(start: 1.0).done?(1.36)]
 end

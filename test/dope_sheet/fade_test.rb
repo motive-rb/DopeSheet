@@ -24,5 +24,19 @@ class FadeTest < Minitest::Test
 
   def test_without_a_fade_out_it_is_gone_at_its_finish = assert_equal [1.0, 0.0], [Fade.new(start: 0.0, finish: 2.0).then { [it.at(1.99), it.at(2.0)] }].flatten
 
+  def test_a_cut_comes_from_a_microsecond_before_its_time
+    flash = Fade.new(start: 0.1 + 0.2, finish: 0.7 + 0.1)
+
+    assert_equal [0.0, 1.0, 1.0], [0.299_998, 0.3, 0.5].map { flash.at(it) }
+    assert_equal [1.0, 0.0], [0.799_998, 0.799_999_1].map { flash.at(it) }
+  end
+
+  # In from 0.1 for 0.2 seconds, and out by a time that rounds to a hair after 0.6.
+  def test_a_fade_is_over_from_a_microsecond_before_its_end
+    title = Fade.new(start: 0.1, finish: 0.2 + 0.4, fade_in: 0.2, fade_out: 0.2)
+
+    assert_equal [1.0, 0.0], [title.at(0.3), title.at(0.6)]
+  end
+
   def test_a_short_showing_peaks_where_its_fades_cross = assert_equal 0.5, Fade.new(start: 0.0, finish: 1.0, fade_in: 1.0, fade_out: 1.0).at(0.5)
 end

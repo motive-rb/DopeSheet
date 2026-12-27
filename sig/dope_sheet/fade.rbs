@@ -29,7 +29,8 @@ module DopeSheet
     # How much shows at +time+: 0 before #start and from #finish on, and
     # otherwise the lesser of how far it has faded in and how far it has
     # still to fade out, each the time since #start, or the time left before
-    # #finish, as a share of its fade.
+    # #finish, as a share of its fade. A cut comes, and a fade is over, from a
+    # microsecond before its time.
     def at: (Float time) -> Float
 
     private def rise: () -> In
@@ -53,8 +54,6 @@ module DopeSheet
       def at: (Float time) -> Float
 
       private def share: (Float time) -> Float
-
-      private def cut: (Float time) -> Float
     end
 
     # How far a fade out that ends at #finish has still to go.
@@ -74,8 +73,6 @@ module DopeSheet
       def at: (Float time) -> Float
 
       private def share: (Float time) -> Float
-
-      private def cut: (Float time) -> Float
     end
   end
 end

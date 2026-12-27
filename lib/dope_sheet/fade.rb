@@ -6,19 +6,15 @@
 module DopeSheet
   class Fade < Data.define(:start, :finish, :fade_in, :fade_out)
     class In < Data.define(:start, :length)
-      def at(time) = length.positive? ? share(time) : cut(time)
+      def at(time) = Moment.come?(start + length, time) ? 1.0 : share(time)
 
-      private def share(time) = ((time - start) / length).clamp(0.0, 1.0)
-
-      private def cut(time) = (time >= start) ? 1.0 : 0.0
+      private def share(time) = [0.0, (time - start).fdiv(length)].max
     end
 
     class Out < Data.define(:finish, :length)
-      def at(time) = length.positive? ? share(time) : cut(time)
+      def at(time) = Moment.come?(finish, time) ? 0.0 : share(time)
 
-      private def share(time) = ((finish - time) / length).clamp(0.0, 1.0)
-
-      private def cut(time) = (time < finish) ? 1.0 : 0.0
+      private def share(time) = [1.0, (finish - time).fdiv(length)].min
     end
 
     def initialize(start:, finish: Float::INFINITY, fade_in: 0.0, fade_out: 0.0) = super
