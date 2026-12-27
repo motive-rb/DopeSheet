@@ -50,7 +50,9 @@ platforms.windows-arm64 = { asset_pattern = "alibi-x64-mingw-ucrt.zip", checksum
 # the Markdown leading somewhere (rake crosslint, .config/crosslint/). Each
 # archive carries the Ruby that CrossLint runs on, which strip_components and
 # bin_path keep off PATH, and is pinned by the SHA-256 that the release's
-# SHA256SUMS lists. CrossLint has builds for these three platforms alone.
+# SHA256SUMS lists. CrossLint has no build for ARM64 Linux or Windows, so
+# Windows on ARM64 gets the x64 build, which Windows 11 runs under x64
+# emulation.
 [tools."github:setdef/CrossLint"]
 version = "0.5.0"
 strip_components = 1
@@ -58,6 +60,20 @@ bin_path = "."
 platforms.macos-arm64 = { asset_pattern = "crosslint-0.5.0-macos-aarch64.tar.gz", checksum = "sha256:d684b33b3dcd7f6dafc20f18109a66db68b9962bb70d02074687b98f5f5deb3b" }
 platforms.linux-x64 = { asset_pattern = "crosslint-0.5.0-linux-x86_64.tar.gz", checksum = "sha256:2ab2df4b8b132ebd9f0253c5b0d1245b5307895e3a26eb10d4e086137ee55fcd" }
 platforms.windows-x64 = { asset_pattern = "crosslint-0.5.0-windows-x86_64.zip", checksum = "sha256:ca412d5cb574c46afdf3845e39119397c61d76dc2cd1fee00050948a4d40c923" }
+platforms.windows-arm64 = { asset_pattern = "crosslint-0.5.0-windows-x86_64.zip", checksum = "sha256:ca412d5cb574c46afdf3845e39119397c61d76dc2cd1fee00050948a4d40c923" }
+
+# Conveyance fails the gate at each doc comment in a package's lib/ that
+# belongs on its declaration in sig/ (rake conveyance, .config/conveyance/).
+# Its archive carries its Ruby, as CrossLint's does, and it has no build for
+# ARM64 Linux or Windows either.
+[tools."github:setdef/Conveyance"]
+version = "0.2.8"
+strip_components = 1
+bin_path = "."
+platforms.macos-arm64 = { asset_pattern = "Conveyance-arm64-darwin.tar.gz", checksum = "sha256:f9cd85ada2189b7217487b5facee7f40b2f8aef1f6c98421836e6df4eda70900" }
+platforms.linux-x64 = { asset_pattern = "Conveyance-x86_64-linux.tar.gz", checksum = "sha256:50d9819caee567cd722c78c71812bcf559a0e59ed8f6f1fd0ad550a491012944" }
+platforms.windows-x64 = { asset_pattern = "Conveyance-x64-mingw-ucrt.zip", checksum = "sha256:8fd009d812aba3d5546208d42144dc602f5dfdf753569c6bb7d689faa0487629" }
+platforms.windows-arm64 = { asset_pattern = "Conveyance-x64-mingw-ucrt.zip", checksum = "sha256:8fd009d812aba3d5546208d42144dc602f5dfdf753569c6bb7d689faa0487629" }
 
 # Ruby 4.1.0, which the gate and the gem's users' newest tools run on:
 # Outfit's build of it, from the newest release of outfit-rb/builds, by the
