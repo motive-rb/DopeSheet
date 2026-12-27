@@ -14,6 +14,8 @@ class MomentTest < Minitest::Test
 
   def test_a_time_within_a_microsecond_counts_as_the_moment = assert_equal [true, true], [Moment.come?(0.1 + 0.2, 0.3), Moment.come?(1000.0, 999.9999991)]
 
+  def test_a_time_exactly_a_microsecond_before_counts_as_the_moment = assert Moment.come?(Moment::GRAIN, 0.0)
+
   def test_a_time_more_than_a_microsecond_before_the_moment_does_not = assert_equal [false, false], [Moment.come?(2.0, 1.9999989), Moment.come?(1000.0, 999.9999989)]
 
   # As Floats, 3.000001 is a hair more than a microsecond after 3.0, and adding a
