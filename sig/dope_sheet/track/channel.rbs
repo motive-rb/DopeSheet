@@ -19,7 +19,8 @@ module DopeSheet
       # The channel's number at `time`.
       def at: (Float time) -> Float
 
-      # The channel making `trip` too.
+      # The channel making `trip` too, which takes over from any trip that's under
+      # way when it starts.
       def add: (Trip trip) -> Channel
 
       # The channel without the trips that start after `time`.
@@ -30,9 +31,6 @@ module DopeSheet
 
       # When the channel last arrived, as of `time`.
       def landed: (Float time) -> Float
-
-      # When the channel's last trip arrives.
-      def finish: () -> Float
     end
   end
 end

@@ -3,27 +3,14 @@
 
 module DopeSheet
   class Track
-    # A channel that isn't moving.
-    class Rest < Data
-      # A channel at `to`.
-      def self.new: (Float to) -> instance
-
-      def initialize: (Float to) -> void
-
-      # The number the channel has.
-      attr_reader to: Float
-
-      # The same number at every time.
-      def at: (Float _time) -> Float
-    end
-
-    # One channel's move from where it was to where it goes.
+    # One channel's move from where it was to where it goes. When another trip
+    # starts before this one arrives, that one takes over.
     class Trip < Data
       # A trip at `timing` along `move`, which leaves from `origin`. The channel
       # had last arrived at `since`.
-      def self.new: (timing: Timing, move: Move, ?origin: Rest, ?since: Float) -> instance
+      def self.new: (timing: Timing, move: Move, ?origin: _Origin, ?since: Float) -> instance
 
-      def initialize: (timing: Timing, move: Move, ?origin: Rest, ?since: Float) -> void
+      def initialize: (timing: Timing, move: Move, ?origin: _Origin, ?since: Float) -> void
 
       # A trip along each of `moves`, by channel, all at `timing`.
       def self.all: (Hash[Symbol, Move] moves, Timing timing) -> Hash[Symbol, Trip]
@@ -35,7 +22,7 @@ module DopeSheet
       attr_reader move: Move
 
       # Where the channel leaves from.
-      attr_reader origin: Rest
+      attr_reader origin: _Origin
 
       # When the channel had last arrived as it left.
       attr_reader since: Float
@@ -50,18 +37,21 @@ module DopeSheet
       # arrives at.
       def at: (Float time) -> Float
 
-      # When the channel last arrived, as of `time`.
+      # When the channel last arrived, as of `time`. A trip that another took
+      # over from before then never arrived.
       def landed: (Float time) -> Float
 
-      # This trip, leaving from where `trip` has got to by then.
+      # This trip, taking over from `trip`, or leaving from where that arrived.
       def after: (Trip trip) -> Trip
 
       # Where a trip that takes over from this one at `time` leaves from.
-      def origin_at: (Float time) -> Rest
+      def origin_at: (Float time) -> _Origin
 
-      # What's left of this trip once the channel has stopped somewhere on the
-      # way at `time`: a trip from there that arrives when this one does. None,
-      # when this one has arrived by then.
+      # `plan` with this trip in it.
+      def join: (Plan plan) -> Plan
+
+      # What's left of this trip when a key stops the channel at `time`:
+      # nothing.
       def onward: (Float time) -> Array[Trip]
 
       # The channel arriving at `time` wherever it is then.

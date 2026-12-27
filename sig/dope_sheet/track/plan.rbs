@@ -3,8 +3,8 @@
 
 module DopeSheet
   class Track
-    # A channel's trips, in order of their starts, each leaving from where the
-    # one before it had got to. Finding the trip for a time takes about as long
+    # A channel's trips, in order of their starts, each taking over from the
+    # one before it. Finding the trip for a time takes about as long
     # among thousands as among ten.
     class Plan < Data
       # A plan of `items`: at least one, in order of their starts.
@@ -25,15 +25,10 @@ module DopeSheet
       # does.
       def add: (Trip item) -> self
 
-      # The plan with `item` as a stop on the way of a trip that's under way when
-      # `item` arrives.
-      def by_way_of: (Trip item) -> self
-
       # The plan until `time`, when it arrives wherever it is.
       def stopped: (Float time) -> self
 
-      # The plan with `item` last, leaving from where the trip before it had got
-      # to.
+      # The plan with `item` last, taking over from the trip before it.
       def append: (Trip item) -> self
 
       private def after: (Float time) -> Array[Trip]

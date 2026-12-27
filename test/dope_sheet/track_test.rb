@@ -101,7 +101,7 @@ class TrackTest < Minitest::Test
 
   def test_before_the_first_key_forgets_the_whole_track = assert_equal Track.new(steps: %i[layer]), DEAL.before(0.5)
 
-  def test_before_forgets_a_hold_that_is_not_over = assert_equal 2.0, DEAL.hold(5.0).before(3.0).finish
+  def test_before_lets_a_hold_run_out = assert_equal [2.0, 5.0], [DEAL.hold(5.0).before(1.5).finish, DEAL.hold(5.0).before(3.0).finish]
 
   def test_from_starts_over_where_the_motion_is
     track = DEAL.from(1.5).key(2.5, x: 0.0)

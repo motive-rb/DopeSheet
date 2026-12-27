@@ -5,26 +5,30 @@
 
 module DopeSheet
   class Track < Data.define(:steps, :rig)
-    def initialize(steps: [], rig: Rig.new) = super
+    def initialize(steps: [], rig: Rig::BLANK) = super
 
-    def key(time, ease: :linear, **changes) = with(rig: rig.key(time, Move.all(changes, ease:, steps:)))
+    def key(time, **changes) = with(rig: rig.key(time, moves(changes)))
 
     def hold(time) = key(time)
 
-    def before(time) = begun(time) { with(rig: rig.before(time)) } || Track.new(steps:)
+    def move(time, over:, **changes) = add(time, Trip.all(moves(changes), Timing.over(time, over)))
 
-    def from(time) = begun(time) { with(rig: rig.stopped(time)) } || self
+    def before(time) = with(rig: rig.by(time).before(time))
 
-    def at(time) = begun(time) { rig.at(time) }
+    def from(time) = with(rig: rig.by(time).stopped(time))
+
+    def at(time) = rig.by(time).at(time)
 
     def last = at(Float::INFINITY)
 
-    def keys = rig.keys
+    def keys = Key.all(rig)
 
     def start = rig.start
 
     def finish = rig.finish
 
-    private def begun(time) = rig.begun?(time) ? yield : nil
+    private def add(time, trips) = with(rig: rig.by(time).add(trips))
+
+    private def moves(changes) = Move.all(steps, **changes)
   end
 end

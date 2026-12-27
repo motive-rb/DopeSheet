@@ -3,31 +3,35 @@
 
 module DopeSheet
   class Track
-    # When a track's keys are.
+    # When a track's keys are, and when the move to each leaves.
     class Marks < Data
-      # Keys at `times`, which are in order.
-      def self.new: (Array[Float] times) -> instance
+      # Keys at the ends of `timings`, which are in order of those.
+      def self.new: (Array[Timing] timings) -> instance
 
-      def initialize: (Array[Float] times) -> void
+      def initialize: (Array[Timing] timings) -> void
 
-      # The times, in order.
-      attr_reader times: Array[Float]
+      # When the move to each key leaves and arrives, in order of arrival. The
+      # first is forever ago, before any key.
+      attr_reader timings: Array[Timing]
 
-      # These and a key at `time`.
-      def add: (Float time) -> Marks
+      # The marks of a track without keys: one, forever ago, so that there's always
+      # a last one.
+      NONE: Marks
 
-      # The keys by `time`, and the later ones at which one of `channels`
-      # still arrives.
-      def before: (Float time, Channels channels) -> Marks
+      # These and a key at the end of `timing`.
+      def add: (Timing timing) -> Marks
+
+      # The keys whose moves have left by `time`.
+      def before: (Float time) -> Marks
 
       # The keys before `time`, and one at `time`.
       def stopped: (Float time) -> Marks
 
+      # The time of each key, in order.
+      def times: () -> Array[Float]
+
       # The time of the first key, or 0 without keys.
       def start: () -> Float
-
-      # Whether the first key has been by `time`.
-      def begun?: (Float time) -> bool
 
       # The time of the last key by `time`, or minus infinity before the first.
       def latest: (Float time) -> Float

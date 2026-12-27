@@ -8,9 +8,13 @@ module DopeSheet
     class Timing < Data.define(:start, :finish)
       def self.at(time) = new(start: time, finish: time)
 
-      def under_way?(time) = time < finish && start.finite?
+      def self.over(start, length) = length.negative? ? raise(ArgumentError, "a move can't take #{length} seconds") : new(start:, finish: start + length)
+
+      def starting?(time) = time == start && under_way?(time)
 
       def progress(time) = under_way?(time) ? share(time) : 1.0
+
+      private def under_way?(time) = time < finish && start.finite?
 
       private def share(time) = (time - start).fdiv(finish - start)
     end

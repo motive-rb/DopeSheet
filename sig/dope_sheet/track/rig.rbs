@@ -6,10 +6,10 @@ module DopeSheet
     # Everything a track has been given to do: what each of its channels does,
     # and when its keys are.
     class Rig < Data
-      # A rig of `channels` with keys at `marks`: none unless given.
-      def self.new: (?channels: Channels, ?marks: Marks) -> instance
+      # A rig of `channels` with keys at `marks`.
+      def self.new: (channels: Channels, marks: Marks) -> instance
 
-      def initialize: (?channels: Channels, ?marks: Marks) -> void
+      def initialize: (channels: Channels, marks: Marks) -> void
 
       # The channels.
       attr_reader channels: Channels
@@ -17,8 +17,17 @@ module DopeSheet
       # When the keys are.
       attr_reader marks: Marks
 
+      # The rig of a track without keys.
+      BLANK: Rig
+
+      # The rig, if its first key has been by `time`, or what stands in for it.
+      def by: (Float time) -> (Rig | Nowhere)
+
       # The rig with a key at `time`, when the channels in `moves` arrive.
       def key: (Float time, Hash[Symbol, Move] moves) -> Rig
+
+      # The rig with its channels making `trips`, by name.
+      def add: (Hash[Symbol, Trip] trips) -> Rig
 
       # The rig without the moves that start after `time`.
       def before: (Float time) -> Rig
@@ -29,19 +38,13 @@ module DopeSheet
       # The number in each channel at `time`, by name.
       def at: (Float time) -> values
 
-      # The keys, in order of time.
-      def keys: () -> Array[Key]
-
-      # Whether the first key has been by `time`.
-      def begun?: (Float time) -> bool
-
       # The time of the first key, or 0 without keys.
       def start: () -> Float
 
       # When everything has arrived, or 0 without keys.
       def finish: () -> Float
 
-      private def trips: (Hash[Symbol, Move] moves, Float time) -> Hash[Symbol, Trip]
+      private def arrive: (Hash[Symbol, Move] moves, Timing timing) -> Rig
 
       private def arrived: (Float time) -> Float
     end

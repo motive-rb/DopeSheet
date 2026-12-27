@@ -8,9 +8,15 @@ module DopeSheet
     class Move < Data.define(:to, :ease, :bend)
       def initialize(to:, ease: nil, bend: nil) = super
 
-      def self.all(changes, ease:, steps:) = changes.to_h { |name, change| [name, (steps.include?(name) ? Cut : Move).along(ease, change)] }
+      def self.all(steps, ease: :linear, **changes) = changes.to_h { |name, change| [name, (steps.include?(name) ? Cut : Move).along(ease, change)] }
 
-      def self.along(ease, change) = change.is_a?(Move) ? new(to: change.to, ease: change.ease || ease, bend: change.bend) : new(to: change, ease:)
+      def self.along(ease, change) = change.is_a?(Move) ? like(change, change.ease || ease) : new(to: change, ease: known(ease))
+
+      private_class_method def self.like(move, ease) = new(to: move.to, ease: known(ease), bend: move.bend)
+
+      # Raises for a name that isn't a curve's while the caller who gave it is
+      # still there to see, rather than when someone asks about the move.
+      private_class_method def self.known(ease) = Ease[ease] && ease
 
       def call(value, progress) = (progress < 1) ? between(value, Ease.call(ease || :linear, progress)) : to
 

@@ -5,8 +5,8 @@ module DopeSheet
   class Track
     # How one channel gets to a number: the number, `to`, the curve it moves
     # along, `ease`, and a number that it bends toward on the way, `bend`. Give
-    # a key one of these in place of a number, for a channel that needs a curve
-    # or a bend that the key's others don't:
+    # a key or a move one of these in place of a number, for a channel that needs
+    # a curve or a bend that the others don't:
     #
     #     move = DopeSheet::Track::Move
     #     hop = DopeSheet::Track.new
@@ -14,8 +14,8 @@ module DopeSheet
     #       .key(1.0, x: 80.0, y: move.new(to: 0.0, bend: -60.0))
     #     hop.at(0.5)                 # => { x: 40.0, y: -30.0 }
     class Move < Data
-      # A move to `to` along `ease`, an Ease curve, or along the key's when
-      # `ease` is `nil`. With a `bend`, the channel moves along a quadratic
+      # A move to `to` along `ease`, an Ease curve, or along the curve of the key
+      # or the move it's given to when `ease` is `nil`. With a `bend`, the channel moves along a quadratic
       # Bézier curve whose control point is `bend`: it heads for that number,
       # and turns to `to` before it gets there.
       def self.new: (to: Float, ?ease: Ease::curve?, ?bend: Float?) -> instance
@@ -25,7 +25,8 @@ module DopeSheet
       # The number the channel moves to.
       attr_reader to: Float
 
-      # The curve the channel moves along, or `nil` for the key's.
+      # The curve the channel moves along, or `nil` for that of the key
+      # or the move.
       attr_reader ease: Ease::curve?
 
       # The number the channel bends toward on the way, or `nil`.
@@ -33,11 +34,15 @@ module DopeSheet
 
       # The moves that `changes` ask for, by channel: along `ease`, for those
       # without a curve, and a Cut for each channel in `steps`.
-      def self.all: (Hash[Symbol, change] changes, ease: Ease::curve, steps: Array[Symbol]) -> Hash[Symbol, Move]
+      def self.all: (Array[Symbol] steps, ?ease: Ease::curve, **change changes) -> Hash[Symbol, Move]
 
-      # The move that `change` asks for, along `ease` when it's a number or has
-      # no curve.
+      # The move that `change` asks for, along `ease` when it's a number or
+      # doesn't have a curve. Raises KeyError for a curve that Ease doesn't have.
       def self.along: (Ease::curve ease, change change) -> Move
+
+      private def self.like: (Move move, Ease::curve ease) -> Move
+
+      private def self.known: (Ease::curve ease) -> Ease::curve
 
       # Where a channel that left from `value` is once `progress` of the time
       # has gone, from 0 to 1: exactly at `to` once all of it has.

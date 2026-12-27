@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # What a track answers about a time before its first key.
+    class Nowhere < Data
+      # The time `time`, before the first key of `rig`.
+      def self.new: (rig: Rig, time: Float) -> instance
+
+      def initialize: (rig: Rig, time: Float) -> void
+
+      # The rig that hasn't begun by then.
+      attr_reader rig: Rig
+
+      # The time before its first key.
+      attr_reader time: Float
+
+      # Always `nil`: the track isn't anywhere.
+      def at: (Float _time) -> nil
+
+      # A rig without keys, since none had been.
+      def before: (Float _time) -> Rig
+
+      # The rig as it is, since there's nothing to stop.
+      def stopped: (Float _time) -> Rig
+
+      # Raises ArgumentError, since there's nowhere to move from.
+      def add: (Hash[Symbol, Trip] _trips) -> bot
+    end
+  end
+end

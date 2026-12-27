@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # Where a trip leaves from, which may still be moving: a Rest, or a Trip.
+    interface _Origin
+      # The channel's number at `time`, but for the trip that leaves.
+      def at: (Float time) -> Float
+    end
+
+    # A channel that isn't moving.
+    class Rest < Data
+      # A channel at `to`.
+      def self.new: (Float to) -> instance
+
+      def initialize: (Float to) -> void
+
+      # The number the channel has.
+      attr_reader to: Float
+
+      # The same number at every time.
+      def at: (Float _time) -> Float
+    end
+  end
+end

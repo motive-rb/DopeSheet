@@ -6,28 +6,25 @@
 module DopeSheet
   class Track
     class Rig < Data.define(:channels, :marks)
-      def initialize(channels: Channels.new({}), marks: Marks.new([])) = super
+      BLANK = new(channels: Channels.new({}), marks: Marks::NONE)
 
-      def key(time, moves) = with(channels: channels.key(trips(moves, time)), marks: marks.add(time))
+      def by(time) = marks.latest(time).finite? ? self : Nowhere.new(rig: self, time:)
 
-      def before(time)
-        kept = channels.before(time)
-        with(channels: kept, marks: marks.before(time, kept))
-      end
+      def key(time, moves) = arrive(moves, Timing.new(start: arrived(time), finish: time))
+
+      def add(trips) = with(channels: channels.add(trips))
+
+      def before(time) = with(channels: channels.before(time), marks: marks.before(time))
 
       def stopped(time) = with(channels: channels.stopped(time), marks: marks.stopped(time))
 
       def at(time) = channels.at(time)
 
-      def keys = marks.times.map { Key.new(time: it, values: at(it)) }
-
-      def begun?(time) = marks.begun?(time)
-
       def start = marks.start
 
       def finish = [start, arrived(Float::INFINITY)].max
 
-      private def trips(moves, time) = Trip.all(moves, Timing.new(start: arrived(time), finish: time))
+      private def arrive(moves, timing) = with(channels: channels.key(Arrival.all(moves, timing)), marks: marks.add(timing))
 
       private def arrived(time) = [marks.latest(time), *channels.landed(time)].max
     end

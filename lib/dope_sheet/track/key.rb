@@ -5,6 +5,8 @@
 
 module DopeSheet
   class Track
-    class Key < Data.define(:time, :values); end
+    class Key < Data.define(:time, :values)
+      def self.all(rig) = rig.marks.times.map { new(time: it, values: rig.at(it)) }
+    end
   end
 end

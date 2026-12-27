@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # How a channel is moving when another trip takes over: where it is, how
+    # fast it's going, and how much further it was on its way to.
+    class Momentum < Data
+      # A channel at `from`, going at `speed` a second, with `reach` still to go.
+      def self.new: (from: Float, speed: Float, reach: Float) -> instance
+
+      def initialize: (from: Float, speed: Float, reach: Float) -> void
+
+      # Where the channel is.
+      attr_reader from: Float
+
+      # How much its number changes in a second.
+      attr_reader speed: Float
+
+      # How much further its number would have gone.
+      attr_reader reach: Float
+
+      # Where the next trip leaves from, at `time`: a channel that brakes evenly
+      # from its speed and stops where it would have got to, so that it never
+      # goes past there. A channel that isn't moving, or is about to turn back,
+      # stays where it is.
+      def spent: (Float time) -> _Origin
+
+      private def rest: () -> Rest
+
+      private def coast: (Float time) -> Trip
+
+      private def move: () -> Move
+
+      private def braking: (Float time) -> Timing
+    end
+  end
+end

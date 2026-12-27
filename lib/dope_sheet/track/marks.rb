@@ -5,20 +5,22 @@
 
 module DopeSheet
   class Track
-    class Marks < Data.define(:times)
-      def add(time) = with(times: times.dup.insert(count(time), time))
+    class Marks < Data.define(:timings)
+      NONE = new([Timing.at(-Float::INFINITY)])
 
-      def before(time, channels) = with(times: times.select { it <= time || channels.arrive?(it) })
+      def add(timing) = with(timings: timings.dup.insert(count(timing.finish), timing))
 
-      def stopped(time) = with(times: [*times.take_while { it < time }, time])
+      def before(time) = with(timings: timings.select { it.start <= time })
 
-      def start = times.fetch(0, 0.0)
+      def stopped(time) = with(timings: [*timings.take_while { it.finish < time }, Timing.at(time)])
 
-      def begun?(time) = times.any? && start <= time
+      def times = timings.drop(1).map(&:finish)
 
-      def latest(time) = times.first(count(time)).last || -Float::INFINITY
+      def start = timings[1]&.finish || 0.0
 
-      private def count(time) = times.bsearch_index { it > time } || times.size
+      def latest(time) = timings.fetch(count(time) - 1).finish
+
+      private def count(time) = timings.bsearch_index { it.finish > time } || timings.size
     end
   end
 end

@@ -15,11 +15,6 @@ module DopeSheet
         after(start).reduce(self.until(start).append(item)) { |plan, later| plan.append(later) }
       end
 
-      def by_way_of(item)
-        arrival = item.finish
-        [item, *latest(arrival).onward(arrival)].reduce(self) { |plan, leg| plan.add(leg) }
-      end
-
       def stopped(time) = self.until(time).append(latest(time).stopped(time))
 
       protected def append(item) = with(items: [*items, item.after(items.fetch(-1))])

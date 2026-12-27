@@ -4,13 +4,15 @@
 module DopeSheet
   # Where something is at any time, as numbers in named channels, such as `x`,
   # `y`, and `flip`. The first key says when the track starts, which channels
-  # it has, and where they are. Each later key says when some of them arrive
-  # somewhere else:
+  # it has, and where they are. After that, a key says when channels arrive
+  # somewhere, and a move says when they leave and how long they take:
   #
   #     card = DopeSheet::Track.new
   #       .key(1.0, x: 100.0, y: 500.0)
   #       .key(2.0, ease: :smooth, x: 900.0)
+  #       .move(1.5, over: 1.0, y: 300.0)
   #     card.at(1.5)                # => { x: 500.0, y: 500.0 }
+  #     card.at(2.0)                # => { x: 900.0, y: 400.0 }
   #
   # A track is a value: adding to one answers a new track and leaves the old
   # one as it was. What you add never changes where the track is at a time
@@ -20,8 +22,8 @@ module DopeSheet
     # The channels a track moves, by name, and the number in each.
     type values = Hash[Symbol, Float]
 
-    # What a key can give a channel: a number to arrive at, or a Move, for a
-    # channel that needs a curve or a bend that the key's others don't.
+    # What a key or a move can give a channel: a number to go to, or a Move, for
+    # a channel that needs a curve or a bend that the others don't.
     type change = Float | Move
 
     # A track without keys, which is nowhere yet. `steps` lists the channels
@@ -39,8 +41,8 @@ module DopeSheet
 
     # The track with a key at `time`, when each channel in `changes` arrives at
     # the number given for it there. The channel leaves when the track last
-    # arrived, and moves along `ease`, an Ease curve. Every other channel
-    # carries on with what it was doing.
+    # arrived, and moves along `ease`, an Ease curve, which is `:linear` unless
+    # given. Every other channel carries on with what it was doing.
     #
     # The first key sets every channel the track will have. A key in the
     # middle of a channel's way to a later key is a stop on that way: the
@@ -48,23 +50,56 @@ module DopeSheet
     # before the first moves the track's start back, and a channel that isn't
     # in it waits at its first number.
     #
-    # Raises KeyError for a channel that the first key didn't set.
+    # Raises KeyError for a channel that the first key didn't set, and for a
+    # curve that Ease doesn't have.
     def key: (Float time, ?ease: Ease::curve, **change changes) -> Track
 
     # The track with a key at `time` that doesn't move anything, so that a key
     # added after it leaves from `time`. A move under way then goes on.
     def hold: (Float time) -> Track
 
-    # The track without the moves that start after `time`, so that it can go
-    # somewhere else from then on. A move that has started by then, one that
-    # starts at `time` included, still arrives. A hold that isn't over by then
-    # is forgotten. Before the first key, a track without keys.
+    # The track with a move that starts at `time` and takes `over` seconds, and
+    # leaves each channel in `changes` at the number given for it there. The
+    # channels move along `ease`, an Ease curve, which is `:linear` unless
+    # given. Every other channel carries on with what it was doing, so a brow
+    # can lift while a body sways:
+    #
+    #     face = DopeSheet::Track.new
+    #       .key(0.0, sway: 0.0, brow: 0.0)
+    #       .move(1.0, over: 2.0, ease: :smooth, sway: 10.0)
+    #       .move(1.4, over: 0.2, brow: 1.0)
+    #     face.at(2.0)                # => { sway: 5.0, brow: 1.0 }
+    #
+    # A move that starts while another is moving the same channel takes over
+    # from it. The channel leaves from where it is, at the speed it has, and
+    # still arrives exactly where and when the move says. With a curve that
+    # starts from rest, such as `:smooth`, nobody can see where one move took
+    # over from the other. With one that doesn't, such as `:linear`, the speed
+    # changes at once. A channel that's sent back the way it came coasts a
+    # little before it turns, but never past where it was going. Moves that
+    # start later still run.
+    #
+    # With an `over` of 0, the channels cut to their numbers at `time`.
+    #
+    # Raises KeyError for a channel that the first key didn't set, and for a
+    # curve that Ease doesn't have. Raises ArgumentError for a move that starts
+    # before the first key, or that has a negative `over`.
+    def move: (Float time, over: Float, ?ease: Ease::curve, **change changes) -> Track
+
+    # The track without the keys and moves that start after `time`, so that it
+    # can go somewhere else from then on. A move that has started by then, one
+    # that starts at `time` included, still arrives, and a hold still holds.
+    # Before the first key, a track without keys.
+    #
+    # To stop a move that's under way, use `from`.
     def before: (Float time) -> Track
 
     # The track stopped at `time`: every channel stays where it is then, and
-    # whatever was planned for later is forgotten. Keys added after go on from
-    # there, as a card does that a player catches in the air. Before the first
-    # key, the track as it is.
+    # whatever was planned for later is forgotten. The next move or key leaves
+    # from there, from rest, as a card does that a player catches in the air.
+    # Before the first key, the track as it is.
+    #
+    # To let the moves that are under way finish, use `before`.
     def from: (Float time) -> Track
 
     # The number in each channel at `time`, or `nil` before the first key.
@@ -85,6 +120,8 @@ module DopeSheet
     # without keys.
     def finish: () -> Float
 
-    private def begun: [T] (Float time) { () -> T } -> T?
+    private def add: (Float time, Hash[Symbol, Trip] trips) -> Track
+
+    private def moves: (Hash[Symbol, untyped] changes) -> Hash[Symbol, Move]
   end
 end

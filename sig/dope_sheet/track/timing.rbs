@@ -14,18 +14,25 @@ module DopeSheet
       # A move that starts and ends at `time`.
       def self.at: (Float time) -> Timing
 
+      # A move that starts at `start` and takes `length` seconds. Raises
+      # ArgumentError for a negative `length`.
+      def self.over: (Float start, Float length) -> Timing
+
       # When the move starts.
       attr_reader start: Float
 
       # When the move ends.
       attr_reader finish: Float
 
-      # Whether the move isn't over at `time`. A move that started forever ago
-      # is always over.
-      def under_way?: (Float time) -> bool
+      # Whether the move is only starting at `time`. One that also ends then
+      # isn't.
+      def starting?: (Float time) -> bool
 
-      # How much of the move's time has gone at `time`: 1 once it's over.
+      # How much of the move's time has gone at `time`: 1 once it's over. A move
+      # that started forever ago is always over.
       def progress: (Float time) -> Float
+
+      private def under_way?: (Float time) -> bool
 
       private def share: (Float time) -> Float
     end

@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    class Momentum < Data.define(:from, :speed, :reach)
+      def spent(time) = (speed * reach).positive? ? coast(time) : rest
+
+      private def rest = Rest.new(from)
+
+      private def coast(time) = Trip.new(timing: braking(time), move:, origin: rest)
+
+      # :out_quad brakes evenly to a stop, from twice its average speed.
+      private def move = Move.new(to: from + reach, ease: :out_quad)
+
+      private def braking(time) = Timing.over(time, 2 * reach / speed)
+    end
+  end
+end

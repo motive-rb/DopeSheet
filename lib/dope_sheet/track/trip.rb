@@ -5,10 +5,6 @@
 
 module DopeSheet
   class Track
-    class Rest < Data.define(:to)
-      def at(_time) = to
-    end
-
     class Trip < Data.define(:timing, :move, :origin, :since)
       def initialize(timing:, move:, origin: Rest.new(move.to), since: timing.start) = super
 
@@ -24,9 +20,11 @@ module DopeSheet
 
       def after(trip) = with(origin: trip.origin_at(start), since: trip.landed(start))
 
-      def origin_at(time) = (time == start && timing.under_way?(time)) ? origin : Rest.new(at(time))
+      def origin_at(time) = timing.starting?(time) ? origin : Handover.of(self, time).origin
 
-      def onward(time) = (time < finish) ? [with(timing: timing.with(start: time))] : []
+      def join(plan) = plan.add(self)
+
+      def onward(_time) = []
 
       def stopped(time) = with(timing: Timing.at(time), move: move.with(to: at(time)))
     end

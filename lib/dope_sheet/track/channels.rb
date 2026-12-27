@@ -18,8 +18,6 @@ module DopeSheet
 
       def landed(time) = named.each_value.map { it.landed(time) }
 
-      def arrive?(time) = named.each_value.any? { it.finish == time }
-
       private def every(&) = with(named: named.transform_values(&))
 
       private def channel(name) = named.fetch(name) { raise KeyError, "no channel #{name.inspect} among #{named.keys}" }

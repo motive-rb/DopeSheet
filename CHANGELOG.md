@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `DopeSheet::Track#move` starts a move at the time you give it, for as long as you say, so moves in different channels can overlap. A move that starts while another is moving the same channel takes over from it, at the speed the channel has.
+
+### Changed
+
+- **Breaking:** `DopeSheet::Track#before` lets a hold that has begun run out, as it lets a move finish, so a key added after it doesn't leave before the hold is over. It used to forget the hold.
+- `DopeSheet::Track#key` raises a `KeyError` for a curve that `DopeSheet::Ease` doesn't have. It used to accept one, and `at` raised the error during the move.
+
 ## [0.2.0] - 2026-12-27
 
 ### Changed

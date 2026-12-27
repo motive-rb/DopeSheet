@@ -10,15 +10,13 @@ module DopeSheet
 
       def at(time) = trips.latest(time).at(time)
 
-      def add(trip) = with(trips: trips.by_way_of(trip))
+      def add(trip) = with(trips: trip.join(trips))
 
       def before(time) = with(trips: trips.until(time))
 
       def stopped(time) = with(trips: trips.stopped(time))
 
       def landed(time) = trips.latest(time).landed(time)
-
-      def finish = landed(Float::INFINITY)
     end
   end
 end

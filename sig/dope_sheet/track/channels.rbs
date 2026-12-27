@@ -33,9 +33,6 @@ module DopeSheet
       # When each channel last arrived, as of `time`.
       def landed: (Float time) -> Array[Float]
 
-      # Whether the last trip of any channel arrives at `time`.
-      def arrive?: (Float time) -> bool
-
       private def every: () { (Channel channel) -> Channel } -> Channels
 
       private def channel: (Symbol name) -> Channel
