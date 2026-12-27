@@ -6,9 +6,9 @@ module DopeSheet
     # A channel's trip to a key. A key between it and where it leaves from is a
     # stop on its way, rather than the end of it.
     class Arrival < Trip
-      # `plan` with this trip in it, as a stop on the way of a trip to a later
-      # key, if one is under way when this one arrives.
-      def join: (Plan plan) -> Plan
+      # `channel` making this trip, as a stop on its way to a later key, if it's
+      # on its way to one when this trip arrives.
+      def join: (Channel channel) -> Channel
 
       # What's left of this trip when a key stops the channel at `time`: a trip
       # from there that arrives when this one does, unless this one has arrived

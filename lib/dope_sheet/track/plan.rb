@@ -6,6 +6,8 @@
 module DopeSheet
   class Track
     class Plan < Data.define(:items)
+      def self.of(item) = new(items: [item])
+
       def latest(time) = items.fetch(started(time) - 1)
 
       def until(time) = with(items: items.first(started(time)))
@@ -14,8 +16,6 @@ module DopeSheet
         start = item.start
         after(start).reduce(self.until(start).append(item)) { |plan, later| plan.append(later) }
       end
-
-      def stopped(time) = self.until(time).append(latest(time).stopped(time))
 
       protected def append(item) = with(items: [*items, item.after(items.fetch(-1))])
 

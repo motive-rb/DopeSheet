@@ -6,7 +6,7 @@
 module DopeSheet
   class Track
     class Arrival < Trip
-      def join(plan) = [self, *plan.latest(finish).onward(finish)].reduce(plan) { |longer, trip| longer.add(trip) }
+      def join(channel) = [self, *channel.trip(finish).onward(finish)].reduce(channel) { |longer, trip| longer.go(trip) }
 
       def onward(time) = (time < finish) ? [with(timing: timing.with(start: time))] : []
     end

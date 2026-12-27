@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # One channel's move by an amount: the trip that the amount makes from 0,
+    # for adding to wherever the channel would have been.
+    class Nudge < Trip
+      # A nudge at `timing` along `move`, whose `to` is the amount.
+      def self.new: (timing: Timing, move: Move, ?origin: _Origin, ?since: Float) -> instance
+
+      def initialize: (timing: Timing, move: Move, ?origin: _Origin, ?since: Float) -> void
+
+      # A nudge along each of `moves`, by channel, all at `timing`. Raises
+      # ArgumentError when one is a Cut, which can't go part of the way.
+      def self.all: (Hash[Symbol, Move] moves, Timing timing) -> Hash[Symbol, Trip]
+
+      # The nudge that `nudges` amount to once they're all over.
+      def self.sum: (Array[Nudge] nudges) -> Nudge
+
+      # The amount.
+      def to: () -> Float
+
+      # `channel` with this nudge.
+      def join: (Channel channel) -> Channel
+    end
+  end
+end

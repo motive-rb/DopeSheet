@@ -47,15 +47,15 @@ module DopeSheet
       # Where a trip that takes over from this one at `time` leaves from.
       def origin_at: (Float time) -> _Origin
 
-      # `plan` with this trip in it.
-      def join: (Plan plan) -> Plan
+      # `channel` making this trip.
+      def join: (Channel channel) -> Channel
 
       # What's left of this trip when a key stops the channel at `time`:
       # nothing.
       def onward: (Float time) -> Array[Trip]
 
-      # The channel arriving at `time` wherever it is then.
-      def stopped: (Float time) -> Trip
+      # The channel arriving at `time` at `value`.
+      def stopped: (Float time, Float value) -> Trip
     end
   end
 end

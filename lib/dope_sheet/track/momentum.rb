@@ -10,6 +10,9 @@ module DopeSheet
 
       private def rest = Rest.new(from)
 
+      # Going on along the old move instead would stop the channel dead where that
+      # one ends, and spending the speed over the whole of the next move would
+      # carry it past anywhere it was going.
       private def coast(time) = Trip.new(timing: braking(time), move:, origin: rest)
 
       # :out_quad brakes evenly to a stop, from twice its average speed.

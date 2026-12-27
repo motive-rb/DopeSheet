@@ -13,6 +13,8 @@ module DopeSheet
 
     def move(time, over:, **changes) = add(time, Trip.all(moves(changes), Timing.over(time, over)))
 
+    def move_by(time, over:, **amounts) = add(time, Nudge.all(moves(amounts), Timing.over(time, over)))
+
     def before(time) = with(rig: rig.by(time).before(time))
 
     def from(time) = with(rig: rig.by(time).stopped(time))

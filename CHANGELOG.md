@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `DopeSheet::Track#move_by` moves channels by an amount, from wherever they would have been, so it adds to a move that's under way and to those that come after it.
+
 ## [0.3.0] - 2026-12-27
 
 ### Added

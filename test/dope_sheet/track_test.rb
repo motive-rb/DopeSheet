@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-require "delegate"
+require "asked"
 require "dope_sheet"
 
 class TrackTest < Minitest::Test
@@ -115,16 +115,6 @@ class TrackTest < Minitest::Test
   def test_from_leaves_the_time_before_it_as_it_was = assert_equal [DEAL.at(1.1), DEAL.at(1.4)], [DEAL.from(1.5).at(1.1), DEAL.from(1.5).at(1.4)]
 
   def test_from_a_time_before_the_first_key_changes_nothing = assert_equal DEAL, DEAL.from(0.0)
-
-  # A time that counts how often a track compares something with it.
-  class Asked < SimpleDelegator
-    attr_reader :comparisons
-
-    def coerce(other)
-      @comparisons = @comparisons.to_i + 1
-      [other, __getobj__]
-    end
-  end
 
   def test_thousands_of_finished_moves_take_no_longer_to_ask
     track = (1..2000).reduce(Track.new.key(0.0, x: 0.0, y: 0.0)) { |long, second| long.key(second.to_f, x: second * 10.0) }

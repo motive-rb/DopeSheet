@@ -22,11 +22,11 @@ module DopeSheet
 
       def origin_at(time) = timing.starting?(time) ? origin : Handover.of(self, time).origin
 
-      def join(plan) = plan.add(self)
+      def join(channel) = channel.go(self)
 
       def onward(_time) = []
 
-      def stopped(time) = with(timing: Timing.at(time), move: move.with(to: at(time)))
+      def stopped(time, value) = with(timing: Timing.at(time), move: move.with(to: value))
     end
   end
 end

@@ -10,6 +10,8 @@ module DopeSheet
 
       def self.over(start, length) = length.negative? ? raise(ArgumentError, "a move can't take #{length} seconds") : new(start:, finish: start + length)
 
+      def self.latest(trips) = at(trips.map(&:finish).max)
+
       def starting?(time) = time == start && under_way?(time)
 
       def progress(time) = under_way?(time) ? share(time) : 1.0

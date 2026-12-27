@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # The amounts that count toward a channel's number from one time until the
+    # next change: those that are still being added, and one that stands for
+    # all that are over, however many there have been.
+    class Nudges < Data
+      # `nudges` counting from `start`.
+      def self.new: (start: Float, nudges: Array[Nudge]) -> instance
+
+      def initialize: (start: Float, nudges: Array[Nudge]) -> void
+
+      # Nothing added from `start` on, or from forever ago unless given.
+      def self.none: (?Float start) -> Nudges
+
+      # `nudge` alone, from when it starts.
+      def self.of: (Nudge nudge) -> Nudges
+
+      # When these start to count.
+      attr_reader start: Float
+
+      # The amounts, in order of their starts.
+      attr_reader nudges: Array[Nudge]
+
+      # `value` with what has been added to it by `time`.
+      def at: (Float time, Float value) -> Float
+
+      # When each amount had been added, for those that had by `time`, and minus
+      # infinity for the others.
+      def landed: (Float time) -> Array[Float]
+
+      # These, with what `earlier` leaves. When nothing is added from `start` on,
+      # nothing earlier counts either.
+      def after: (Nudges earlier) -> Nudges
+
+      # The amounts that still count from `time` on, with those that are over by
+      # then as one.
+      def left: (Float time) -> Array[Nudge]
+    end
+  end
+end

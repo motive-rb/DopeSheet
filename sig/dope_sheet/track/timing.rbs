@@ -18,6 +18,9 @@ module DopeSheet
       # ArgumentError for a negative `length`.
       def self.over: (Float start, Float length) -> Timing
 
+      # When the last of `trips` ends.
+      def self.latest: (Array[Trip] trips) -> Timing
+
       # When the move starts.
       attr_reader start: Float
 

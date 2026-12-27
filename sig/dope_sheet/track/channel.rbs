@@ -3,34 +3,50 @@
 
 module DopeSheet
   class Track
-    # One number of a track, such as its `x`, at every time.
+    # One number of a track, such as its `x`, at every time: where its trips
+    # take it, and the amounts added to that.
     class Channel < Data
-      # A channel that makes the trips in `trips`.
-      def self.new: (trips: Plan) -> instance
+      # A channel that makes the trips in `trips`, with `nudges` added.
+      def self.new: (trips: Plan[Trip], nudges: Plan[Nudges]) -> instance
 
-      def initialize: (trips: Plan) -> void
+      def initialize: (trips: Plan[Trip], nudges: Plan[Nudges]) -> void
 
       # A channel that makes `trip` alone.
       def self.opening: (Trip trip) -> Channel
 
       # The trips the channel makes.
-      attr_reader trips: Plan
+      attr_reader trips: Plan[Trip]
+
+      # The amounts added to the channel's number.
+      attr_reader nudges: Plan[Nudges]
 
       # The channel's number at `time`.
       def at: (Float time) -> Float
 
-      # The channel making `trip` too, which takes over from any trip that's under
-      # way when it starts.
+      # The trip that the channel is on at `time`, or was on last.
+      def trip: (Float time) -> Trip
+
+      # When the channel last arrived, or an amount had last been added, as of
+      # `time`.
+      def landed: (Float time) -> Float
+
+      # The channel with `trip`, of any kind, too.
       def add: (Trip trip) -> Channel
 
-      # The channel without the trips that start after `time`.
+      # The channel making `trip` too, which takes over from any trip that's
+      # under way when it starts.
+      def go: (Trip trip) -> Channel
+
+      # The channel with `added` added.
+      def nudge: (Nudges added) -> Channel
+
+      # The channel without what starts after `time`.
       def before: (Float time) -> Channel
 
-      # The channel staying from `time` on where it is then.
+      # The channel staying from `time` on where it is then, with nothing added.
       def stopped: (Float time) -> Channel
 
-      # When the channel last arrived, as of `time`.
-      def landed: (Float time) -> Float
+      private def still: (Float time) -> Trip
     end
   end
 end
