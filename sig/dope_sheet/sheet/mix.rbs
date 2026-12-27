@@ -7,20 +7,24 @@ module DopeSheet
     class Mix < Data
       include Voice
 
-      # The cues of `scenes`, and those in `own`.
-      def self.new: (scenes: Array[Clock::_Cued], own: CueList) -> instance
+      # What gives the cues of `voices`, and those in `own`: `own` alone when none of
+      # `voices` has any.
+      def self.of: (Array[voice] voices, voice own) -> voice
 
-      def initialize: (scenes: Array[Clock::_Cued], own: CueList) -> void
+      # The cues of `scenes`, and those in `own`.
+      def self.new: (scenes: Array[voice], own: voice) -> instance
+
+      def initialize: (scenes: Array[voice], own: voice) -> void
 
       # What gives the cues of each scene.
-      attr_reader scenes: Array[Clock::_Cued]
+      attr_reader scenes: Array[voice]
 
-      # The cues of the sheet itself.
-      attr_reader own: CueList
+      # What gives the cues of the sheet itself.
+      attr_reader own: voice
 
-      # The cues that come in `range`, in order: of cues at one time, those of the
-      # scenes first, one scene after another.
-      def cues_in: (Range[Float?] range) -> Array[Cue]
+      # The cues that fall in `range`: those of one scene after another, and then the
+      # sheet's.
+      def given: (Range[Float?] range) -> Array[Cue]
     end
   end
 end

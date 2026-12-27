@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Sheet
+    # When a part starts on a sheet. It runs the part as a Clock does, at full speed,
+    # and is at 0 when the sheet is at #time.
+    class Start < Data
+      # `part`, whose time starts at `time` on a sheet: the part itself when that's 0.
+      def self.put: (_Part part, Float time) -> _Part
+
+      # A start at `time`.
+      def self.new: (time: Float) -> instance
+
+      def initialize: (time: Float) -> void
+
+      # When the part starts, in the sheet's time.
+      attr_reader time: Float
+
+      # What time it is for the part when the sheet is at `film`.
+      def at: (Float film) -> Float
+
+      # The part's times for `range` on the sheet, and a hair more at each end.
+      def before: (Range[Float?] range) -> Range[Float]
+
+      # What gives the cues of `scene` at the sheet's times.
+      def play: (voice scene) -> Delayed
+
+      # The part's `beat`, if it has one, by the sheet's time.
+      def beat: (Beat? beat) -> Beat?
+    end
+  end
+end

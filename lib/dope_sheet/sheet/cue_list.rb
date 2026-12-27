@@ -8,7 +8,10 @@ module DopeSheet
     class CueList < Data.define(:cues)
       NONE = new(cues: [])
 
-      def self.of(cues) = cues.is_a?(Array) ? new(cues:) : cues
+      def self.of(cues) = case cues
+        when Array then new(cues:)
+        else cues
+      end
 
       def self.gather(cues) = new(cues: cues.each_with_object([]) { |cue, row| place(cue, row) })
 
@@ -18,7 +21,7 @@ module DopeSheet
 
       def cues_in(range) = cues.select { Moment.in?(it.time, range) }
 
-      def on(clock) = Rerun.new(scene: self, clock:)
+      def on(clock) = cues.empty? ? self : clock.play(self)
     end
   end
 end

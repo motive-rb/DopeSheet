@@ -9,7 +9,7 @@ module DopeSheet
       NONE: CueList
 
       # The list `cues`, or a list of the cues in an Array.
-      def self.of: (Array[Cue] | CueList | Rerun | Mix cues) -> (CueList | Rerun | Mix)
+      def self.of: (Array[Cue] | voice cues) -> voice
 
       # A list of `cues`, each put in its place in turn.
       def self.gather: (Array[Cue] cues) -> CueList
@@ -33,8 +33,8 @@ module DopeSheet
       # The cues that fall in `range`, in order.
       def cues_in: (Range[Float?] range) -> Array[Cue]
 
-      # The cues as `clock` gives them.
-      def on: (Clock clock) -> Rerun
+      # What gives the cues as `clock` runs them. An empty list stays as it is.
+      def on: (Clock | Start clock) -> voice
     end
   end
 end

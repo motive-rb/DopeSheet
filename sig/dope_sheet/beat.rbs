@@ -25,6 +25,9 @@ module DopeSheet
     # between beats, and a negative count before #origin.
     def at: (Float | Integer count) -> Float
 
+    # The same beat, counted from `seconds` later.
+    def later: (Float seconds) -> Beat
+
     # The beat nearest `time`; of two as near, the later.
     def nearest: (Float time) -> Float
 

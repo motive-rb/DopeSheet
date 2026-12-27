@@ -13,5 +13,9 @@ module DopeSheet
     end
 
     def at(time) = part.at(clock.at(time))
+
+    def cues_in(range) = heard.cues_in(range)
+
+    def heard = Sheet::Voice.of(part).on(clock)
   end
 end

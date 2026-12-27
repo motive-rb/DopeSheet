@@ -6,5 +6,7 @@
 module DopeSheet
   module Part
     def on(clock) = Clocked.new(part: self, clock:)
+
+    def cues_in(_range) = []
   end
 end

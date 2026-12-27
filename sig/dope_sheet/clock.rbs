@@ -88,6 +88,13 @@ module DopeSheet
     # Sheet.
     def passes: (Range[Float?] range) -> Array[Landing | Pass]
 
+    # What gives the cues of `scene` as the clock runs it, for a Sheet.
+    def play: (Sheet::voice scene) -> Sheet::Rerun
+
+    # The beat of a scene that the clock runs, for a Sheet: `nil`, since a Beat always
+    # takes the same time.
+    def beat: (Beat? _beat) -> nil
+
     # What the clock is told, for Marshal, which can't save what it remembers.
     def marshal_dump: () -> Hash[Symbol, _Part?]
 

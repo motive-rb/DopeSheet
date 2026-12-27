@@ -2,26 +2,33 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  # A part on a Clock, as `on` answers it.
+  # A part on a Clock, as `on` answers it, or a part that starts at a time on a Sheet.
   class Clocked < Data
     include Part
 
     # `part` on `clock`, whether or not it includes Part.
-    def self.of: (_Part part, Clock clock) -> _Part
+    def self.of: (_Part part, Clock | Sheet::Start clock) -> _Part
 
     # `part` as `clock` runs it. This is also how to put a part of yours on a clock
     # when it doesn't include Part.
-    def self.new: (part: _Part, clock: Clock) -> instance
+    def self.new: (part: _Part, clock: Clock | Sheet::Start) -> instance
 
-    def initialize: (part: _Part, clock: Clock) -> void
+    def initialize: (part: _Part, clock: Clock | Sheet::Start) -> void
 
     # The part that the clock runs.
     attr_reader part: _Part
 
     # The clock that runs it.
-    attr_reader clock: Clock
+    attr_reader clock: Clock | Sheet::Start
 
     # Where the part is when the film is at `time`.
     def at: (Float time) -> untyped
+
+    # The cues of the part that come in `range`, when the clock gets to them, as
+    # Sheet#on says.
+    def cues_in: (Range[Float?] range) -> Array[Cue]
+
+    # What gives the part's cues, for a Sheet.
+    def heard: () -> Sheet::voice
   end
 end

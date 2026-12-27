@@ -10,6 +10,8 @@ module DopeSheet
 
     def initialize(time:, name:, details: {}, direction: :forward) = super
 
+    def later(seconds) = with(time: time + seconds)
+
     def replayed(time, way) = with(time:, direction: way.negative? ? OTHER.fetch(direction) : direction)
   end
 end

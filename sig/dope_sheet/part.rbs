@@ -10,7 +10,7 @@ module DopeSheet
   end
 
   # What every part of DopeSheet's can do. A part of yours only has to answer `at`,
-  # but include this too, and it can go on a Clock as they do.
+  # but include this too, and it can go on a Clock as they do, and have cues.
   module Part : _Part
     # The part as `clock` runs it, to slow it down, stop it, run it backward, or play
     # it again:
@@ -20,9 +20,34 @@ module DopeSheet
     #     door.at(1.0)                # => 90.0
     #     door.on(half).at(1.0)       # => 45.0
     #
-    # The result answers `at` and `on`, and nothing else that the part did. To put
-    # one channel of a track on a clock, take the channel first:
+    # The result answers `at`, `on`, and `cues_in`, and nothing else that the part did.
+    # To put one channel of a track on a clock, take the channel first:
     # `camera[:zoom].on(ramp)`.
-    def on: (Clock clock) -> _Part
+    def on: (Clock | Sheet::Start clock) -> _Part
+
+    # The part's cues that fall in `range`: none, unless its class says otherwise, as
+    # Sheet does. When something of yours both moves and sounds, include this module
+    # in its class, and define `cues_in` there. Then a Sheet that it's on gives its
+    # cues with the others, and so does a Clock:
+    #
+    #     class Hopper
+    #       include DopeSheet::Part
+    #
+    #       HOP = DopeSheet::Sheet.new
+    #         .put(:height, DopeSheet::Tween.new(from: 10.0, to: 0.0, duration: 0.5))
+    #         .cue(0.5, :thud)
+    #
+    #       def at(time) = HOP.at(time)[:height]
+    #
+    #       def cues_in(range) = HOP.cues_in(range)
+    #     end
+    #
+    #     sheet = DopeSheet::Sheet.new.put(:hopper, Hopper.new, at: 2.0)
+    #     sheet.at(2.25)              # => { hopper: 5.0 }
+    #     sheet.cues.map(&:time)      # => [2.5]
+    #
+    # Answer an Array of Cue, in any order. `range` is a Range of times, and either end
+    # can be infinite, as both are when someone asks a sheet for all its `cues`.
+    def cues_in: (Range[Float?] _range) -> Array[Cue]
   end
 end

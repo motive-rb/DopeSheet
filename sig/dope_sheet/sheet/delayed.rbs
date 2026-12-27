@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Sheet
+    # The cues of a scene that starts at a time on a sheet.
+    class Delayed < Data
+      include Voice
+
+      # The cues of `scene`, whose time starts at `start`.
+      def self.new: (scene: voice, start: Start) -> instance
+
+      def initialize: (scene: voice, start: Start) -> void
+
+      # What gives the cues of the scene.
+      attr_reader scene: voice
+
+      # When the scene starts.
+      attr_reader start: Start
+
+      # The scene's cues for `range` on the sheet, at the sheet's times.
+      def given: (Range[Float?] range) -> Array[Cue]
+
+      private def due: (Range[Float?] range) -> Array[Cue]
+    end
+  end
+end

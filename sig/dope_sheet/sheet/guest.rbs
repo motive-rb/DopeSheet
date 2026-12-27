@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Sheet
+    # The cues of a part of the caller's.
+    class Guest < Data
+      include Voice
+
+      SILENT: Array[Class]
+
+      # What gives the cues of `part`: nothing, when it's one of DopeSheet's that has
+      # none.
+      def self.of: (untyped part) -> voice
+
+      # The cues that `part` answers.
+      def self.new: (part: Part) -> instance
+
+      def initialize: (part: Part) -> void
+
+      # The part that has the cues.
+      attr_reader part: Part
+
+      # The part's cues in `range` and a hair more, since a part of the caller's may not
+      # count a cue within a microsecond of an end as one that falls there.
+      def given: (Range[Float?] range) -> Array[Cue]
+    end
+  end
+end

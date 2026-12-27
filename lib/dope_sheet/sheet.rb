@@ -14,9 +14,11 @@ module DopeSheet
       super
     end
 
-    def cues = cue_list.cues
+    def cues = heard.cues
 
-    def put(name, part) = with(parts: parts.merge(name => part))
+    def heard = Mix.of(parts.values.map { Voice.of(it) }, cue_list)
+
+    def put(name, part, at: 0.0) = with(parts: parts.merge(name => Start.put(part, at)))
 
     def [](name) = parts.fetch(name)
 
@@ -24,8 +26,10 @@ module DopeSheet
 
     def cue(time, name, **details) = with(cues: cue_list.add(Cue.new(time:, name:, details:)))
 
-    def cues_in(range) = cue_list.cues_in(range)
+    def cues_in(range) = heard.cues_in(range)
 
-    def on(clock) = with(parts: parts.transform_values { Clocked.of(it, clock) }, cues: cue_list.on(clock), beat: nil)
+    def on(clock) = with(parts: clocked(clock), cues: cue_list.on(clock), beat: clock.beat(beat))
+
+    private def clocked(clock) = parts.transform_values { Clocked.of(it, clock) }
   end
 end

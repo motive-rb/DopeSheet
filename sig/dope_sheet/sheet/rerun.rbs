@@ -8,20 +8,18 @@ module DopeSheet
       include Voice
 
       # The cues of `scene` as `clock` gives them.
-      def self.new: (scene: Clock::_Cued, clock: Clock) -> instance
+      def self.new: (scene: voice, clock: Clock) -> instance
 
-      def initialize: (scene: Clock::_Cued, clock: Clock) -> void
+      def initialize: (scene: voice, clock: Clock) -> void
 
-      # The cues of the scene.
-      attr_reader scene: Clock::_Cued
+      # What gives the cues of the scene.
+      attr_reader scene: voice
 
       # The clock that runs the scene.
       attr_reader clock: Clock
 
-      # The cues that come in `range`, in order.
-      def cues_in: (Range[Float?] range) -> Array[Cue]
-
-      private def played: (Range[Float?] range) -> Array[Cue]
+      # The cues that the clock gets to while the film goes through `range`.
+      def given: (Range[Float?] range) -> Array[Cue]
     end
   end
 end

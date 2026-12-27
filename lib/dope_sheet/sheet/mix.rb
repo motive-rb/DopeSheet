@@ -8,7 +8,9 @@ module DopeSheet
     class Mix < Data.define(:scenes, :own)
       include Voice
 
-      def cues_in(range) = CueList.gather([*scenes, own].flat_map { it.cues_in(range) }).cues
+      def self.of(voices, own) = voices.reject { CueList::NONE.equal?(it) }.then { |scenes| scenes.empty? ? own : new(scenes:, own:) }
+
+      def given(range) = [*scenes, own].flat_map { it.cues_in(range) }
 
       def add(cue) = with(own: own.add(cue))
     end

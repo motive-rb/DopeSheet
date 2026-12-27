@@ -9,6 +9,8 @@ module DopeSheet
 
     def at(count) = origin + (count * length)
 
+    def later(seconds) = with(origin: origin + seconds)
+
     def nearest(time) = at(((time - origin) / length).round)
 
     def within(range) = after(range.begin).take_while { Moment.in?(it, range) }.to_a

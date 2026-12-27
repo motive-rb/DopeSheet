@@ -20,6 +20,10 @@ module DopeSheet
 
     def passes(range) = @course.passes(range)
 
+    def play(scene) = Sheet::Rerun.new(scene:, clock: self)
+
+    def beat(_beat) = nil
+
     def marshal_dump
       # What a clock remembers would keep Marshal from loading it.
       to_h

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `DopeSheet::Sheet#put` takes `at:`, the time when the part's own time starts. So a scene's sheet can go on a film's sheet wherever the scene starts, as deep as you like, and whoever writes the scene counts from its start.
+- Something of yours that both moves and sounds, such as a performer, can go on a `DopeSheet::Sheet` in one step. Include `DopeSheet::Part` in its class, and define `cues_in`.
+
+### Changed
+
+- **Breaking:** When you put a `DopeSheet::Sheet` on another, the outer sheet's `cues` and `cues_in` give its cues too, in place of only those that you cued on the outer sheet. If your code cues them on the outer sheet as well, take that out, or each comes twice. If you don't want them at all, put `scene.with(cues: [])` on the outer sheet.
+
 ## [0.6.3] - 2026-12-27
 
 ### Added

@@ -3,18 +3,34 @@
 
 module DopeSheet
   class Sheet
+    # What gives the cues of a sheet, or of a part.
+    type voice = CueList | Voice
+
+    # Something that works out cues for each range that's asked about.
+    interface _Given
+      # The cues that fall in `range`, in any order. Some can fall just outside it.
+      def given: (Range[Float?] range) -> Array[Cue]
+    end
+
     # Cues that are worked out for each range that's asked about, since a clock can
     # give them without end.
-    module Voice : Clock::_Cued
+    module Voice : Data, _Given
+      # What gives the cues of `part`.
+      def self.of: (_Part part) -> voice
+
       # Every cue, in order. Raises ArgumentError when a clock that gives them may never
       # stop.
       def cues: () -> Array[Cue]
+
+      # The cues that fall in `range`, in order; of cues at one time, or within a
+      # microsecond of each other, in the order they're given.
+      def cues_in: (Range[Float?] range) -> Array[Cue]
 
       # These with `cue` too, after any of these that fall at its time.
       def add: (Cue cue) -> Mix
 
       # These as `clock` gives them.
-      def on: (Clock clock) -> Rerun
+      def on: (Clock | Start clock) -> voice
     end
   end
 end

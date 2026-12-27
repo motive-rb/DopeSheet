@@ -6,34 +6,69 @@ module DopeSheet
   # and its beat, if it has one. Ask it where every part is at a time, and
   # which cues fall in a span. A sheet is a value: putting a part or a cue
   # on it answers a new sheet.
+  #
+  # A sheet is a part too, so a film's sheet can be made of its scenes' sheets.
   class Sheet < Data
     include Part
 
     # A sheet with `parts`, `cues`, and `beat`: none unless given.
     def self.new: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue], ?beat: Beat?) -> instance
 
-    def initialize: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue] | CueList | Rerun | Mix, ?beat: Beat?) -> void
+    def initialize: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue] | voice, ?beat: Beat?) -> void
 
-    # The parts, by name.
+    # The parts, by name, each by the sheet's time, as `[]` answers it.
     attr_reader parts: Hash[Symbol, _Part]
 
-    # The cues, in order of time; of cues at one time, or within a microsecond
-    # of each other, in the order they were cued.
+    # The cues of the sheet and of its parts, in order of time. Of cues at one time, or
+    # within a microsecond of each other, those of the parts come first, one part
+    # after another. Then come those that were cued on the sheet, in the order they
+    # were cued.
     #
-    # Raises ArgumentError for a sheet on a Clock that may never stop, as `on` says.
+    # Raises ArgumentError when the sheet, or a part on it, is on a Clock that may never
+    # stop, as `on` says.
     def cues: () -> Array[Cue]
 
     # Everything the sheet has been given to cue.
-    attr_reader cue_list: CueList | Rerun | Mix
+    attr_reader cue_list: voice
+
+    # What gives the cues of the sheet and of its parts, for another Sheet.
+    def heard: () -> voice
 
     # The sheet's beat, or `nil`. A sheet on a Clock has none.
     attr_reader beat: Beat?
 
-    # The sheet with `part` named `name`, in place of any part of that name.
-    def put: (Symbol name, _Part part) -> Sheet
+    # The sheet with `part` named `name`, in place of any part of that name. The part's
+    # own time starts at `at`, which is 0 unless given. So whoever writes a scene
+    # counts from its start, and whoever makes the film says when that is:
+    #
+    #     door = DopeSheet::Tween.new(from: 0.0, to: 90.0, duration: 1.0)
+    #     hook = DopeSheet::Sheet.new.put(:door, door).cue(1.2, :slam)
+    #     pour = DopeSheet::Sheet.new.put(:door, door).cue(1.0, :splash)
+    #     film = DopeSheet::Sheet.new
+    #       .put(:hook, hook)
+    #       .put(:pour, pour, at: 7.0)
+    #     film.at(7.5)                # => { hook: { door: 90.0 }, pour: { door: 45.0 } }
+    #     film.cues.map(&:time)       # => [1.2, 8.0]
+    #
+    # A part that has cues, such as a scene's sheet, brings them with it. They move when
+    # you put the part at another time, and they go when you put something else under
+    # its name. Don't cue them on the film as well, or each comes twice.
+    #
+    # A part of yours brings its cues too, when its class includes Part and defines
+    # `cues_in`, as Part#cues_in shows.
+    #
+    # Before a part starts, the sheet asks it about times below 0. A Tween is where it
+    # starts from then, and a Track that hasn't arrived answers `nil`. A cue that a scene
+    # has below 0, such as a sound that leads into it, comes before the scene starts.
+    def put: (Symbol name, _Part part, ?at: Float) -> Sheet
 
-    # The part named `name`; raises KeyError for a name the sheet doesn't
-    # have.
+    # The part named `name`, by the sheet's time, so `film[:pour].at(8.5)` is
+    # `film.at(8.5)[:pour]`. Raises KeyError for a name the sheet doesn't have.
+    #
+    # A part that was put at 0 is the part itself, and a Sheet stays a Sheet wherever it
+    # starts. Any other part that starts later answers `at`, `on`, and `cues_in`, and
+    # nothing else that it did. So to put one channel of a track on a sheet, take it
+    # from the track, not from a sheet that the track is on.
     def []: (Symbol name) -> _Part
 
     # Where each part is at `time`, by name.
@@ -42,9 +77,9 @@ module DopeSheet
     # The sheet with a cue named `name` at `time`, with `details`.
     def cue: (Float time, Symbol name, **untyped details) -> Sheet
 
-    # The cues that fall in `range`, a Range of times, in order:
-    # `from...to` leaves out a cue at `to`, `from..to` keeps
-    # it, and `from..` has no end.
+    # The cues of the sheet and of its parts that fall in `range`, a Range of times, in
+    # order: `from...to` leaves out a cue at `to`, `from..to` keeps it, and `from..` has
+    # no end.
     #
     # A cue within a microsecond of `from` or `to` falls at that time. So a game
     # that asks for the cues of one frame after another, each range starting where
@@ -86,6 +121,8 @@ module DopeSheet
     # cues with `cues_in` and a range with two ends. Anything else raises
     # ArgumentError. The clock can miss a cue that such a part, or a curve of yours,
     # passes and comes back over between two looks, as Clock#elapsed says.
-    def on: (Clock clock) -> Sheet
+    def on: (Clock | Start clock) -> Sheet
+
+    private def clocked: (Clock | Start clock) -> Hash[Symbol, _Part]
   end
 end
