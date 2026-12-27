@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-27
+
 ### Fixed
 
 - `DopeSheet::Sheet.new` puts the `cues` you give it in order of time. Given out of order, they used to stay so, and a cue that you added afterward could end up in the wrong place.
@@ -167,7 +169,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.1
 [0.7.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.0
 [0.6.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.3
 [0.6.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.2
