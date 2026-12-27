@@ -1,0 +1,13 @@
+// Alibi wrote this file. Change it only with alibi init, add, amend, or remove: an edit by hand breaks its seal.
+format 1
+
+about #"""
+    The weekly mutation testing counts every defect that the tests miss. Poka-Yoke
+    Mutation is told to permit some by comments in the code, by its configuration's
+    permit, static, and scope settings, or by the flags of the same names. The
+    project bans each, so that a defect it permits has a reason on the record.
+    """#
+files "{**/*.rb,**/*.rake,.config/pym/*.kdl,.github/workflows/*.yml}"
+pattern ##"#[ \t]?pym[ \t]++(?:end[ \t]++)?permit\b|^[ \t]*+(?:permit|ignore-static|scope|green-rabbit-test-only)[ \t]+["#A-Z]|--(?:permit|ignore-static|scope|green-rabbit-test-only)\b|pym verify[^\n]*[ \t]-s\b"##
+
+seal "sha256:c3d4af8a06a2c9ac1e2755913e5f74bae93dbcd4846f88a310c78f91f6d96d99"
