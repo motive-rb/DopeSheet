@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # A channel's trips, in order of their starts, each leaving from where the
+    # one before it had got to. Finding the trip for a time takes about as long
+    # among thousands as among ten.
+    class Plan < Data
+      # A plan of `items`: at least one, in order of their starts.
+      def self.new: (items: Array[Trip]) -> instance
+
+      def initialize: (items: Array[Trip]) -> void
+
+      # The trips, in order of their starts.
+      attr_reader items: Array[Trip]
+
+      # The last trip to have started by `time`.
+      def latest: (Float time) -> Trip
+
+      # The plan without the trips that start after `time`.
+      def until: (Float time) -> self
+
+      # The plan with `item` in its place, after any trip that starts when it
+      # does.
+      def add: (Trip item) -> self
+
+      # The plan with `item` as a stop on the way of a trip that's under way when
+      # `item` arrives.
+      def by_way_of: (Trip item) -> self
+
+      # The plan until `time`, when it arrives wherever it is.
+      def stopped: (Float time) -> self
+
+      # The plan with `item` last, leaving from where the trip before it had got
+      # to.
+      def append: (Trip item) -> self
+
+      private def after: (Float time) -> Array[Trip]
+
+      private def started: (Float time) -> Integer
+    end
+  end
+end

@@ -3,6 +3,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+require "delegate"
 require "dope_sheet"
 
 class TrackTest < Minitest::Test
@@ -33,27 +34,74 @@ class TrackTest < Minitest::Test
     assert_equal [75.0, 100.0], [arc.at(0.5)[:x], arc.at(1.0)[:x]]
   end
 
+  def test_times_can_be_whole_numbers = assert_equal 5.0, Track.new.key(0, x: 0).key(2, x: 10).at(1)[:x]
+
   def test_a_key_changes_only_the_channels_it_names = assert_equal 500.0, DEAL.at(1.5)[:y]
 
-  def test_a_key_can_change_only_the_channels_of_the_first = assert_raises(KeyError) { DEAL.key(4.0, z: 1.0) }
+  def test_a_channel_goes_on_through_a_key_that_does_not_name_it = assert_equal [0.5, 1.0], [DEAL.key(1.5, x: 300.0).at(1.5)[:flip], DEAL.key(1.5, x: 300.0).at(2.0)[:flip]]
+
+  def test_a_key_can_change_only_the_channels_of_the_first
+    error = assert_raises(KeyError) { DEAL.key(4.0, z: 1.0) }
+
+    assert_equal "no channel :z among [:x, :y, :flip, :layer]", error.message
+  end
 
   def test_holds_still_until_a_hold = assert_equal 900.0, DEAL.hold(2.5).key(3.5, x: 0.0).at(2.5)[:x]
+
+  def test_a_hold_leaves_the_channels_under_way_alone = assert_equal DEAL.at(1.5), DEAL.hold(1.5).at(1.5)
 
   def test_keys_take_their_places_by_time
     track = DEAL.key(1.5, x: 300.0)
 
     assert_equal [1.0, 1.5, 2.0], track.keys.map(&:time)
-    assert_equal 300.0, track.at(1.5)[:x]
+    assert_equal [200.0, 300.0, 825.0, 900.0], [1.25, 1.5, 1.75, 2.0].map { track.at(it)[:x] }
   end
+
+  def test_a_key_among_others_leaves_from_where_the_track_was
+    leap = DEAL.key(3.0, ease: -> (_progress) { 1.0 }, x: 0.0).key(2.5, x: 800.0)
+
+    assert_equal [850.0, 0.0], [leap.at(2.25)[:x], leap.at(2.75)[:x]]
+  end
+
+  def test_a_key_among_others_changes_nothing_before_its_move_leaves
+    track = DEAL.key(1.25, y: 0.0).key(1.5, x: 300.0)
+
+    assert_equal DEAL.at(1.125)[:x], track.at(1.125)[:x]
+    assert_equal [300.0, 900.0], [track.at(1.5)[:x], track.at(2.0)[:x]]
+  end
+
+  def test_a_key_before_the_first_starts_the_track_there
+    track = Track.new.key(1.0, ease: :in_quad, x: 10.0, y: 5.0).key(3.0, x: 20.0).key(0.0, x: 0.0)
+
+    assert_equal [0.0, 3.0], [track.start, track.finish]
+    assert_equal [{ x: 0.0, y: 5.0 }, { x: 2.5, y: 5.0 }, { x: 15.0, y: 5.0 }], [0.0, 0.5, 2.0].map { track.at(it) }
+  end
+
+  def test_a_key_before_the_first_can_name_only_its_channels = assert_raises(KeyError) { DEAL.key(0.0, z: 1.0) }
 
   def test_of_two_keys_at_one_time_the_later_added_counts_from_then_on
     track = DEAL.key(2.0, x: 50.0)
 
-    assert_equal [900.0, 50.0], track.keys.last(2).map { it.values[:x] }
-    assert_equal 50.0, track.at(2.0)[:x]
+    assert_equal [1.0, 2.0, 2.0], track.keys.map(&:time)
+    assert_equal [800.0, 50.0], [track.at(1.5)[:x], track.at(2.0)[:x]]
   end
 
-  def test_before_forgets_the_keys_from_a_time_on = assert_equal [1.0], DEAL.before(2.0).keys.map(&:time)
+  def test_a_key_has_the_number_in_each_channel_then = assert_equal({ x: 300.0, y: 500.0, flip: 0.5, layer: 9 }, DEAL.key(1.5, x: 300.0).keys.fetch(1).values)
+
+  def test_before_forgets_the_moves_that_have_not_started
+    track = DEAL.key(3.0, x: 0.0)
+
+    assert_equal [1.0, 2.0], track.before(1.5).keys.map(&:time)
+    assert_equal [2.0, DEAL.last], [track.before(1.5).finish, track.before(1.5).last]
+  end
+
+  def test_before_lets_a_move_under_way_finish = assert_equal [DEAL.at(1.75), DEAL.at(2.0)], [DEAL.before(1.5).at(1.75), DEAL.before(1.5).at(2.0)]
+
+  def test_a_move_that_starts_at_the_time_has_started_by_then = assert_equal DEAL, DEAL.before(1.0)
+
+  def test_before_the_first_key_forgets_the_whole_track = assert_equal Track.new(steps: %i[layer]), DEAL.before(0.5)
+
+  def test_before_forgets_a_hold_that_is_not_over = assert_equal 2.0, DEAL.hold(5.0).before(3.0).finish
 
   def test_from_starts_over_where_the_motion_is
     track = DEAL.from(1.5).key(2.5, x: 0.0)
@@ -62,7 +110,32 @@ class TrackTest < Minitest::Test
     assert_equal 400.0, track.at(2.0)[:x]
   end
 
+  def test_from_stops_every_channel_and_forgets_the_rest = assert_equal [DEAL.at(1.25)] * 2, [DEAL.key(3.0, y: 0.0).from(1.25).at(1.25), DEAL.key(3.0, y: 0.0).from(1.25).at(9.0)]
+
+  def test_from_leaves_the_time_before_it_as_it_was = assert_equal [DEAL.at(1.1), DEAL.at(1.4)], [DEAL.from(1.5).at(1.1), DEAL.from(1.5).at(1.4)]
+
   def test_from_a_time_before_the_first_key_changes_nothing = assert_equal DEAL, DEAL.from(0.0)
+
+  # A time that counts how often a track compares something with it.
+  class Asked < SimpleDelegator
+    attr_reader :comparisons
+
+    def coerce(other)
+      @comparisons = @comparisons.to_i + 1
+      [other, __getobj__]
+    end
+  end
+
+  def test_thousands_of_finished_moves_take_no_longer_to_ask
+    track = (1..2000).reduce(Track.new.key(0.0, x: 0.0, y: 0.0)) { |long, second| long.key(second.to_f, x: second * 10.0) }
+
+    { 1.5 => 15.0, 1999.5 => 19_995.0 }.each do |time, x|
+      asked = Asked.new(time)
+
+      assert_equal({ x:, y: 0.0 }, track.at(asked))
+      assert_operator asked.comparisons, :<, 40
+    end
+  end
 
   def test_starts_and_finishes_with_its_first_and_last_keys = assert_equal [1.0, 2.0], [DEAL.start, DEAL.finish]
 

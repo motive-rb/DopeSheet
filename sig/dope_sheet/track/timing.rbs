@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # When a move starts and when it ends.
+    class Timing < Data
+      # A move from `start` to `finish`. A track's first key has a move that
+      # started forever ago, at minus infinity.
+      def self.new: (start: Float, finish: Float) -> instance
+
+      def initialize: (start: Float, finish: Float) -> void
+
+      # A move that starts and ends at `time`.
+      def self.at: (Float time) -> Timing
+
+      # When the move starts.
+      attr_reader start: Float
+
+      # When the move ends.
+      attr_reader finish: Float
+
+      # Whether the move isn't over at `time`. A move that started forever ago
+      # is always over.
+      def under_way?: (Float time) -> bool
+
+      # How much of the move's time has gone at `time`: 1 once it's over.
+      def progress: (Float time) -> Float
+
+      private def share: (Float time) -> Float
+    end
+  end
+end

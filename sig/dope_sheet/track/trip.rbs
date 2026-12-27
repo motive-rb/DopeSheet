@@ -1,0 +1,71 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # A channel that isn't moving.
+    class Rest < Data
+      # A channel at `to`.
+      def self.new: (Float to) -> instance
+
+      def initialize: (Float to) -> void
+
+      # The number the channel has.
+      attr_reader to: Float
+
+      # The same number at every time.
+      def at: (Float _time) -> Float
+    end
+
+    # One channel's move from where it was to where it goes.
+    class Trip < Data
+      # A trip at `timing` along `move`, which leaves from `origin`. The channel
+      # had last arrived at `since`.
+      def self.new: (timing: Timing, move: Move, ?origin: Rest, ?since: Float) -> instance
+
+      def initialize: (timing: Timing, move: Move, ?origin: Rest, ?since: Float) -> void
+
+      # A trip along each of `moves`, by channel, all at `timing`.
+      def self.all: (Hash[Symbol, Move] moves, Timing timing) -> Hash[Symbol, Trip]
+
+      # When the channel leaves and when it arrives.
+      attr_reader timing: Timing
+
+      # Where the channel goes, and how.
+      attr_reader move: Move
+
+      # Where the channel leaves from.
+      attr_reader origin: Rest
+
+      # When the channel had last arrived as it left.
+      attr_reader since: Float
+
+      # When the channel leaves.
+      def start: () -> Float
+
+      # When the channel arrives.
+      def finish: () -> Float
+
+      # The channel's number at `time`: from `finish` on, exactly the one it
+      # arrives at.
+      def at: (Float time) -> Float
+
+      # When the channel last arrived, as of `time`.
+      def landed: (Float time) -> Float
+
+      # This trip, leaving from where `trip` has got to by then.
+      def after: (Trip trip) -> Trip
+
+      # Where a trip that takes over from this one at `time` leaves from.
+      def origin_at: (Float time) -> Rest
+
+      # What's left of this trip once the channel has stopped somewhere on the
+      # way at `time`: a trip from there that arrives when this one does. None,
+      # when this one has arrived by then.
+      def onward: (Float time) -> Array[Trip]
+
+      # The channel arriving at `time` wherever it is then.
+      def stopped: (Float time) -> Trip
+    end
+  end
+end

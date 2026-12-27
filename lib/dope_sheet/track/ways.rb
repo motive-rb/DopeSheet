@@ -5,10 +5,6 @@
 
 module DopeSheet
   class Track
-    class Step < Data.define(:eased)
-      def call(value, target) = (eased < 0.5) ? value : target
-    end
-
     class Slide < Data.define(:eased)
       def call(value, target) = value + ((target - value) * eased)
     end

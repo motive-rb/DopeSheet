@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** A key on a `DopeSheet::Track` pins only the channels you give it, where it used to pin every channel at the number it had. A move under way in another channel goes on through the key. To pin a channel at a key, give the key its number.
+- **Breaking:** `DopeSheet::Track#before` lets a move that's under way finish, where it used to cut it off. To stop the track in the middle of a move, use `from`.
+- **Breaking:** `DopeSheet::Track#from` leaves the move that it cuts as it was before the cut, where it used to straighten it.
+- A track with thousands of finished moves answers as quickly as one with ten.
+
+### Removed
+
+- `DopeSheet::Track.new` doesn't take `keys:`. Add each key with `key`.
+- A `DopeSheet::Track::Key` has a time and values. It doesn't have `ease`, `moves`, `curve`, or `bend`, since the channels that arrive at a key can each get there in a different way.
+- `DopeSheet::Track::Segment`, `DopeSheet::Track::Step`, `DopeSheet::Track::Move.in`, and `DopeSheet::Track::Move.ends`, which were parts of how `Track` worked.
+
+### Fixed
+
+- A track moves between keys whose times are whole numbers, such as `key(0, x: 0)` and `key(2, x: 10)`. It used to stay at the first and jump to the second.
+
 ## [0.1.1] - 2026-12-27
 
 ### Changed

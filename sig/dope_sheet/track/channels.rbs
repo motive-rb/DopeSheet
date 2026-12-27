@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # A track's channels, by name.
+    class Channels < Data
+      # The channels in `named`.
+      def self.new: (Hash[Symbol, Channel] named) -> instance
+
+      def initialize: (Hash[Symbol, Channel] named) -> void
+
+      # Each channel, by name.
+      attr_reader named: Hash[Symbol, Channel]
+
+      # The number in each channel at `time`, by name.
+      def at: (Float time) -> values
+
+      # The channels making a key's `trips`, by name. The first key's set which
+      # channels there are.
+      def key: (Hash[Symbol, Trip] trips) -> Channels
+
+      # The channels making `trips`, by name. Raises KeyError for a name that
+      # none of them has.
+      def add: (Hash[Symbol, Trip] trips) -> Channels
+
+      # The channels without the trips that start after `time`.
+      def before: (Float time) -> Channels
+
+      # The channels staying from `time` on where they are then.
+      def stopped: (Float time) -> Channels
+
+      # When each channel last arrived, as of `time`.
+      def landed: (Float time) -> Array[Float]
+
+      # Whether the last trip of any channel arrives at `time`.
+      def arrive?: (Float time) -> bool
+
+      private def every: () { (Channel channel) -> Channel } -> Channels
+
+      private def channel: (Symbol name) -> Channel
+    end
+  end
+end

@@ -4,29 +4,27 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  class Track < Data.define(:keys, :steps)
-    def initialize(keys: [], steps: []) = super
+  class Track < Data.define(:steps, :rig)
+    def initialize(steps: [], rig: Rig.new) = super
 
-    def key(time, ease: :linear, **changes) = with(keys: Key.insert(keys, keyed(time, ease, changes)))
+    def key(time, ease: :linear, **changes) = with(rig: rig.key(time, Move.all(changes, ease:, steps:)))
 
     def hold(time) = key(time)
 
-    def before(time) = with(keys: Key.before(keys, time))
+    def before(time) = begun(time) { with(rig: rig.before(time)) } || Track.new(steps:)
 
-    def from(time) = (values = at(time)) ? with(keys: Key.from(keys, time, values)) : self
+    def from(time) = begun(time) { with(rig: rig.stopped(time)) } || self
 
-    def at(time) = begun?(time) ? moving(time) || last : nil
+    def at(time) = begun(time) { rig.at(time) }
 
-    def last = keys.last&.values
+    def last = at(Float::INFINITY)
 
-    def start = keys.first&.time || 0.0
+    def keys = rig.keys
 
-    def finish = keys.last&.time || 0.0
+    def start = rig.start
 
-    private def keyed(time, ease, changes) = Key.new(time:, values: Key.values(last, Move.ends(changes)), ease:, moves: Move.in(changes))
+    def finish = rig.finish
 
-    private def begun?(time) = keys.any? { it.time <= time }
-
-    private def moving(time) = Segment.around(keys, steps, time)&.values
+    private def begun(time) = rig.begun?(time) ? yield : nil
   end
 end

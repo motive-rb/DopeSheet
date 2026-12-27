@@ -2,71 +2,89 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  # Something's moves as keyframes: each key says where it is at a time, as
-  # numbers in named channels, such as +x+, +y+, and +flip+, and how it
-  # moved there from the key before. Ask a track where it is at a time, and
-  # it answers each channel's number: at a key, that key's; between two,
-  # eased from one toward the next. A track is a value: adding a key answers
-  # a new track.
+  # Where something is at any time, as numbers in named channels, such as `x`,
+  # `y`, and `flip`. The first key says when the track starts, which channels
+  # it has, and where they are. Each later key says when some of them arrive
+  # somewhere else:
+  #
+  #     card = DopeSheet::Track.new
+  #       .key(1.0, x: 100.0, y: 500.0)
+  #       .key(2.0, ease: :smooth, x: 900.0)
+  #     card.at(1.5)                # => { x: 500.0, y: 500.0 }
+  #
+  # A track is a value: adding to one answers a new track and leaves the old
+  # one as it was. What you add never changes where the track is at a time
+  # before the move that you add starts. A track with thousands of finished
+  # moves answers as quickly as one with ten.
   class Track < Data
     # The channels a track moves, by name, and the number in each.
     type values = Hash[Symbol, Float]
 
-    # A track with +keys+, in order of time, none unless given, in which
-    # +steps+ name the channels that cut from one key's number to the next
-    # rather than move, such as the order things are drawn in.
-    def self.new: (?keys: Array[Key], ?steps: Array[Symbol]) -> instance
+    # What a key can give a channel: a number to arrive at, or a Move, for a
+    # channel that needs a curve or a bend that the key's others don't.
+    type change = Float | Move
 
-    def initialize: (?keys: Array[Key], ?steps: Array[Symbol]) -> void
+    # A track without keys, which is nowhere yet. `steps` lists the channels
+    # that will cut from one number to the next rather than move, such as the
+    # order things are drawn in.
+    def self.new: (?steps: Array[Symbol]) -> instance
 
-    # The keys, in order of time; of keys at one time, in the order they
-    # were added.
-    attr_reader keys: Array[Key]
+    def initialize: (?steps: Array[Symbol], ?rig: Rig) -> void
 
-    # The channels that cut, at the middle of each move as its curve eases
-    # it, from one key's number to the next.
+    # The channels that cut, at the middle of each move as its curve eases it.
     attr_reader steps: Array[Symbol]
 
-    # The track with a key at +time+ that changes the channels +changes+
-    # name, each to a number, or to a Move that carries the channel's own
-    # curve or bend, and keeps every other channel's number from the last
-    # key. The first key sets every channel the track will have. The track
-    # moves to the key along +ease+, an Ease curve, from the key before it.
-    # Raises KeyError for a channel that the first key didn't set.
-    def key: (Float time, ?ease: Ease::curve, **Float | Move changes) -> Track
+    # Everything the track has been given to do.
+    attr_reader rig: Rig
 
-    # The track holding still at its last key until +time+.
+    # The track with a key at `time`, when each channel in `changes` arrives at
+    # the number given for it there. The channel leaves when the track last
+    # arrived, and moves along `ease`, an Ease curve. Every other channel
+    # carries on with what it was doing.
+    #
+    # The first key sets every channel the track will have. A key in the
+    # middle of a channel's way to a later key is a stop on that way: the
+    # channel goes on from it, and arrives at the later key on time. A key
+    # before the first moves the track's start back, and a channel that isn't
+    # in it waits at its first number.
+    #
+    # Raises KeyError for a channel that the first key didn't set.
+    def key: (Float time, ?ease: Ease::curve, **change changes) -> Track
+
+    # The track with a key at `time` that doesn't move anything, so that a key
+    # added after it leaves from `time`. A move under way then goes on.
     def hold: (Float time) -> Track
 
-    # The track with the keys from +time+ on forgotten, so that it can go
-    # somewhere else from then on.
+    # The track without the moves that start after `time`, so that it can go
+    # somewhere else from then on. A move that has started by then, one that
+    # starts at `time` included, still arrives. A hold that isn't over by then
+    # is forgotten. Before the first key, a track without keys.
     def before: (Float time) -> Track
 
-    # The track starting over from wherever it is at +time+: the keys from
-    # +time+ on are forgotten, and a key at +time+ holds where it was then,
-    # so that keys added after go on from there, as a card sent somewhere
-    # new in the middle of a move does. Before the first key, the track as
-    # it is.
+    # The track stopped at `time`: every channel stays where it is then, and
+    # whatever was planned for later is forgotten. Keys added after go on from
+    # there, as a card does that a player catches in the air. Before the first
+    # key, the track as it is.
     def from: (Float time) -> Track
 
-    # The number in each channel at +time+: +nil+ before the first key, the
-    # last key's numbers after it, and between two keys, the numbers moved
-    # from one toward the other.
+    # The number in each channel at `time`, or `nil` before the first key.
     def at: (Float time) -> values?
 
-    # The last key's numbers, or +nil+ without keys.
+    # The number in each channel once every move has arrived, or `nil` without
+    # keys.
     def last: () -> values?
+
+    # The keys, in order of time, with where the whole track is at each. A hold
+    # is a key, and `from` leaves one where it stops the track.
+    def keys: () -> Array[Key]
 
     # The time of the first key, or 0 without keys.
     def start: () -> Float
 
-    # The time of the last key, or 0 without keys.
+    # The time by which every move has arrived and every hold is over, or 0
+    # without keys.
     def finish: () -> Float
 
-    private def keyed: (Float time, Ease::curve ease, Hash[Symbol, Float | Move] changes) -> Key
-
-    private def begun?: (Float time) -> bool
-
-    private def moving: (Float time) -> values?
+    private def begun: [T] (Float time) { () -> T } -> T?
   end
 end

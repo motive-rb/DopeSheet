@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # When a track's keys are.
+    class Marks < Data
+      # Keys at `times`, which are in order.
+      def self.new: (Array[Float] times) -> instance
+
+      def initialize: (Array[Float] times) -> void
+
+      # The times, in order.
+      attr_reader times: Array[Float]
+
+      # These and a key at `time`.
+      def add: (Float time) -> Marks
+
+      # The keys by `time`, and the later ones at which one of `channels`
+      # still arrives.
+      def before: (Float time, Channels channels) -> Marks
+
+      # The keys before `time`, and one at `time`.
+      def stopped: (Float time) -> Marks
+
+      # The time of the first key, or 0 without keys.
+      def start: () -> Float
+
+      # Whether the first key has been by `time`.
+      def begun?: (Float time) -> bool
+
+      # The time of the last key by `time`, or minus infinity before the first.
+      def latest: (Float time) -> Float
+
+      private def count: (Float time) -> Integer
+    end
+  end
+end

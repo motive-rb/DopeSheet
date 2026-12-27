@@ -3,78 +3,18 @@
 
 module DopeSheet
   class Track
-    # How one channel moves to a key, when it doesn't move as the key's
-    # other channels do: to the number #to, along its own curve #ease, or
-    # bent toward the number #bend on the way, as a quadratic Bézier curve
-    # whose control point #bend is.
-    class Move < Data
-      # A channel's move to +to+, along +ease+, an Ease curve, unless +nil+,
-      # in which case along the key's curve, and bent toward +bend+, unless
-      # +nil+.
-      def self.new: (to: Float, ?ease: Ease::curve?, ?bend: Float?) -> instance
-
-      def initialize: (to: Float, ?ease: Ease::curve?, ?bend: Float?) -> void
-
-      # The number the channel moves to.
-      attr_reader to: Float
-
-      # The curve the channel moves along, or +nil+ for the key's.
-      attr_reader ease: Ease::curve?
-
-      # The number the channel bends toward on the way, or +nil+.
-      attr_reader bend: Float?
-
-      # The changes among +changes+ that are moves, by channel.
-      def self.in: (Hash[Symbol, Float | Move] changes) -> Hash[Symbol, Move]
-
-      # The number each of +changes+ goes to, by channel.
-      def self.ends: (Hash[Symbol, Float | Move] changes) -> Hash[Symbol, Float]
-    end
-
-    # A keyframe: at #time, the number in each channel (#values), and how
-    # the track moves there from the key before: along #ease, with #moves
-    # for the channels that move otherwise.
+    # A keyframe of a track, as Track#keys lists them.
     class Key < Data
-      # A key at +time+ with the numbers +values+, which the track moves to
-      # along +ease+, and +moves+ for channels that move otherwise.
-      def self.new: (time: Float, values: values, ease: Ease::curve, moves: Hash[Symbol, Move]) -> instance
+      # A key at `time`, when the track's channels have the numbers in `values`.
+      def self.new: (time: Float, values: values) -> instance
 
-      def initialize: (time: Float, values: values, ease: Ease::curve, moves: Hash[Symbol, Move]) -> void
+      def initialize: (time: Float, values: values) -> void
 
-      # When the track is at the key.
+      # When the key is.
       attr_reader time: Float
 
-      # The number in each channel at the key.
+      # The number in each of the track's channels at the key, by name.
       attr_reader values: values
-
-      # The curve the channels move to the key along.
-      attr_reader ease: Ease::curve
-
-      # The channels that move to the key in a way of their own.
-      attr_reader moves: Hash[Symbol, Move]
-
-      # The numbers in each channel of a key after one with the numbers
-      # +last+, or +nil+ for the first key, that changes the channels
-      # +changes+ names. Raises KeyError for a channel +last+ doesn't have.
-      def self.values: (values? last, Hash[Symbol, Float] changes) -> values
-
-      # The keys of +keys+ before +time+, then a key at +time+ with the
-      # numbers +values+, to which the track moves steadily.
-      def self.from: (Array[Key] keys, Float time, values values) -> Array[Key]
-
-      # The keys of +keys+ before +time+.
-      def self.before: (Array[Key] keys, Float time) -> Array[Key]
-
-      # +keys+ with +key+ among them, in order of time, after every key at
-      # its time.
-      def self.insert: (Array[Key] keys, Key key) -> Array[Key]
-
-      # The curve the channel +name+ moves to the key along.
-      def curve: (Symbol name) -> Ease::curve
-
-      # The number the channel +name+ bends toward on its way to the key,
-      # or +nil+.
-      def bend: (Symbol name) -> Float?
     end
   end
 end

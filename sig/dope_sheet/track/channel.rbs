@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # One number of a track, such as its `x`, at every time.
+    class Channel < Data
+      # A channel that makes the trips in `trips`.
+      def self.new: (trips: Plan) -> instance
+
+      def initialize: (trips: Plan) -> void
+
+      # A channel that makes `trip` alone.
+      def self.opening: (Trip trip) -> Channel
+
+      # The trips the channel makes.
+      attr_reader trips: Plan
+
+      # The channel's number at `time`.
+      def at: (Float time) -> Float
+
+      # The channel making `trip` too.
+      def add: (Trip trip) -> Channel
+
+      # The channel without the trips that start after `time`.
+      def before: (Float time) -> Channel
+
+      # The channel staying from `time` on where it is then.
+      def stopped: (Float time) -> Channel
+
+      # When the channel last arrived, as of `time`.
+      def landed: (Float time) -> Float
+
+      # When the channel's last trip arrives.
+      def finish: () -> Float
+    end
+  end
+end
