@@ -9,7 +9,7 @@ module DopeSheet
       NONE = new(cues: [])
 
       def self.of(cues) = case cues
-        when Array then new(cues:)
+        when Array then gather(cues)
         else cues
       end
 

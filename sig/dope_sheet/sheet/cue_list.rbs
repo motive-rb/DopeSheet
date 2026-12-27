@@ -8,10 +8,10 @@ module DopeSheet
       # A list with nothing on it.
       NONE: CueList
 
-      # The list `cues`, or a list of the cues in an Array.
+      # `cues`, or a list of the cues in an Array.
       def self.of: (Array[Cue] | voice cues) -> voice
 
-      # A list of `cues`, each put in its place in turn.
+      # A list of `cues`, which are in any order, each put in its place in turn.
       def self.gather: (Array[Cue] cues) -> CueList
 
       # A list of `cues`, which are in order of time.

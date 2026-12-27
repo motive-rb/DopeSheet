@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Breaking:** When you put a `DopeSheet::Sheet` on another, the outer sheet's `cues` and `cues_in` give its cues too, in place of only those that you cued on the outer sheet. If your code cues them on the outer sheet as well, take that out, or each comes twice. If you don't want them at all, put `scene.with(cues: [])` on the outer sheet.
 
+### Fixed
+
+- `DopeSheet::Sheet.new` puts the `cues` you give it in order of time. Given out of order, they used to stay so, and a cue that you added afterward could end up in the wrong place.
+
 ## [0.6.3] - 2026-12-27
 
 ### Added

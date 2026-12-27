@@ -24,6 +24,12 @@ class SheetTest < Minitest::Test
 
   def test_keeps_its_cues_in_order_of_time = assert_equal [0.0, 0.5, 1.0], SPLASH.cues.map(&:time)
 
+  def test_puts_the_cues_it_s_made_with_in_order
+    cues = [2.0, 1.0, 1.0].zip(%i[late early next]).map { |time, name| DopeSheet::Cue.new(time:, name:) }
+
+    assert_equal %i[early next middle late], DopeSheet::Sheet.new(cues:).cue(1.5, :middle).cues.map(&:name)
+  end
+
   def test_lists_the_cues_that_fall_in_a_span
     assert_equal [1.2], SPLASH.cues_in(0.0...0.5).map { it.details[:pitch] }
     assert_equal [1.2, 1.0], SPLASH.cues_in(0.0..0.5).map { it.details[:pitch] }

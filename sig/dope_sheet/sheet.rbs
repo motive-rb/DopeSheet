@@ -11,7 +11,7 @@ module DopeSheet
   class Sheet < Data
     include Part
 
-    # A sheet with `parts`, `cues`, and `beat`: none unless given.
+    # A sheet with `parts`, `cues`, in any order, and `beat`: none unless given.
     def self.new: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue], ?beat: Beat?) -> instance
 
     def initialize: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue] | voice, ?beat: Beat?) -> void
