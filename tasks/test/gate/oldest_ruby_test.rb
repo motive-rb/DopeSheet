@@ -19,7 +19,8 @@ class OldestRubyTest < Minitest::Test
   def test_says_that_a_command_failed = refute Gate::OldestRuby.new(RbConfig::CONFIG["bindir"]).run(["-e", "exit 1"])
 
   def test_the_oldest_ruby_is_the_oldest_that_the_gemspec_allows
-    version = IO.popen([File.join(ENV.fetch("OLDEST_RUBY_BIN"), "ruby"), "-e", "print RUBY_VERSION"], &:read)
+    # Outside the bundle of these tests, whose gems that Ruby doesn't have.
+    version = Bundler.with_unbundled_env { IO.popen([File.join(ENV.fetch("OLDEST_RUBY_BIN"), "ruby"), "-e", "print RUBY_VERSION"], &:read) }
 
     assert_equal oldest_allowed, Gem::Version.new(version).segments.first(2).join(".")
   end

@@ -11,7 +11,8 @@ require "tmpdir"
 # tasks/run_tests.rb fails a package whose tests leave any line, branch, or
 # method of a file of its lib/ unrun. Each gap here is one among a thousand, so
 # that a lowered minimum passes it, and a criterion that is turned off passes
-# the gap that it alone counts.
+# the gap that it alone counts. One run holds every gap, since each run starts
+# a Ruby, which is slow on Windows.
 class RunTestsTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
 
@@ -36,23 +37,31 @@ class RunTestsTest < Minitest::Test
     end
   RUBY
 
+  # A line, a branch, a method, and a file that no test runs or loads.
+  GAPS = <<~RUBY
+    def self.line
+      yield
+    rescue ArgumentError
+      nil
+    end
+    line { 1 }
+
+    def self.branch(flag)
+      (1 if flag)
+    end
+    branch(true)
+
+    def self.method = nil
+  RUBY
+
   def test_passes_a_package_whose_tests_run_all_of_it = assert_predicate run_tests(COVERED), :success?
 
-  def test_fails_at_a_line_that_no_test_runs
-    result = run_tests("#{COVERED}\n  def self.spare\n    yield\n  rescue ArgumentError\n    nil\n  end\n  spare { 1 }\n")
+  def test_fails_at_each_gap_that_only_one_criterion_counts
+    output = run_tests("#{COVERED}\n#{GAPS}", "unloaded.rb" => "def unloaded\n  nil\nend\n").output
 
-    assert_match(/^Line coverage by file .* below/, result.output)
+    %w[Line Branch Method].each { assert_match(%r{^#{it} coverage by file .* below .* in lib/subject\.rb}, output) }
+    assert_match(%r{^Line coverage by file .* in lib/unloaded\.rb}, output)
   end
-
-  def test_fails_at_a_branch_that_no_test_takes
-    result = run_tests("#{COVERED}\n  def self.spare(flag)\n    (1 if flag)\n  end\n  spare(true)\n")
-
-    assert_match(/^Branch coverage by file .* below/, result.output)
-  end
-
-  def test_fails_at_a_method_that_no_test_calls = assert_match(/^Method coverage by file .* below/, run_tests("#{COVERED}\n  def self.spare = nil\n").output)
-
-  def test_fails_at_a_file_that_no_test_loads = assert_match(/below/, run_tests(COVERED, "unloaded.rb" => "def unloaded\n  nil\nend\n").output)
 
   Result = Data.define(:output, :status) do
     def success? = status.success?
