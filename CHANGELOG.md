@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-27
+
 ### Added
 
 - A channel in the `steps` of a `DopeSheet::Track` can hold any value until it changes, such as a Symbol, a String, or an object of yours.
@@ -131,7 +133,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.5.5...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.0
 [0.5.5]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.5
 [0.5.4]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.4
 [0.5.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.3
