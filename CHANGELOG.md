@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Changed
 
 - **Breaking:** A key on a `DopeSheet::Track` pins only the channels you give it, where it used to pin every channel at the number it had. A move under way in another channel goes on through the key. To pin a channel at a key, give the key its number.
@@ -44,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.2.0
 [0.1.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.1.1
 [0.1.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.1.0
