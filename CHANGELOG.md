@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-27
+
 ### Fixed
 
 - `DopeSheet::Sheet#cues_in` and `DopeSheet::Beat#within` count a cue or a beat that falls within a microsecond of either end of the range as one that falls at that end. A cue whose time rounded to a hair before its frame came one frame early, and `0.0..0.3` left out a cue at `0.1 + 0.2`. Ranges that meet still give each cue and each beat once.
@@ -101,7 +103,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.2
 [0.5.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.1
 [0.5.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.0
 [0.4.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.4.0
