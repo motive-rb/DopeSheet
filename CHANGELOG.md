@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `DopeSheet::Sheet.new` puts the `cues` you give it in order of time. Given out of order, they used to stay so, and a cue that you added afterward could end up in the wrong place.
+
+## [0.7.0] - 2026-12-27
+
 ### Added
 
 - `DopeSheet::Sheet#put` takes `at:`, the time when the part's own time starts. So a scene's sheet can go on a film's sheet wherever the scene starts, as deep as you like, and whoever writes the scene counts from its start.
@@ -15,10 +21,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Breaking:** When you put a `DopeSheet::Sheet` on another, the outer sheet's `cues` and `cues_in` give its cues too, in place of only those that you cued on the outer sheet. If your code cues them on the outer sheet as well, take that out, or each comes twice. If you don't want them at all, put `scene.with(cues: [])` on the outer sheet.
-
-### Fixed
-
-- `DopeSheet::Sheet.new` puts the `cues` you give it in order of time. Given out of order, they used to stay so, and a cue that you added afterward could end up in the wrong place.
 
 ## [0.6.3] - 2026-12-27
 
@@ -165,7 +167,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.6.3...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.0
 [0.6.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.3
 [0.6.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.2
 [0.6.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.1
