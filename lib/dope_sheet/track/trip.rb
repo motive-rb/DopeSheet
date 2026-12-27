@@ -16,11 +16,11 @@ module DopeSheet
 
       def finish = timing.finish
 
-      def order = [start, 0]
+      def follows?(other) = Moment.to_come?(start, other.start)
 
       def starting?(time) = timing.starting?(time)
 
-      def over?(time) = finish <= time
+      def over?(time) = Moment.come?(finish, time)
 
       def at(time) = move.call(origin.at(time), progress(time))
 

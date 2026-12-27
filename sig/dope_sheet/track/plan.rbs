@@ -15,7 +15,9 @@ module DopeSheet
       # A plan of `trip` alone.
       def self.of: (Trip trip) -> Plan
 
-      # The entries, in order of when they start.
+      # The entries, in order of when they start. Those that start within a
+      # microsecond of each other start together, and can be out of order by that
+      # much.
       attr_reader entries: Array[Entry]
 
       # What the channel does at `time`.

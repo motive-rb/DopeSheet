@@ -19,7 +19,7 @@ module DopeSheet
 
       def to = move.to
 
-      def order = [start, 1]
+      def follows?(other) = Moment.come?(other.start, start)
 
       def after(leg) = leg.nudged(self)
 

@@ -10,7 +10,9 @@ module DopeSheet
 
       def start = change.start
 
-      def follows?(other) = (change.order <=> other.order) == 1
+      def to_come?(time) = Moment.to_come?(start, time)
+
+      def follows?(other) = change.follows?(other)
 
       def followed_by(change) = Entry.new(change:, leg: change.after(leg))
     end

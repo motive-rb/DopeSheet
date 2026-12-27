@@ -19,6 +19,9 @@ module DopeSheet
   # one as it was. What you add never changes where the track is at a time
   # before the move that you add starts. A track with thousands of finished
   # moves answers as quickly as one with ten.
+  #
+  # Two times within a microsecond of each other count as one, so what's said
+  # here of things that happen at the same time holds for `0.3` and `0.1 + 0.2`.
   class Track < Data
     # The channels a track moves, by name, and the number in each.
     type values = Hash[Symbol, Float]

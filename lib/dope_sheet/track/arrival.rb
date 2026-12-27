@@ -8,7 +8,7 @@ module DopeSheet
     class Arrival < Trip
       def join(channel) = [self, *channel.trip(finish).onward(finish)].reduce(channel) { |longer, trip| longer.go(trip) }
 
-      def onward(time) = (time < finish) ? [with(timing: timing.with(start: time))] : []
+      def onward(time) = over?(time) ? [] : [with(timing: timing.with(start: time))]
     end
   end
 end

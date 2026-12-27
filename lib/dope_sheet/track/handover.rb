@@ -8,7 +8,7 @@ module DopeSheet
     class Handover < Data.define(:leg, :time, :here)
       # A curve can be any lambda, so the speed is measured, over the
       # microsecond that DopeSheet's times are exact to, on each side.
-      GRAINS = [0.000_001, -0.000_001].freeze
+      GRAINS = [Moment::GRAIN, -Moment::GRAIN].freeze
 
       # Shares of the time that the trip had left, at which to look for how far
       # it would have gone. They're close together at first, for a channel that

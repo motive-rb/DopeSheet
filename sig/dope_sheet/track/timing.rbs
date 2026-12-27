@@ -27,8 +27,8 @@ module DopeSheet
       # When the move ends.
       attr_reader finish: Float
 
-      # Whether the move is only starting at `time`. One that also ends then
-      # isn't.
+      # Whether the move has gone no further than its start by `time`. One that also
+      # ends then has.
       def starting?: (Float time) -> bool
 
       # How much of the move's time has gone at `time`: 1 once it's over. A move

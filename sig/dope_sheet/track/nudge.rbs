@@ -21,8 +21,9 @@ module DopeSheet
       # The amount.
       def to: () -> Float
 
-      # When this starts, and 1, which puts it after a trip that starts then.
-      def order: () -> [Float, Integer]
+      # Whether this comes after `other` in a plan, as an amount does when it starts
+      # later or at the same time, so that it adds to a trip that it starts with.
+      def follows?: (Trip other) -> bool
 
       # `leg` with this added to it.
       def after: (Leg leg) -> Leg

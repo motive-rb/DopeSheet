@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `DopeSheet::Track` and `DopeSheet::Dial` count two times within a microsecond of each other as one, where times that round, such as `0.1 + 0.2` and `0.3`, used to count as different. A track had no numbers at the time of its first key, and a move that started there raised an `ArgumentError`. A cut came one frame late. An amount that started with a move was gone once the move arrived. Of two moves that started together, the one added first could win.
+
 ## [0.5.3] - 2026-12-27
 
 ### Fixed

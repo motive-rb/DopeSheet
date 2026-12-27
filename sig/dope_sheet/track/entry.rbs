@@ -23,6 +23,9 @@ module DopeSheet
       # When the entry starts to count.
       def start: () -> Float
 
+      # Whether the entry is still to start at `time`.
+      def to_come?: (Float time) -> bool
+
       # Whether this entry comes after one for `other`.
       def follows?: (Trip other) -> bool
 

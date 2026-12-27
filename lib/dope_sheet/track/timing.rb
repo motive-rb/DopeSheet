@@ -12,11 +12,11 @@ module DopeSheet
 
       def self.latest(trips) = at(trips.map(&:finish).max)
 
-      def starting?(time) = time == start && under_way?(time)
+      def starting?(time) = Moment.come?(time, start) && under_way?(time)
 
       def progress(time) = under_way?(time) ? share(time) : 1.0
 
-      private def under_way?(time) = time < finish && start.finite?
+      private def under_way?(time) = Moment.to_come?(finish, time) && start.finite?
 
       private def share(time) = (time - start).fdiv(finish - start)
     end

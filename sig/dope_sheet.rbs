@@ -4,6 +4,14 @@
 # Timing for animation, as an animator's dope sheet sets it down: given a
 # time, where things are, how far each motion has gone, and which cues fall
 # in a span. Every answer is a function of the time alone, so any moment can
-# be asked for, in any order. Times are in seconds.
+# be asked for, in any order.
+#
+# Times are in seconds, and exact to a microsecond. Adding decimals rounds, so
+# `0.1 + 0.2` comes a hair after `0.3`, and a cut that's meant to be on a
+# frame can start a hair after it. So a time within a microsecond of the
+# moment something starts, falls, or ends counts as that moment, in every
+# answer that turns on one: which scene has started, which cues fall in a
+# range, or whether a channel has cut to its next number. Times further apart
+# than a microsecond never count as one.
 module DopeSheet
 end

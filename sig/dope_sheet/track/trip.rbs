@@ -38,10 +38,11 @@ module DopeSheet
       # When the channel arrives.
       def finish: () -> Float
 
-      # When this starts, and 0, which puts it before an amount that starts then.
-      def order: () -> [Float, Integer]
+      # Whether this comes after `other` in a plan, as a trip that starts later
+      # does.
+      def follows?: (Trip other) -> bool
 
-      # Whether the channel is only leaving at `time`.
+      # Whether the channel has gone no further than where it leaves from by `time`.
       def starting?: (Float time) -> bool
 
       # Whether the channel has arrived by `time`.

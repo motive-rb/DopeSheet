@@ -20,7 +20,7 @@ module DopeSheet
 
       private def first(count) = with(entries: entries.first(count))
 
-      private def started(time) = count { it.start > time }
+      private def started(time) = count { it.to_come?(time) }
 
       private def place(change) = count { it.follows?(change) }
 

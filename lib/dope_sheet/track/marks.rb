@@ -10,9 +10,9 @@ module DopeSheet
 
       def add(timing) = with(timings: timings.dup.insert(count(timing.finish), timing))
 
-      def before(time) = with(timings: timings.select { it.start <= time })
+      def before(time) = with(timings: timings.select { Moment.come?(it.start, time) })
 
-      def stopped(time) = with(timings: [*timings.take_while { it.finish < time }, Timing.at(time)])
+      def stopped(time) = with(timings: [*timings.take_while { Moment.to_come?(time, it.finish) }, Timing.at(time)])
 
       def times = timings.drop(1).map(&:finish)
 
@@ -20,7 +20,7 @@ module DopeSheet
 
       def latest(time) = timings.fetch(count(time) - 1).finish
 
-      private def count(time) = timings.bsearch_index { it.finish > time } || timings.size
+      private def count(time) = timings.bsearch_index { Moment.to_come?(it.finish, time) } || timings.size
     end
   end
 end

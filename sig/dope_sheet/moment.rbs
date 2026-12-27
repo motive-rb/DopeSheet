@@ -2,9 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  # When something starts, falls, or ends, as DopeSheet compares it with a time.
-  # Adding decimals rounds, so that `0.1 + 0.2` comes a hair after `0.3`, and a
-  # time within a microsecond of a moment counts as that moment.
+  # When something starts, falls, or ends, and how a time compares with it: one
+  # within a microsecond of the moment counts as the moment.
   module Moment
     # A microsecond, in seconds: how far apart two times can be and still count as
     # one.
