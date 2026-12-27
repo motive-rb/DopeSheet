@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Sheet
+    # The cues of a sheet.
+    class CueList < Data
+      # The list `cues`, or a list of the cues in an Array.
+      def self.of: (Array[Cue] | CueList cues) -> CueList
+
+      # A list of `cues`, which are in order of time.
+      def self.new: (cues: Array[Cue]) -> instance
+
+      def initialize: (cues: Array[Cue]) -> void
+
+      # The cues, in order of time; of cues within a microsecond of each other, in
+      # the order they were added.
+      attr_reader cues: Array[Cue]
+
+      # The list with `cue` in its place.
+      def add: (Cue cue) -> CueList
+
+      # The cues that fall in `range`, in order.
+      def cues_in: (Range[Float?] range) -> Array[Cue]
+    end
+  end
+end

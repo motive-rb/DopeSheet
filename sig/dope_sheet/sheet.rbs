@@ -36,14 +36,17 @@ module DopeSheet
     # A sheet with `parts`, `cues`, and `beat`: none unless given.
     def self.new: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue], ?beat: Beat?) -> instance
 
-    def initialize: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue], ?beat: Beat?) -> void
+    def initialize: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue] | CueList, ?beat: Beat?) -> void
 
     # The parts, by name.
     attr_reader parts: Hash[Symbol, _Part]
 
     # The cues, in order of time; of cues at one time, or within a microsecond
     # of each other, in the order they were cued.
-    attr_reader cues: Array[Cue]
+    def cues: () -> Array[Cue]
+
+    # Everything the sheet has been given to cue.
+    attr_reader cue_list: CueList
 
     # The sheet's beat, or `nil`.
     attr_reader beat: Beat?
@@ -72,6 +75,6 @@ module DopeSheet
     #     sheet = DopeSheet::Sheet.new.cue(0.1 + 0.2, :step)   # at 0.30000000000000004
     #     sheet.cues_in(0.2...0.3).size                        # => 0
     #     sheet.cues_in(0.3...0.4).size                        # => 1
-    def cues_in: (Range[Float] range) -> Array[Cue]
+    def cues_in: (Range[Float?] range) -> Array[Cue]
   end
 end

@@ -9,7 +9,14 @@ module DopeSheet
   end
 
   class Sheet < Data.define(:parts, :cues, :beat)
-    def initialize(parts: {}, cues: [], beat: nil) = super
+    alias cue_list cues
+
+    def initialize(parts: {}, cues: [], beat: nil)
+      cues = CueList.of(cues)
+      super
+    end
+
+    def cues = cues_in(nil..)
 
     def put(name, part) = with(parts: parts.merge(name => part))
 
@@ -17,11 +24,8 @@ module DopeSheet
 
     def at(time) = parts.transform_values { it.at(time) }
 
-    def cue(time, name, **details)
-      earlier, later = cues.partition { Moment.come?(it.time, time) }
-      with(cues: [*earlier, Cue.new(time:, name:, details:), *later])
-    end
+    def cue(time, name, **details) = with(cues: cue_list.add(Cue.new(time:, name:, details:)))
 
-    def cues_in(range) = cues.select { Moment.in?(it.time, range) }
+    def cues_in(range) = cue_list.cues_in(range)
   end
 end
