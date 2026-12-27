@@ -75,6 +75,21 @@ platforms.linux-x64 = { asset_pattern = "Conveyance-x86_64-linux.tar.gz", checks
 platforms.windows-x64 = { asset_pattern = "Conveyance-x64-mingw-ucrt.zip", checksum = "sha256:8fd009d812aba3d5546208d42144dc602f5dfdf753569c6bb7d689faa0487629" }
 platforms.windows-arm64 = { asset_pattern = "Conveyance-x64-mingw-ucrt.zip", checksum = "sha256:8fd009d812aba3d5546208d42144dc602f5dfdf753569c6bb7d689faa0487629" }
 
+# Cutter's command line, whose lint fails the gate at a mistake in
+# .config/cutter.yml or CHANGELOG.md that Cutter's workflows would refuse
+# (rake cutter). Keep it the release that the workflows in .github/workflows/
+# pin, so that the gate checks by their rules. Windows on ARM64 gets the x64
+# build, as for Alibi.
+[tools."github:setdef/Cutter"]
+version = "2.12.0"
+strip_components = 1
+bin_path = "."
+platforms.macos-arm64 = { asset_pattern = "cutter-arm64-darwin.tar.gz", checksum = "sha256:c123b5e5289a86858fde60ff1df4a93baa3ac320506604575665cdd809560bb5" }
+platforms.linux-x64 = { asset_pattern = "cutter-x86_64-linux.tar.gz", checksum = "sha256:1717fb44a348076f2b326ff8b2a6f61429ae4dc486b01966e1d4c24bdbc8fa2f" }
+platforms.linux-arm64 = { asset_pattern = "cutter-aarch64-linux.tar.gz", checksum = "sha256:614701864149936145c4bc5f415d86c54ed68c23eaea00af03346fd628f133d4" }
+platforms.windows-x64 = { asset_pattern = "cutter-x64-mingw-ucrt.zip", checksum = "sha256:29563768e83e4fccaddf85a68fc2c6347c2bd049a2530c87b4b595d04a42af1b" }
+platforms.windows-arm64 = { asset_pattern = "cutter-x64-mingw-ucrt.zip", checksum = "sha256:29563768e83e4fccaddf85a68fc2c6347c2bd049a2530c87b4b595d04a42af1b" }
+
 # Ruby 4.1.0, which the gate and the gem's users' newest tools run on:
 # Outfit's build of it, from the newest release of outfit-rb/builds, by the
 # URL and SHA-256 that the release's SHA256SUMS lists. Move the pin with each

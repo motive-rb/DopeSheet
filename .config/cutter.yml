@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# yaml-language-server: $schema=https://raw.githubusercontent.com/setdef/Cutter/245f05b4c758a70689a83c9ce91db830f723fba7/schema/cutter.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/setdef/Cutter/8499e0a2ebb88f1ea05ee57cdfb31d84cc85b06e/schema/cutter.schema.json
 
 # The settings of setdef/Cutter's version, release, and build cop workflows,
 # which .github/workflows/ci.yml and build-cop.yml call
@@ -23,6 +23,12 @@ version-files:
   - path: Gemfile.lock
     kind: Gemfile.lock
     name: dope_sheet
+
+# Only the newest release gets security fixes (SECURITY.md), so Cutter carries
+# no fix to an older version.
+backports:
+  fixed: []
+  security: []
 
 # gate.yml gives each push a separate run, so its red run shows the build cop
 # which commit broke trunk, without a bisection.

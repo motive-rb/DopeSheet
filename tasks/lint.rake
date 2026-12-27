@@ -39,6 +39,11 @@ task :conveyance do
   sh "conveyance", "check"
 end
 
+desc "Fail when Cutter's workflows would refuse .config/cutter.yml or CHANGELOG.md"
+task :cutter do
+  sh "cutter", "lint"
+end
+
 # CrossLint lists the project's files with git, as RuboCop's task does, and
 # fetches the shared plugins that .config/crosslint/config.kdl lists into a
 # cache of the user's, outside the repository, the first time it needs them.
