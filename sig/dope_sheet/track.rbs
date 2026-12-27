@@ -15,6 +15,9 @@ module DopeSheet
   #     card.at(1.5)                # => { x: 500.0, y: 500.0 }
   #     card.at(2.0)                # => { x: 900.0, y: 400.0 }
   #
+  # A channel can also hold something that isn't a number, such as a mood or a
+  # drawing, until it changes. List it in `steps`.
+  #
   # A track is a value: adding to one answers a new track and leaves the old
   # one as it was. What you add never changes where the track is at a time
   # before the move that you add starts. A track with thousands of finished
@@ -23,21 +26,42 @@ module DopeSheet
   # Two times within a microsecond of each other count as one, so what's said
   # here of things that happen at the same time holds for `0.3` and `0.1 + 0.2`.
   class Track < Data
-    # The channels a track moves, by name, and the number in each.
-    type values = Hash[Symbol, Float]
+    # What each channel has, by name: a number, or anything at all in a channel in
+    # `steps`.
+    type values = Hash[Symbol, untyped]
 
     # What a key or a move can give a channel: a number to go to, or a Move, for
-    # a channel that needs a curve or a bend that the others don't.
-    type change = Float | Move
+    # a channel that needs a curve or a bend that the others don't. A channel in
+    # `steps` can be given anything, and a Move there stands for its `to`.
+    type change = untyped
 
-    # A track without keys, which is nowhere yet. `steps` lists the channels
-    # that will cut from one number to the next rather than move, such as the
-    # order things are drawn in.
+    # A track without keys, which is nowhere yet. The channels listed in `steps`
+    # will hold a value until it changes, and every other channel will move from
+    # number to number.
     def self.new: (?steps: Array[Symbol]) -> instance
 
     def initialize: (?steps: Array[Symbol], ?rig: Rig) -> void
 
-    # The channels that cut, at the middle of each move as its curve eases it.
+    # The channels that hold a value until it changes. The value can be anything,
+    # such as a Symbol, a String, or an object of yours. It changes when a key
+    # arrives, or when a move starts:
+    #
+    #     face = DopeSheet::Track.new(steps: [:mood])
+    #       .key(0.0, mood: :calm, tilt: 0.0)
+    #       .key(2.0, mood: :worried)
+    #       .move(3.0, over: 0.5, mood: :relieved, tilt: 8.0)
+    #     face.at(1.9)                # => { mood: :calm, tilt: 0.0 }
+    #     face.at(2.0)                # => { mood: :worried, tilt: 0.0 }
+    #     face.at(3.25)               # => { mood: :relieved, tilt: 4.0 }
+    #
+    # The channel changes at once, so it doesn't use the curve that a key or a move
+    # is given, or how long a move takes. It's never on its way anywhere, so a move
+    # doesn't take over from a key that arrives later: both of them change it. To
+    # change it halfway through a move of other channels, give it a move of its own
+    # there.
+    #
+    # The channel holds the object that you give it, and not a copy. If you change
+    # that object, it has changed at every time.
     attr_reader steps: Array[Symbol]
 
     # Everything the track has been given to do.
@@ -46,7 +70,8 @@ module DopeSheet
     # The track with a key at `time`, when each channel in `changes` arrives at
     # the number given for it there. The channel leaves when the track last
     # arrived, and moves along `ease`, an Ease curve, which is `:linear` unless
-    # given. Every other channel carries on with what it was doing.
+    # given. A channel in `steps` keeps the value it has until `time`. Every other
+    # channel carries on with what it was doing.
     #
     # An amount that `move_by` adds while the channel is on its way stays added, so
     # the channel arrives that far from the key's number. One that was added before
@@ -59,7 +84,8 @@ module DopeSheet
     # in it waits at its first number.
     #
     # Raises KeyError for a channel that the first key didn't set, and for a
-    # curve that Ease doesn't have.
+    # curve that Ease doesn't have. Raises TypeError for a channel that isn't in
+    # `steps` and isn't given a number.
     def key: (Float time, ?ease: Ease::curve, **change changes) -> Track
 
     # The track with a key at `time` that doesn't move anything, so that a key
@@ -89,10 +115,11 @@ module DopeSheet
     #
     # Of two moves of a channel that start at the same time, the one that you add
     # later takes over. With an `over` of 0, the channels cut to their numbers at
-    # `time`.
+    # `time`, as a channel in `steps` always does.
     #
     # Raises KeyError for a channel that the first key didn't set, and for a
-    # curve that Ease doesn't have. Raises ArgumentError for a move that starts
+    # curve that Ease doesn't have. Raises TypeError for a channel that isn't in
+    # `steps` and isn't given a number. Raises ArgumentError for a move that starts
     # before the first key, or that has a negative `over`.
     def move: (Float time, over: Float, ?ease: Ease::curve, **change changes) -> Track
 
@@ -129,13 +156,14 @@ module DopeSheet
     # starts in the middle of it arrives at its number, whichever hops are still to
     # come.
     #
-    # Raises KeyError and ArgumentError as `move` does, and ArgumentError for a
-    # channel in `steps`, which can't go part of the way to a number.
+    # Raises the errors that `move` does, and ArgumentError for a channel in
+    # `steps`, which can't go part of the way.
     def move_by: (Float time, over: Float, ?ease: Ease::curve, **change amounts) -> Track
 
     # The track without the keys and moves that start after `time`, so that it
     # can go somewhere else from then on. A move that has started by then, one
-    # that starts at `time` included, still arrives, and a hold still holds.
+    # that starts at `time` included, still arrives, and a hold still holds. When the
+    # moves to a key have started, the key changes the channels in `steps` too.
     # Before the first key, a track without keys.
     #
     # To stop a move that's under way, use `from`.
@@ -150,13 +178,13 @@ module DopeSheet
     # To let the moves that are under way finish, use `before`.
     def from: (Float time) -> Track
 
-    # The number in each channel at `time`, or `nil` before the first key. For one
-    # channel's number, use `[]`.
+    # What each channel has at `time`, or `nil` before the first key. For one
+    # channel, use `[]`.
     def at: (Float time) -> values?
 
-    # One channel of the track, as a part that answers a number instead of a Hash,
-    # for something that needs one number that moves, such as the pitch of a
-    # filter:
+    # One channel of the track, as a part that answers what the channel has instead
+    # of a Hash, for something that needs one number that moves, such as the pitch
+    # of a filter:
     #
     #     camera = DopeSheet::Track.new.key(0.0, zoom: 1.0, x: 0.0).key(3.0, zoom: 2.0)
     #     camera[:zoom].at(1.5)       # => 1.5
@@ -176,8 +204,7 @@ module DopeSheet
     # Raises KeyError for a channel that the first key didn't set.
     def []: (Symbol name) -> Channel
 
-    # The number in each channel once every move has arrived, or `nil` without
-    # keys.
+    # What each channel has once every move has arrived, or `nil` without keys.
     def last: () -> values?
 
     # The keys, in order of time, with where the whole track is at each. A hold
@@ -188,7 +215,7 @@ module DopeSheet
     def start: () -> Float
 
     # The time by which every move has arrived and every hold is over, or 0
-    # without keys.
+    # without keys. A channel in `steps` has arrived as soon as it changes.
     def finish: () -> Float
 
     private def add: (Float time, Hash[Symbol, Trip] trips) -> Track

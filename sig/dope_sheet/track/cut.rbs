@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # How a channel in a track's `steps` gets to a value, which can be anything: it
+    # keeps what it has, and changes at once.
+    class Cut < Move
+      # A change to `to`, along no curve.
+      def self.new: (to: untyped, ?ease: Ease::curve?, ?bend: untyped) -> instance
+
+      def initialize: (to: untyped, ?ease: Ease::curve?, ?bend: untyped) -> void
+
+      # Nothing, since a held channel can have anything.
+      def others: () -> Array[untyped]
+
+      # A change when `timing` starts, however long it lasts.
+      def trip: (Timing timing) -> Hold
+
+      # A change when `timing` ends.
+      def arrival: (Timing timing) -> Hold
+    end
+  end
+end

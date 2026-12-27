@@ -6,6 +6,9 @@ module DopeSheet
     # A channel's trip to a key. A key between it and where it leaves from is a
     # stop on its way, rather than the end of it.
     class Arrival < Trip
+      # The trip to a key for each of `moves`, by channel, all at `timing`.
+      def self.all: (Hash[Symbol, Move] moves, Timing timing) -> Hash[Symbol, Trip]
+
       # `channel` making this trip, as a stop on its way to a later key, if it's
       # on its way to one when this trip arrives.
       def join: (Channel channel) -> Channel

@@ -33,6 +33,6 @@ module DopeSheet
 
     private def add(time, trips) = with(rig: rig.by(time).add(trips))
 
-    private def moves(changes) = Move.all(steps, **changes)
+    private def moves(changes) = Changes.moves(steps, **changes)
   end
 end

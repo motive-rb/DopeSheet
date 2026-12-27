@@ -15,9 +15,9 @@ module DopeSheet
     #     hop.at(0.5)                 # => { x: 40.0, y: -30.0 }
     class Move < Data
       # A move to `to` along `ease`, an Ease curve, or along the curve of the key
-      # or the move it's given to when `ease` is `nil`. With a `bend`, the channel moves along a quadratic
-      # Bézier curve whose control point is `bend`: it heads for that number,
-      # and turns to `to` before it gets there.
+      # or the move it's given to when `ease` is `nil`. With a `bend`, the channel
+      # moves along a quadratic Bézier curve whose control point is `bend`: it
+      # heads for that number, and turns to `to` before it gets there.
       def self.new: (to: Float, ?ease: Ease::curve?, ?bend: Float?) -> instance
 
       def initialize: (to: Float, ?ease: Ease::curve?, ?bend: Float?) -> void
@@ -32,10 +32,6 @@ module DopeSheet
       # The number the channel bends toward on the way, or `nil`.
       attr_reader bend: Float?
 
-      # The moves that `changes` ask for, by channel: along `ease`, for those
-      # without a curve, and a Cut for each channel in `steps`.
-      def self.all: (Array[Symbol] steps, ?ease: Ease::curve, **change changes) -> Hash[Symbol, Move]
-
       # The move that `change` asks for, along `ease` when it's a number or
       # doesn't have a curve. Raises KeyError for a curve that Ease doesn't have.
       def self.along: (Ease::curve ease, change change) -> Move
@@ -43,6 +39,16 @@ module DopeSheet
       private def self.like: (Move move, Ease::curve ease) -> Move
 
       private def self.known: (Ease::curve ease) -> Ease::curve
+
+      # What this was given that isn't a number, and has to be one.
+      def others: () -> Array[untyped]
+
+      # The trip that a channel makes when it moves this way at `timing`.
+      def trip: (Timing timing) -> Trip
+
+      # The trip that a channel makes when it moves this way to a key, leaving and
+      # arriving at `timing`.
+      def arrival: (Timing timing) -> Arrival
 
       # Where a channel that left from `value` is once `progress` of the time
       # has gone, from 0 to 1: exactly at `to` once all of it has.
@@ -55,12 +61,6 @@ module DopeSheet
       # This move with `share` times its number and its bend.
       def scaled: (Float share) -> Move
 
-      private def between: (Float value, Float eased) -> Float
-    end
-
-    # How a channel in a track's `steps` gets to a number: it cuts there, once
-    # its curve is halfway.
-    class Cut < Move
       private def between: (Float value, Float eased) -> Float
     end
   end

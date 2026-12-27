@@ -102,12 +102,6 @@ class TrackMoveByTest < Minitest::Test
 
   def test_adding_an_amount_never_changes_an_earlier_answer = assert_equal (0..30).map { DRAIN.at(it / 10.0) }, (0..30).map { DRAIN.move_by(3.0, over: 1.0, level: 9.0).at(it / 10.0) }
 
-  def test_an_amount_for_a_stepped_channel_is_an_error
-    error = assert_raises(ArgumentError) { Track.new(steps: %i[layer]).key(0.0, x: 0.0, layer: 1).move_by(1.0, over: 1.0, x: 1.0, layer: 1) }
-
-    assert_equal "can't move [:layer] by an amount, since the track's steps cut from one number to the next", error.message
-  end
-
   def test_an_amount_for_a_channel_the_track_does_not_have_is_an_error = assert_raises(KeyError) { GLASS.move_by(1.0, over: 1.0, tilt: 1.0) }
 
   def test_an_amount_before_the_first_key_or_that_takes_less_than_no_time_is_an_error

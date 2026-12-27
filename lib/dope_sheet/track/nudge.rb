@@ -8,9 +8,9 @@ module DopeSheet
     class Nudge < Trip
       def self.all(moves, timing)
         cuts = moves.select { |_, move| move.is_a?(Cut) }
-        raise ArgumentError, "can't move #{cuts.keys} by an amount, since the track's steps cut from one number to the next" if cuts.any?
+        raise ArgumentError, "can't move #{cuts.keys} by an amount, since the track's steps hold a value until it changes" if cuts.any?
 
-        super
+        moves.transform_values { new(timing:, move: it) }
       end
 
       def self.sum(nudges) = new(timing: Timing.latest(nudges), move: Move.new(to: nudges.sum(&:to)))

@@ -27,12 +27,6 @@ class TrackMovesTest < Minitest::Test
 
   def test_a_move_can_bend = assert_equal 75.0, Track.new.key(0.0, x: 0.0).move(1.0, over: 1.0, x: Track::Move.new(to: 100.0, bend: 100.0)).at(1.5)[:x]
 
-  def test_a_move_cuts_a_stepped_channel_halfway
-    track = Track.new(steps: %i[layer]).key(0.0, layer: 1).move(1.0, over: 1.0, layer: 9).move(1.25, over: 1.0, layer: 5)
-
-    assert_equal [1, 1, 5], [1.5, 1.7, 1.75].map { track.at(it)[:layer] }
-  end
-
   def test_a_key_leaves_when_the_last_move_arrives = assert_equal [10.0, 5.0], [FACE.key(4.0, sway: 0.0).at(3.0)[:sway], FACE.key(4.0, sway: 0.0).at(3.5)[:sway]]
 
   def test_a_key_during_a_move_leaves_when_the_track_last_arrived = assert_equal 0.5, FACE.key(1.3, brow: 1.0).at(0.65)[:brow]

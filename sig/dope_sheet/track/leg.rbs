@@ -23,8 +23,8 @@ module DopeSheet
       # The leg with `nudge` added too.
       def nudged: (Nudge nudge) -> Leg
 
-      # The channel's number at `time`.
-      def at: (Float time) -> Float
+      # What the channel has at `time`.
+      def at: (Float time) -> untyped
 
       # When the channel last arrived, or an amount had last been added, as of
       # `time`.

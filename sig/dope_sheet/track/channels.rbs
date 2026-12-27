@@ -16,7 +16,7 @@ module DopeSheet
       # The channel named `name`. Raises KeyError for a name that none of them has.
       def []: (Symbol name) -> Channel
 
-      # The number in each channel at `time`, by name.
+      # What each channel has at `time`, by name.
       def at: (Float time) -> values
 
       # The channels making a key's `trips`, by name. The first key's set which

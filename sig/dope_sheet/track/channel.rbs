@@ -3,7 +3,7 @@
 
 module DopeSheet
   class Track
-    # One number of a track, such as its `x`, at every time: where its trips
+    # One channel of a track, such as its `x`, at every time: where its trips
     # take it, and the amounts added to those. It's a part, so it can go wherever a
     # part can go. Track#[] answers one, and a Dial turns one.
     class Channel < Data
@@ -21,9 +21,10 @@ module DopeSheet
       # The trips the channel makes and the amounts added to them.
       attr_reader plan: Plan
 
-      # The channel's number at `time`. Before the track's first key, the channel is
-      # already at its first number.
-      def at: (Float time) -> Float
+      # What the channel has at `time`: a number, or anything for a channel in the
+      # track's `steps`. Before the track's first key, it already has the first thing
+      # it was given.
+      def at: (Float time) -> untyped
 
       # The trip that the channel is on at `time`, or was on last.
       def trip: (Float time) -> Trip

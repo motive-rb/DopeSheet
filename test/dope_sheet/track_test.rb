@@ -26,7 +26,7 @@ class TrackTest < Minitest::Test
 
   def test_a_channel_can_move_along_a_curve_of_its_own = assert_equal 0.5, DEAL.at(1.5)[:flip]
 
-  def test_a_stepped_channel_cuts_to_its_next_value_halfway_along_the_eased_motion = assert_equal [1, 9], [DEAL.at(1.2)[:layer], DEAL.at(1.25)[:layer]]
+  def test_a_held_channel_keeps_its_value_until_the_key = assert_equal [1, 9], [DEAL.at(1.9999)[:layer], DEAL.at(2.0)[:layer]]
 
   def test_a_channel_can_bend_toward_a_point_on_the_way
     arc = Track.new.key(0.0, x: 0.0).key(1.0, x: Move.new(to: 100.0, bend: 100.0))
@@ -95,7 +95,7 @@ class TrackTest < Minitest::Test
     assert_equal [800.0, 50.0], [track.at(1.5)[:x], track.at(2.0)[:x]]
   end
 
-  def test_a_key_has_the_number_in_each_channel_then = assert_equal({ x: 300.0, y: 500.0, flip: 0.5, layer: 9 }, DEAL.key(1.5, x: 300.0).keys.fetch(1).values)
+  def test_a_key_has_the_number_in_each_channel_then = assert_equal({ x: 300.0, y: 500.0, flip: 0.5, layer: 1 }, DEAL.key(1.5, x: 300.0).keys.fetch(1).values)
 
   def test_before_forgets_the_moves_that_have_not_started
     track = DEAL.key(3.0, x: 0.0)

@@ -6,6 +6,8 @@
 module DopeSheet
   class Track
     class Arrival < Trip
+      def self.all(moves, timing) = moves.transform_values { it.arrival(timing) }
+
       def join(channel) = channel.trip(finish).by_way_of(self).reduce(channel) { |longer, trip| longer.go(trip) }
 
       def by_way_of(stop) = [stop.on(self), *onward(stop.finish)]

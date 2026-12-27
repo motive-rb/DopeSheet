@@ -5,8 +5,8 @@ module DopeSheet
   class Track
     # Where a trip leaves from, which may still be moving: a Rest, or a Leg.
     interface _Origin
-      # The channel's number at `time`, but for the trip that leaves.
-      def at: (Float time) -> Float
+      # What the channel has at `time`, but for the trip that leaves.
+      def at: (Float time) -> untyped
 
       # The amounts still being added at `time`.
       def going: (Float time) -> Nudges
@@ -15,15 +15,15 @@ module DopeSheet
     # A channel that isn't moving.
     class Rest < Data
       # A channel at `to`.
-      def self.new: (Float to) -> instance
+      def self.new: (untyped to) -> instance
 
-      def initialize: (Float to) -> void
+      def initialize: (untyped to) -> void
 
-      # The number the channel has.
-      attr_reader to: Float
+      # What the channel has.
+      attr_reader to: untyped
 
-      # The same number at every time.
-      def at: (Float _time) -> Float
+      # The same at every time.
+      def at: (Float _time) -> untyped
 
       # None at any time.
       def going: (Float _time) -> Nudges

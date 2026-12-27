@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A channel in the `steps` of a `DopeSheet::Track` can hold any value until it changes, such as a Symbol, a String, or an object of yours.
+
+### Changed
+
+- **Breaking:** A channel in the `steps` of a `DopeSheet::Track` changes when a key arrives or when a move starts, where it used to change halfway along the curve. If you want the change halfway through a move of other channels, give the channel a move of its own there.
+- **Breaking:** A move of a channel in `steps` has arrived as soon as it starts, whatever its `over`, so `finish` and the keys that you add after it don't wait for it. It doesn't take over from a key that arrives later, so that key now changes the channel too. If you don't want that change, leave the channel out of the key.
+- **Breaking:** `DopeSheet::Track#key`, `move`, and `move_by` raise a `TypeError` that names the channel when you give anything but a number to a channel that isn't in `steps`. List the channel in `steps` if it's to hold something else.
+
 ## [0.5.5] - 2026-12-27
 
 ### Fixed

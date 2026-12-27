@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # A channel that keeps what it has until this arrives, and then has what this
+    # was given. That's how a channel in a track's `steps` changes, and how any
+    # channel stops. It joins a channel as a key does, so that a later key still
+    # arrives: a channel that holds isn't on its way there, to be sent elsewhere.
+    class Hold < Arrival
+      # A channel that has `value` from `time` on.
+      def self.from: (Float time, untyped value) -> Hold
+
+      # What the channel has at `time`.
+      def at: (Float time) -> untyped
+
+      private def origin_after: (Leg leg) -> _Origin
+    end
+  end
+end

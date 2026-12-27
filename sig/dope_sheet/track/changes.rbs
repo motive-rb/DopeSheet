@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # Turns what a key or a move is given for each channel into moves.
+    class Changes < Data
+      # For a track whose `steps` are held, and for moves along `ease` when they
+      # don't have a curve.
+      def self.new: (steps: Array[Symbol], ease: Ease::curve) -> instance
+
+      def initialize: (steps: Array[Symbol], ease: Ease::curve) -> void
+
+      # The moves that `changes` ask for in a track with `steps`, along `ease`, which
+      # is `:linear` unless given.
+      def self.moves: (Array[Symbol] steps, ?ease: Ease::curve, **untyped changes) -> Hash[Symbol, Move]
+
+      # The channels that hold a value until it changes.
+      attr_reader steps: Array[Symbol]
+
+      # The curve for the moves that don't have one.
+      attr_reader ease: Ease::curve
+
+      # The move that each of `changes` asks for, by channel: a Cut for a channel in
+      # `steps`. Raises TypeError for any other channel that isn't given a number,
+      # and KeyError for a curve that Ease doesn't have.
+      def moves: (Hash[Symbol, untyped] changes) -> Hash[Symbol, Move]
+
+      private def kind: (Symbol name) -> singleton(Move)
+
+      private def checked: (Symbol name, Move move) -> Move
+
+      private def refuse: (Symbol name, untyped other) -> bot
+    end
+  end
+end

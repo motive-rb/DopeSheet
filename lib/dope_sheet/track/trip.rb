@@ -8,9 +8,7 @@ module DopeSheet
     class Trip < Data.define(:timing, :move, :origin, :since)
       def initialize(timing:, move:, origin: Rest.new(move.to), since: timing.start) = super
 
-      def self.all(moves, timing) = moves.transform_values { new(timing:, move: it) }
-
-      def self.cut(time, to) = new(timing: Timing.at(time), move: Move.new(to:))
+      def self.all(moves, timing) = moves.transform_values { it.trip(timing) }
 
       def start = timing.start
 
@@ -26,13 +24,15 @@ module DopeSheet
 
       def landed(time) = over?(time) ? finish : since
 
-      def after(leg) = Leg.new(trip: with(origin: leg.origin_at(start), since: leg.landed(start)))
+      def after(leg) = Leg.new(trip: with(origin: origin_after(leg), since: leg.landed(start)))
 
       def going(time) = origin.going(time).scaled(move.kept(progress(time)))
 
       def join(channel) = channel.go(self)
 
       def by_way_of(stop) = [stop]
+
+      private def origin_after(leg) = leg.origin_at(start)
 
       private def progress(time) = timing.progress(time)
     end

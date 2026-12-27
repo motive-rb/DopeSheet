@@ -35,7 +35,7 @@ module DopeSheet
       # The rig with every channel staying from `time` on where it is then.
       def stopped: (Float time) -> Rig
 
-      # The number in each channel at `time`, by name.
+      # What each channel has at `time`, by name.
       def at: (Float time) -> values
 
       # The time of the first key, or 0 without keys.

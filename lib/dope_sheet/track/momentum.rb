@@ -6,7 +6,7 @@
 module DopeSheet
   class Track
     class Momentum < Data.define(:from, :speed, :reach)
-      def spent(time) = (speed * reach).positive? ? coast(time) : Trip.cut(time, from)
+      def spent(time) = (speed * reach).positive? ? coast(time) : Hold.from(time, from)
 
       # Going on along the old move instead would stop the channel dead where that
       # one ends, and spending the speed over the whole of the next move would
