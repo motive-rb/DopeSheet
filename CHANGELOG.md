@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-27
+
 ### Fixed
 
 - `DopeSheet::Typing`, `DopeSheet::Tween`, and `DopeSheet::Fade` count a time up to a microsecond before a key falls, a tween ends, or a fade cuts or ends as that moment. A tween from `0.1` for `0.2` seconds wasn't done at `0.3`, and a key typed at `0.1 + 0.2` hadn't been typed by then.
@@ -107,7 +109,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.3
 [0.5.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.2
 [0.5.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.1
 [0.5.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.0
