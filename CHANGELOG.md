@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-27
+
 ### Fixed
 
 - A key that you add to a `DopeSheet::Track` on a channel's way to a later key arrives at the number you give it. It missed the number when the channel had set off for the later key at the time that another channel's move was going to arrive, and you had since sent that other channel somewhere else.
@@ -119,7 +121,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.5.4...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.5.5...HEAD
+[0.5.5]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.5
 [0.5.4]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.4
 [0.5.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.3
 [0.5.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.2
