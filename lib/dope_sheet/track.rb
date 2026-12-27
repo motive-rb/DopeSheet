@@ -21,6 +21,8 @@ module DopeSheet
 
     def at(time) = rig.by(time).at(time)
 
+    def [](name) = rig.channels[name]
+
     def last = at(Float::INFINITY)
 
     def keys = Key.all(rig)

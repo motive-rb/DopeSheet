@@ -18,6 +18,8 @@ class SheetTest < Minitest::Test
 
   def test_says_where_each_part_is_at_a_time = assert_equal({ mark: 1.0, card: { x: 5.0 } }, SPLASH.at(0.5))
 
+  def test_one_channel_of_a_track_is_a_part_like_any_other = assert_equal({ mark: 1.0, card: { x: 5.0 }, pitch: 5.0 }, SPLASH.put(:pitch, SPLASH[:card][:x]).at(0.5))
+
   def test_a_part_is_found_by_name = assert_instance_of DopeSheet::Fade, SPLASH[:mark]
 
   def test_keeps_its_cues_in_order_of_time = assert_equal [0.0, 0.5, 1.0], SPLASH.cues.map(&:time)

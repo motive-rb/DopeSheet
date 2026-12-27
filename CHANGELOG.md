@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `DopeSheet::Track#[]` answers one channel of a track as a part, such as `camera[:zoom]`. Its `at` answers a number, and it can go on a `DopeSheet::Sheet` like any other part. Before the track's first key, it's already at the channel's first number.
+
 ## [0.4.0] - 2026-12-27
 
 ### Changed

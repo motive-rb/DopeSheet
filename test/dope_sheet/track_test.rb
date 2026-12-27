@@ -127,6 +127,21 @@ class TrackTest < Minitest::Test
     end
   end
 
+  def test_one_channel_answers_the_number_that_the_whole_track_has_for_it = (10..30).each do |tenths|
+    assert_equal DEAL.at(tenths / 10.0), DEAL.at(1.0).keys.to_h { |name| [name, DEAL[name].at(tenths / 10.0)] }
+  end
+
+  def test_one_channel_has_the_first_keys_number_before_it = assert_equal [500.0, 500.0], [DEAL[:y].at(0.5), DEAL[:y].at(-Float::INFINITY)]
+
+  def test_one_channel_waits_at_its_first_number_when_an_earlier_key_does_not_name_it = assert_equal [500.0, 0.0], [DEAL.key(0.0, x: 0.0)[:y].at(-1.0), DEAL.key(0.0, x: 0.0)[:x].at(-1.0)]
+
+  def test_asking_for_a_channel_the_track_does_not_have_is_an_error
+    error = assert_raises(KeyError) { DEAL[:z] }
+
+    assert_equal "no channel :z among [:x, :y, :flip, :layer]", error.message
+    assert_raises(KeyError) { Track.new[:x] }
+  end
+
   def test_starts_and_finishes_with_its_first_and_last_keys = assert_equal [1.0, 2.0], [DEAL.start, DEAL.finish]
 
   def test_an_empty_track_starts_and_finishes_at_0_and_is_nowhere = assert_equal [0.0, 0.0, nil, nil], [Track.new.start, Track.new.finish, Track.new.last, Track.new.at(0.0)]

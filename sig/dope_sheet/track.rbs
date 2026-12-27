@@ -147,8 +147,31 @@ module DopeSheet
     # To let the moves that are under way finish, use `before`.
     def from: (Float time) -> Track
 
-    # The number in each channel at `time`, or `nil` before the first key.
+    # The number in each channel at `time`, or `nil` before the first key. For one
+    # channel's number, use `[]`.
     def at: (Float time) -> values?
+
+    # One channel of the track, as a part that answers a number instead of a Hash,
+    # for something that needs one number that moves, such as the pitch of a
+    # filter:
+    #
+    #     camera = DopeSheet::Track.new.key(0.0, zoom: 1.0, x: 0.0).key(3.0, zoom: 2.0)
+    #     camera[:zoom].at(1.5)       # => 1.5
+    #
+    #     DopeSheet::Sheet.new.put(:pitch, camera[:zoom]).at(1.5)
+    #     # => { pitch: 1.5 }
+    #
+    # Before the first key, the whole track is nowhere, but a filter always has a
+    # setting, so one channel is already at its first number:
+    #
+    #     camera.at(-1.0)             # => nil
+    #     camera[:zoom].at(-1.0)      # => 1.0
+    #
+    # The channel does what the track has been given to do so far. A move that you
+    # add to the track later is in the new track's channel, and not in this one.
+    #
+    # Raises KeyError for a channel that the first key didn't set.
+    def []: (Symbol name) -> Channel
 
     # The number in each channel once every move has arrived, or `nil` without
     # keys.

@@ -3,7 +3,7 @@
 
 module DopeSheet
   # Something on a sheet that is somewhere at every time, such as a Tween,
-  # a Track, a Dial, or a Fade.
+  # a Track, one channel of a Track, a Dial, or a Fade.
   interface _Part
     # Where the part is at +time+.
     def at: (Float time) -> untyped

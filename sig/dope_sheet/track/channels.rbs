@@ -13,6 +13,9 @@ module DopeSheet
       # Each channel, by name.
       attr_reader named: Hash[Symbol, Channel]
 
+      # The channel named `name`. Raises KeyError for a name that none of them has.
+      def []: (Symbol name) -> Channel
+
       # The number in each channel at `time`, by name.
       def at: (Float time) -> values
 
@@ -34,8 +37,6 @@ module DopeSheet
       def landed: (Float time) -> Array[Float]
 
       private def every: () { (Channel channel) -> Channel } -> Channels
-
-      private def channel: (Symbol name) -> Channel
     end
   end
 end
