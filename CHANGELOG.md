@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27
+
 ### Added
 
 - `DopeSheet::Track#[]` answers one channel of a track as a part, such as `camera[:zoom]`. Its `at` answers a number, and it can go on a `DopeSheet::Sheet` like any other part. Before the track's first key, it's already at the channel's first number.
@@ -88,7 +90,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.0
 [0.4.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.4.0
 [0.3.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.3.1
 [0.3.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.3.0
