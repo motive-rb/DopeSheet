@@ -19,6 +19,17 @@ class BeatTest < Minitest::Test
 
   def test_a_span_that_ends_on_a_beat_includes_it_when_closed = assert_equal [2.0, 2.5, 3.0], HALF_SECOND.within(2.0..3.0)
 
+  # At 60 frames a second, beats every 10 frames from frame 6, half of which fall
+  # a hair before their frames.
+  def test_each_frame_gives_the_beat_that_falls_on_it_and_no_other_does
+    beats = Beat.new(length: 10 / 60.0, origin: 0.1)
+    frames = (0..1000).flat_map { |frame| beats.within((frame / 60.0)...((frame + 1) / 60.0)).map { frame } }
+
+    assert_equal 6.step(1000, 10).to_a, frames
+  end
+
+  def test_a_closed_span_ends_with_a_beat_within_a_microsecond_of_its_end = assert_equal [0.2, 0.1 + 0.2], Beat.new(length: 0.1).within(0.15..0.3)
+
   def test_a_span_between_beats_has_none = assert_empty HALF_SECOND.within(1.1..1.4)
 
   def test_beats_can_count_from_another_time_than_0

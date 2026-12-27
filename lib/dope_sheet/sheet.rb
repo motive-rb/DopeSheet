@@ -18,10 +18,10 @@ module DopeSheet
     def at(time) = parts.transform_values { it.at(time) }
 
     def cue(time, name, **details)
-      earlier, later = cues.partition { it.time <= time }
+      earlier, later = cues.partition { Moment.come?(it.time, time) }
       with(cues: [*earlier, Cue.new(time:, name:, details:), *later])
     end
 
-    def cues_in(range) = cues.select { range.cover?(it.time) }
+    def cues_in(range) = cues.select { Moment.in?(it.time, range) }
   end
 end

@@ -30,7 +30,8 @@ module DopeSheet
 
     # The beats that fall in +range+, a Range of times with a beginning and
     # an end, in order: <tt>from...to</tt> leaves out a beat at +to+, and
-    # <tt>from..to</tt> keeps it.
+    # <tt>from..to</tt> keeps it. A beat within a microsecond of +from+ or +to+
+    # falls at that time, so ranges that meet give each beat once.
     def within: (Range[Float] range) -> Array[Float]
 
     private def after: (Float time) -> Enumerator::Lazy[Float, untyped]

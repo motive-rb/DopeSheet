@@ -11,9 +11,9 @@ module DopeSheet
 
     def nearest(time) = at(((time - origin) / length).round)
 
-    def within(range) = after(range.begin).take_while { range.cover?(it) }.to_a
+    def within(range) = after(range.begin).take_while { Moment.in?(it, range) }.to_a
 
-    private def after(time) = beats(count(time)).drop_while { it < time }
+    private def after(time) = beats(count(time)).drop_while { Moment.to_come?(time, it) }
 
     private def beats(first) = Enumerator.produce(first) { it + 1 }.lazy.map { at(it) }
 

@@ -41,8 +41,8 @@ module DopeSheet
     # The parts, by name.
     attr_reader parts: Hash[Symbol, _Part]
 
-    # The cues, in order of time; of cues at one time, in the order they
-    # were cued.
+    # The cues, in order of time; of cues at one time, or within a microsecond
+    # of each other, in the order they were cued.
     attr_reader cues: Array[Cue]
 
     # The sheet's beat, or +nil+.
@@ -64,6 +64,14 @@ module DopeSheet
     # The cues that fall in +range+, a Range of times, in order:
     # <tt>from...to</tt> leaves out a cue at +to+, <tt>from..to</tt> keeps
     # it, and <tt>from..</tt> has no end.
+    #
+    # A cue within a microsecond of +from+ or +to+ falls at that time. So a game
+    # that asks for the cues of one frame after another, each range starting where
+    # the last ended, gets every cue once, in the frame it was meant for:
+    #
+    #     sheet = DopeSheet::Sheet.new.cue(0.1 + 0.2, :step)   # at 0.30000000000000004
+    #     sheet.cues_in(0.2...0.3).size                        # => 0
+    #     sheet.cues_in(0.3...0.4).size                        # => 1
     def cues_in: (Range[Float] range) -> Array[Cue]
   end
 end

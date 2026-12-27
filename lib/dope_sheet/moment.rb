@@ -14,5 +14,12 @@ module DopeSheet
       # adding the grain to one of them would round.
       moment - time > GRAIN
     end
+
+    def self.in?(moment, range) = come?(range.begin || -Float::INFINITY, moment) && by_end?(moment, range)
+
+    private_class_method def self.by_end?(moment, range)
+      finish = range.end || Float::INFINITY
+      range.exclude_end? ? to_come?(finish, moment) : come?(moment, finish)
+    end
   end
 end

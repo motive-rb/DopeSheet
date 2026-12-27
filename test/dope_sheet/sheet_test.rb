@@ -36,6 +36,25 @@ class SheetTest < Minitest::Test
     assert_equal %i[click flash], sheet.cues_in(0.5..0.5).map(&:name)
   end
 
+  # Each cue is less than a microsecond before or after its frame, as adding up
+  # times can leave it. A game asks for the cues of one frame after another.
+  def test_each_frame_gives_the_cues_that_fall_on_it_and_no_other_does
+    random = Random.new(7)
+    sheet = (1..300).reduce(DopeSheet::Sheet.new) { |cued, frame| cued.cue((frame / 60.0) + random.rand(-0.000_000_9..0.000_000_9), :step, frame:) }
+    given = (0..300).flat_map { |frame| sheet.cues_in((frame / 60.0)...((frame + 1) / 60.0)).map { [frame, it.details[:frame]] } }
+
+    assert_equal (1..300).map { [it, it] }, given
+  end
+
+  def test_a_range_starts_and_ends_with_the_cues_within_a_microsecond_of_its_ends
+    sheet = DopeSheet::Sheet.new.cue(0.3, :early).cue(0.1 + 0.2, :late)
+    ranges = [(0.1 + 0.2).., (0.1 + 0.2)..0.3, 0.0..0.3, ..0.299_999_1, 0.0...(0.1 + 0.2), ...0.300_000_9, 0.300_001_9.., 0.0..0.299_998_1]
+
+    assert_equal [2, 2, 2, 2, 0, 0, 0, 0], ranges.map { sheet.cues_in(it).size }
+  end
+
+  def test_of_cues_within_a_microsecond_the_one_cued_first_comes_first = assert_equal %i[stop start later], DopeSheet::Sheet.new.cue(0.300_002, :later).cue(0.1 + 0.2, :stop).cue(0.3, :start).cues.map(&:name)
+
   def test_a_cue_has_a_time_a_name_and_details = assert_equal({}, DopeSheet::Cue.new(time: 1.0, name: :thud).details)
 
   def test_a_sheet_needs_no_beat = assert_nil DopeSheet::Sheet.new.beat

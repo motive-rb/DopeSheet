@@ -16,5 +16,12 @@ module DopeSheet
 
     # Whether `moment` is still to come at `time`, by more than a microsecond.
     def self.to_come?: (Float moment, Float time) -> bool
+
+    # Whether `moment` falls in `range`, a Range of times, either end of which can
+    # be `nil`. One within a microsecond of an end falls at that end, so of two
+    # ranges that meet, such as `0.0...0.5` and `0.5...1.0`, it falls in one.
+    def self.in?: (Float moment, Range[Float?] range) -> bool
+
+    private def self.by_end?: (Float moment, Range[Float?] range) -> bool
   end
 end
