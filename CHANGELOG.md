@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-27
+
 ### Added
 
 - `DopeSheet::Sheet#on` puts a whole scene on a `DopeSheet::Clock`, and its cues follow. Each comes when the clock gets to it, with the details it had, and comes again when the clock passes it again, as in a replay. The cues that a jump passes over don't come.
@@ -150,7 +152,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.6.2...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.6.3...HEAD
+[0.6.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.3
 [0.6.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.2
 [0.6.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.1
 [0.6.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.0
