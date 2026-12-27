@@ -5,7 +5,7 @@ module DopeSheet
   class Track
     # One number of a track, such as its `x`, at every time: where its trips
     # take it, and the amounts added to those. It's a part, so it can go wherever a
-    # part can go. Track#[] answers one.
+    # part can go. Track#[] answers one, and a Dial turns one.
     class Channel < Data
       # A channel that does what's in `plan`.
       def self.new: (plan: Plan) -> instance
@@ -14,6 +14,9 @@ module DopeSheet
 
       # A channel that makes `trip` alone.
       def self.opening: (Trip trip) -> Channel
+
+      # A channel that has been at `number` since before any time.
+      def self.steady: (Float number) -> Channel
 
       # The trips the channel makes and the amounts added to them.
       attr_reader plan: Plan
@@ -31,6 +34,9 @@ module DopeSheet
 
       # The channel with `trip`, of any kind, too.
       def add: (Trip trip) -> Channel
+
+      # The channel making `move` at `timing` too.
+      def move: (Move move, Timing timing) -> Channel
 
       # The channel with `trip` in its plan. It takes over from any trip that's
       # under way when it starts, or adds to that one if it's an amount.

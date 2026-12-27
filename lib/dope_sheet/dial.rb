@@ -4,18 +4,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  class Dial < Data.define(:setting, :ease, :turns)
-    def self.steady(setting, ease: :linear) = new(setting:, ease:, turns: [])
+  class Dial < Data.define(:channel, :ease)
+    def self.steady(setting, ease: :linear) = new(channel: Track::Channel.steady(setting), ease:)
 
-    def turn(to, at:, over:) = with(turns: placed(Tween.new(from: self.at(at), to:, duration: over, ease:, start: at)))
+    def turn(to, at:, over:) = with(channel: channel.move(Track::Move.along(ease, to), Track::Timing.over(at, over)))
 
-    def at(time) = latest(time)&.at(time) || setting
+    def at(time) = channel.at(time)
 
-    private def latest(time) = turns.reverse_each.find { it.start <= time }
-
-    private def placed(turn)
-      earlier, later = turns.partition { it.start <= turn.start }
-      [*earlier, turn, *later]
-    end
+    def setting = at(-Float::INFINITY)
   end
 end

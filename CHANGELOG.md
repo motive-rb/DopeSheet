@@ -11,6 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `DopeSheet::Track#[]` answers one channel of a track as a part, such as `camera[:zoom]`. Its `at` answers a number, and it can go on a `DopeSheet::Sheet` like any other part. Before the track's first key, it's already at the channel's first number.
 
+### Changed
+
+- **Breaking:** When one turn of a `DopeSheet::Dial` takes over from another, the dial goes on from the speed it had, by the same rule as `DopeSheet::Track#move`, where it used to stop dead. It still arrives where and when the later turn ends. If you need the stop, make the dial one channel of a `DopeSheet::Track`, and stop it with `from`.
+- `DopeSheet::Dial#at` answers exactly the setting once a turn is over. It used to answer a number that could differ from it in the last bit of a `Float`.
+- `DopeSheet::Dial#turn` raises a `KeyError` for a curve that `DopeSheet::Ease` doesn't have, where `at` used to raise it during the turn. It raises an `ArgumentError` for a negative `over`, which used to set the dial at once.
+
+### Removed
+
+- **Breaking:** `DopeSheet::Dial#turns`, and the `setting:` and `turns:` of `DopeSheet::Dial.new`. A turn that takes over from another doesn't move as a `DopeSheet::Tween` does. Start with `DopeSheet::Dial.steady`, and add each turn with `turn`.
+
+### Fixed
+
+- When you turn a `DopeSheet::Dial` at a time before a turn that it already has, the later turn starts from where the dial has got to by then. The dial used to jump to where it would have been without the turn you added.
+
 ## [0.4.0] - 2026-12-27
 
 ### Changed
