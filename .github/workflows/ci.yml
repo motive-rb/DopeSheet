@@ -59,11 +59,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         env:
           LOCKS: ${{ hashFiles('Gemfile.lock') }}
         with:
-          version: 2026.12.7
+          version: 2026.12.20
           install: false
           cache_save_post: true
           cache_key: "{{default}}-{{env.LOCKS}}"
@@ -88,9 +88,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
-          version: 2026.12.7
+          version: 2026.12.20
           install: false
 
       - name: Install the bundle
@@ -115,9 +115,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
-          version: 2026.12.7
+          version: 2026.12.20
 
       - name: Build the gem
         run: mise x -- gem build dope_sheet.gemspec

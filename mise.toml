@@ -15,7 +15,7 @@ run = "bundle install"
 # pre-commit and the REUSE tool run on Python, and mise installs the REUSE tool
 # with uv, so that nobody has to install pip or pipx first.
 python = "3.15.3"
-uv = "0.13.17"
+uv = "0.14.0"
 
 # pre-commit runs the gate before each commit (.pre-commit-config.yaml), in a
 # clone where someone has run `pre-commit install`.
@@ -52,24 +52,24 @@ platforms.windows-arm64 = { asset_pattern = "alibi-x64-mingw-ucrt.zip", checksum
 # bin_path keep off PATH, and is pinned by the SHA-256 that the release's
 # SHA256SUMS lists. CrossLint has builds for these three platforms alone.
 [tools."github:setdef/CrossLint"]
-version = "0.4.5"
+version = "0.5.0"
 strip_components = 1
 bin_path = "."
-platforms.macos-arm64 = { asset_pattern = "crosslint-0.4.5-macos-aarch64.tar.gz", checksum = "sha256:ae8c1a34891fff7d8f2eafef75715e65fecf0f9a51c4b2ad7f624ad6999d3d13" }
-platforms.linux-x64 = { asset_pattern = "crosslint-0.4.5-linux-x86_64.tar.gz", checksum = "sha256:1d0418f9ec20888f96d2471b5fc7df2b9bfd82d11d560feb9f3181bf3ee0aa5f" }
-platforms.windows-x64 = { asset_pattern = "crosslint-0.4.5-windows-x86_64.zip", checksum = "sha256:958323585e3e6d304f0ed0999a386fe729f08557bba6aff929b4fccf0a0b3c88" }
+platforms.macos-arm64 = { asset_pattern = "crosslint-0.5.0-macos-aarch64.tar.gz", checksum = "sha256:d684b33b3dcd7f6dafc20f18109a66db68b9962bb70d02074687b98f5f5deb3b" }
+platforms.linux-x64 = { asset_pattern = "crosslint-0.5.0-linux-x86_64.tar.gz", checksum = "sha256:2ab2df4b8b132ebd9f0253c5b0d1245b5307895e3a26eb10d4e086137ee55fcd" }
+platforms.windows-x64 = { asset_pattern = "crosslint-0.5.0-windows-x86_64.zip", checksum = "sha256:ca412d5cb574c46afdf3845e39119397c61d76dc2cd1fee00050948a4d40c923" }
 
-# Ruby 4.1.0-preview2, Outfit's build of it, from the newest release of
-# outfit-rb/builds, by the URL and SHA-256 that the release's SHA256SUMS
-# lists. Move the pin with each release there. The version is the release's,
-# since mise installs each version of a tool into one folder that every
-# project on the computer shares, and each release builds Ruby anew. mise's
-# ruby tool installs another build, and on Windows only RubyInstaller's, which
-# has no preview. mise puts the archive's bin folder on PATH.
+# Ruby 4.1.0, which the gate and the gem's users' newest tools run on:
+# Outfit's build of it, from the newest release of outfit-rb/builds, by the
+# URL and SHA-256 that the release's SHA256SUMS lists. Move the pin with each
+# release there. The version is the release's, since mise installs each
+# version of a tool into one folder that every project on the computer
+# shares, and each release builds Ruby anew. mise puts the archive's bin
+# folder on PATH.
 [tools."http:outfit-ruby"]
-version = "0.3.5"
-platforms.macos-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.5/ruby-4.1.0-preview2.macos.tar.gz", checksum = "sha256:3f12cbb50de80a2259fc95710033a98acd39102df557c8321d4b5191e576d481" }
-platforms.linux-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.5/ruby-4.1.0-preview2.x86_64_linux.tar.gz", checksum = "sha256:e9312a002b5c140ed1b01de804bb1537a9c0f0ec368ee95feed765058e920501" }
-platforms.linux-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.5/ruby-4.1.0-preview2.arm64_linux.tar.gz", checksum = "sha256:79fecc8bc1c57b1412343f82b04f4d84db24d25ffb20757b39776ebb81f5915f" }
-platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.5/ruby-4.1.0-preview2.x86_64_windows.tar.gz", checksum = "sha256:1ebbee6898ab891c0bf58bbd7e04118a20c652fe0a1a38f3ab680bb317631ea6" }
-platforms.windows-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v0.3.5/ruby-4.1.0-preview2.arm64_windows.tar.gz", checksum = "sha256:2e8f0bf3387d970752427c22e8c8ce2e545e74a45d902ffdf8b7e250e71148c8" }
+version = "1.1.0"
+platforms.macos-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.macos.tar.gz", checksum = "sha256:c8001df4157af45b84954428d533d5b378e356d44abf433c3c42d6aa925c6412" }
+platforms.linux-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.x86_64_linux.tar.gz", checksum = "sha256:ec4e82abd81f6c62d3bbbfb6dc1308a7cc233b163b6a6f0aea7ed47f4ba2352d" }
+platforms.linux-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.arm64_linux.tar.gz", checksum = "sha256:35bda3f75083a5e970b054902f569b06dbcfd6979e850b3dcdbf8df33d348704" }
+platforms.windows-x64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.x86_64_windows.tar.gz", checksum = "sha256:cee1fcbfbd11ac63774e150b8d47f8bfd7287e13e6d337a95fc7f578095fa400" }
+platforms.windows-arm64 = { url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.arm64_windows.tar.gz", checksum = "sha256:a110a2645727f6cd8791d1ac5199155fdfa583a59bf409ef15f09248e71599b5" }

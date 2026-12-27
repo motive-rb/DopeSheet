@@ -3,4 +3,4 @@
 
 // CrossLint's shared plugin that checks every relative link in the project's
 // Markdown, anchors included, at the release that mise.toml pins.
-plugin "https://github.com/setdef/CrossLint" ref="v0.4.5" path="plugins/markdown-links"
+plugin "https://github.com/setdef/CrossLint" ref="v0.5.0" path="plugins/markdown-links"
