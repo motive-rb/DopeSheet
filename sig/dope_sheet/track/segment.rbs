@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # The move from one key to the next, at one time between them.
+    class Segment
+      # The move between the two of +keys+ around +time+, in which the
+      # channels +steps+ names cut, or +nil+ once the last key has passed.
+      def self.around: (Array[Key] keys, Array[Symbol] steps, Float time) -> Segment?
+
+      # The move between the two keys of +pair+ at +time+, in which the
+      # channels +steps+ names cut.
+      def initialize: (Array[Key] pair, Array[Symbol] steps, Float time) -> void
+
+      # How long the move takes.
+      def span: () -> Float
+
+      # The number in each channel at the time.
+      def values: () -> values
+
+      private def way: (Symbol name) -> (Step | Slide | Bend)
+
+      private def move: (Symbol name) -> (Slide | Bend)
+
+      private def main: () -> Float
+
+      private def eased: (Ease::curve curve) -> Float
+
+      @from: Key
+
+      @to: Key
+
+      @steps: Array[Symbol]
+
+      @progress: Float
+    end
+  end
+end

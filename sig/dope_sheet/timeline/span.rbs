@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Timeline
+    # Where a span starts, and how long it is.
+    class Span < Data
+      # A span from +start+ for +length+ seconds.
+      def self.new: (start: Float, length: Float) -> instance
+
+      def initialize: (start: Float, length: Float) -> void
+
+      # When the span starts.
+      attr_reader start: Float
+
+      # How long the span is: as long as it was given, or as its share.
+      attr_reader length: Float
+
+      # Spans of +lengths+, by name, laid end to end from +from+.
+      def self.laid: (Hash[untyped, Float] lengths, Float from) -> Hash[untyped, Span]
+
+      # When the last of +spans+ ends: its start plus its length, or 0
+      # without spans.
+      def self.past: (Hash[untyped, Span] spans) -> Float
+    end
+
+    # A line's hold given in seconds, rather than as a share.
+    class Seconds < Data
+      # A hold of +count+ seconds.
+      def self.new: (Float count) -> instance
+
+      def initialize: (Float count) -> void
+
+      # How many seconds the line holds.
+      attr_reader count: Float
+    end
+  end
+end

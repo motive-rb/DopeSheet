@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Timeline
+    # Lines' holds turned into lengths.
+    class Shares < Data
+      # The holds +holds+ shared out between +from+ and +to+.
+      def self.new: (holds: Hash[untyped, Float | Integer | Seconds], from: Float, to: Float) -> instance
+
+      def initialize: (holds: Hash[untyped, Float | Integer | Seconds], from: Float, to: Float) -> void
+
+      # Each line's hold.
+      attr_reader holds: Hash[untyped, Float | Integer | Seconds]
+
+      # When the first line starts.
+      attr_reader from: Float
+
+      # When the last line ends.
+      attr_reader to: Float
+
+      # How long each line holds, in seconds.
+      def lengths: () -> Hash[untyped, Float]
+
+      private def pace: () -> Float
+
+      private def left: () -> Float
+
+      private def fixed: () -> Float
+
+      private def shared: () -> Float
+    end
+  end
+end

@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # A channel that cuts from one number to the next once the move's
+    # eased progress, #eased, reaches a half.
+    class Step < Data
+      # A cut at +eased+ of the way.
+      def self.new: (Float eased) -> instance
+
+      def initialize: (Float eased) -> void
+
+      # How far the move has gone, eased.
+      attr_reader eased: Float
+
+      # +value+ before the cut, +target+ after.
+      def call: (Float value, Float target) -> Float
+    end
+
+    # A channel that moves in a straight line, #eased of the way.
+    class Slide < Data
+      # A slide +eased+ of the way.
+      def self.new: (Float eased) -> instance
+
+      def initialize: (Float eased) -> void
+
+      # How far the move has gone, eased.
+      attr_reader eased: Float
+
+      # The number #eased of the way from +value+ to +target+.
+      def call: (Float value, Float target) -> Float
+    end
+
+    # A channel that moves along a quadratic Bézier curve through a bend.
+    class Bend
+      # The curve toward +bend+, +eased+ of the way along.
+      def initialize: (Float bend, Float eased) -> void
+
+      # The number on the curve from +value+ to +target+.
+      def call: (Float value, Float target) -> Float
+
+      private def leaving: (Float value) -> Float
+
+      private def bending: () -> Float
+
+      private def arriving: (Float target) -> Float
+
+      @bend: Float
+
+      @eased: Float
+
+      @rest: Float
+    end
+  end
+end
