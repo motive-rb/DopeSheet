@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-27
+
 ### Added
 
 - Every part, such as a track, one channel of a track, or a dial, has `on`, which puts it on a clock, to slow it down, stop it, run it backward, or play it again. A part of yours has it too when it includes `DopeSheet::Part`.
@@ -143,7 +145,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.2
 [0.6.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.1
 [0.6.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.0
 [0.5.5]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.5
