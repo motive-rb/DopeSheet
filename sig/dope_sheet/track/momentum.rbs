@@ -26,8 +26,6 @@ module DopeSheet
       # stays where it is.
       def spent: (Float time) -> Trip
 
-      private def rest: (Float time) -> Trip
-
       private def coast: (Float time) -> Trip
 
       private def move: () -> Move

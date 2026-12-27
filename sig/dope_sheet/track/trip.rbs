@@ -17,6 +17,9 @@ module DopeSheet
       # A trip along each of `moves`, by channel, all at `timing`.
       def self.all: (Hash[Symbol, Move] moves, Timing timing) -> Hash[Symbol, Trip]
 
+      # A trip that takes no time: the channel is at `to` from `time` on.
+      def self.cut: (Float time, Float to) -> Trip
+
       # When the channel leaves and when it arrives.
       attr_reader timing: Timing
 
@@ -66,9 +69,6 @@ module DopeSheet
       # What's left of this trip when a key stops the channel at `time`:
       # nothing.
       def onward: (Float time) -> Array[Trip]
-
-      # The channel arriving at `time` at `value`.
-      def stopped: (Float time, Float value) -> Trip
 
       private def progress: (Float time) -> Float
     end

@@ -10,6 +10,8 @@ module DopeSheet
 
       def self.all(moves, timing) = moves.transform_values { new(timing:, move: it) }
 
+      def self.cut(time, to) = new(timing: Timing.at(time), move: Move.new(to:))
+
       def start = timing.start
 
       def finish = timing.finish
@@ -31,8 +33,6 @@ module DopeSheet
       def join(channel) = channel.go(self)
 
       def onward(_time) = []
-
-      def stopped(time, value) = with(timing: Timing.at(time), move: move.with(to: value))
 
       private def progress(time) = timing.progress(time)
     end

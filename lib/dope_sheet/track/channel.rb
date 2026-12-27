@@ -8,7 +8,7 @@ module DopeSheet
     class Channel < Data.define(:plan)
       def self.opening(trip) = new(plan: Plan.of(trip))
 
-      def self.steady(number) = opening(Trip.new(timing: Timing.at(-Float::INFINITY), move: Move.new(to: number)))
+      def self.steady(number) = opening(Trip.cut(-Float::INFINITY, number))
 
       def at(time) = plan.latest(time).at(time)
 
@@ -24,7 +24,7 @@ module DopeSheet
 
       def before(time) = with(plan: plan.until(time))
 
-      def stopped(time) = with(plan: plan.cut(trip(time).stopped(time, at(time))))
+      def stopped(time) = with(plan: plan.cut(Trip.cut(time, at(time))))
     end
   end
 end
