@@ -5,7 +5,7 @@ module DopeSheet
   class Timeline
     # Lines' holds turned into lengths.
     class Shares < Data
-      # The holds +holds+ shared out between +from+ and +to+.
+      # The holds `holds` shared out between `from` and `to`.
       def self.new: (holds: Hash[untyped, Float | Integer | Seconds], from: Float, to: Float) -> instance
 
       def initialize: (holds: Hash[untyped, Float | Integer | Seconds], from: Float, to: Float) -> void

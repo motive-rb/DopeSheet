@@ -9,8 +9,8 @@ module DopeSheet
   # before, on, or after a beat, so a caller that wants a time on the beat
   # asks for #nearest.
   class Beat < Data
-    # Beats every +length+ seconds, which must be positive, counted from
-    # +origin+, which is 0 unless given.
+    # Beats every `length` seconds, which must be positive, counted from
+    # `origin`, which is 0 unless given.
     def self.new: (length: Float, ?origin: Float) -> instance
 
     def initialize: (length: Float, ?origin: Float) -> void
@@ -21,16 +21,16 @@ module DopeSheet
     # When beat 0 falls.
     attr_reader origin: Float
 
-    # When the beat +count+ beats from #origin falls; a fraction falls
+    # When the beat `count` beats from #origin falls; a fraction falls
     # between beats, and a negative count before #origin.
     def at: (Float | Integer count) -> Float
 
-    # The beat nearest +time+; of two as near, the later.
+    # The beat nearest `time`; of two as near, the later.
     def nearest: (Float time) -> Float
 
-    # The beats that fall in +range+, a Range of times with a beginning and
-    # an end, in order: <tt>from...to</tt> leaves out a beat at +to+, and
-    # <tt>from..to</tt> keeps it. A beat within a microsecond of +from+ or +to+
+    # The beats that fall in `range`, a Range of times with a beginning and
+    # an end, in order: `from...to` leaves out a beat at `to`, and
+    # `from..to` keeps it. A beat within a microsecond of `from` or `to`
     # falls at that time, so ranges that meet give each beat once.
     def within: (Range[Float] range) -> Array[Float]
 

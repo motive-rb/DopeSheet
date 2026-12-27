@@ -7,8 +7,8 @@ module DopeSheet
   # random numbers from #seed says. The same seed types the same way on
   # every system.
   class Typist < Data
-    # A typist of about +per_second+ keys a second, whose rhythm comes from
-    # +seed+, a positive Integer below 2,147,483,647.
+    # A typist of about `per_second` keys a second, whose rhythm comes from
+    # `seed`, a positive Integer below 2,147,483,647.
     def self.new: (per_second: Float | Integer, seed: Integer) -> instance
 
     def initialize: (per_second: Float | Integer, seed: Integer) -> void
@@ -19,15 +19,15 @@ module DopeSheet
     # Where the typist's rhythm starts.
     attr_reader seed: Integer
 
-    # How long a key whose random number is +seed+ takes, as a share of the
+    # How long a key whose random number is `seed` takes, as a share of the
     # average: 0.6 to 1.4.
     def self.stretch: (Integer seed) -> Float
 
-    # The time +at+, then each time +gaps+ later than the one before.
+    # The time `at`, then each time `gaps` later than the one before.
     def self.running: (Float at, Array[Float] gaps) -> Array[Float]
 
-    # When each key of +string+ falls as the typist types it from the time
-    # +at+, at which the first key falls.
+    # When each key of `string` falls as the typist types it from the time
+    # `at`, at which the first key falls.
     def type: (String string, at: Float) -> Typing
 
     private def keys: (Float at, Integer count) -> Array[Float]
@@ -43,7 +43,7 @@ module DopeSheet
 
   # A string, and when each of its characters is typed: its #times.
   class Typing < Data
-    # +string+ typed at +times+, one for each character, in order.
+    # `string` typed at `times`, one for each character, in order.
     def self.new: (string: String, times: Array[Float]) -> instance
 
     def initialize: (string: String, times: Array[Float]) -> void
@@ -54,11 +54,11 @@ module DopeSheet
     # When each character is typed.
     attr_reader times: Array[Float]
 
-    # How many characters have been typed by +time+, a key at +time+ or within a
+    # How many characters have been typed by `time`, a key at `time` or within a
     # microsecond after it included.
     def count_at: (Float time) -> Integer
 
-    # What has been typed by +time+.
+    # What has been typed by `time`.
     def shown_at: (Float time) -> String
   end
 end

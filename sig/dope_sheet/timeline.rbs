@@ -6,15 +6,15 @@ module DopeSheet
   # as it is, or the lines of a script, which share the time between two
   # times. Ask a timeline which span a time falls in and how far into it.
   class Timeline < Data
-    # Scenes from 0, each +lengths+ seconds long, in order.
+    # Scenes from 0, each `lengths` seconds long, in order.
     def self.of: (**Float lengths) -> Timeline
 
-    # Lines from +from+ to +to+, in order, each held for its share of the
-    # time left once the holds in Seconds have theirs: +holds+ gives each
+    # Lines from `from` to `to`, in order, each held for its share of the
+    # time left once the holds in Seconds have theirs: `holds` gives each
     # line a share, a number, or a length, in Seconds.
     def self.sharing: (Hash[untyped, Float | Integer | Seconds] holds, from: Float, to: Float) -> Timeline
 
-    # A timeline of +spans+, by name, in order, that ends at +finish+.
+    # A timeline of `spans`, by name, in order, that ends at `finish`.
     def self.new: (spans: Hash[untyped, Span], finish: Float) -> instance
 
     def initialize: (spans: Hash[untyped, Span], finish: Float) -> void
@@ -25,20 +25,20 @@ module DopeSheet
     # When the last span ends.
     attr_reader finish: Float
 
-    # The span named +name+; raises KeyError for a name it doesn't have.
+    # The span named `name`; raises KeyError for a name it doesn't have.
     def []: (untyped name) -> Span
 
-    # When the span named +name+ starts.
+    # When the span named `name` starts.
     def start_of: (untyped name) -> Float
 
-    # When the span named +name+ ends: when the next starts, or #finish for
+    # When the span named `name` ends: when the next starts, or #finish for
     # the last.
     def end_of: (untyped name) -> Float
 
-    # The name of the latest span started by +time+, and the seconds since
+    # The name of the latest span started by `time`, and the seconds since
     # it started, to the microsecond, so that a time on a frame lands where
-    # the numbers say: <tt>[:ending, 0.1]</tt>, never 0.10000000000000009.
-    # The last span goes on past #finish; before the first, +nil+.
+    # the numbers say: `[:ending, 0.1]`, never 0.10000000000000009.
+    # The last span goes on past #finish; before the first, `nil`.
     #
     # Adding up lengths rounds, so a span can start a hair after the time that
     # it's meant to. A span has started from a microsecond before its start, and
