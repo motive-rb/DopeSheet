@@ -3,46 +3,45 @@
 
 module DopeSheet
   class Track
-    # Something that starts at a time and goes on from what came before it.
-    interface _Planned[Item]
-      # When it starts.
-      def start: () -> Float
-
-      # The same thing, going on from `earlier`.
-      def after: (Item earlier) -> Item
-    end
-
     # What a channel does, in order of when each part starts, each going on from
     # the one before it. Finding the part for a time takes about as long among
     # thousands as among ten.
-    class Plan[Item < _Planned[Item]] < Data
-      # A plan of `items`: at least one, in order of their starts.
-      def self.new: [Item < _Planned[Item]] (items: Array[Item]) -> Plan[Item]
+    class Plan < Data
+      # A plan of `entries`: at least one, in order.
+      def self.new: (entries: Array[Entry]) -> instance
 
-      def initialize: (items: Array[Item]) -> void
+      def initialize: (entries: Array[Entry]) -> void
 
-      # A plan of `item` alone.
-      def self.of: [Item < _Planned[Item]] (Item item) -> Plan[Item]
+      # A plan of `trip` alone.
+      def self.of: (Trip trip) -> Plan
 
-      # The parts, in order of their starts.
-      attr_reader items: Array[Item]
+      # The entries, in order of when they start.
+      attr_reader entries: Array[Entry]
 
-      # The last part to have started by `time`.
-      def latest: (Float time) -> Item
+      # What the channel does at `time`.
+      def latest: (Float time) -> Leg
 
-      # The plan without the parts that start after `time`.
-      def until: (Float time) -> self
+      # The plan without the entries that start after `time`.
+      def until: (Float time) -> Plan
 
-      # The plan with `item` in its place, after any part that starts when it
-      # does.
-      def add: (Item item) -> self
+      # The plan with an entry for `change` in its place. Of two trips that start
+      # at one time, the one added later comes later, and an amount comes after
+      # every trip that starts when it does.
+      def add: (Trip change) -> Plan
 
-      # The plan with `item` last, going on from the part before it.
-      def append: (Item item) -> self
+      # The plan with an entry for `change` in its place, and nothing after it.
+      def cut: (Trip change) -> Plan
 
-      private def after: (Float time) -> Array[Item]
+      # The plan with an entry for `change` last.
+      def append: (Trip change) -> Plan
+
+      private def first: (Integer count) -> Plan
 
       private def started: (Float time) -> Integer
+
+      private def place: (Trip change) -> Integer
+
+      private def count: () { (Entry entry) -> bool } -> Integer
     end
   end
 end

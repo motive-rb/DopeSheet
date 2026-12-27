@@ -4,7 +4,9 @@
 module DopeSheet
   class Track
     # One channel's move from where it was to where it goes. When another trip
-    # starts before this one arrives, that one takes over.
+    # starts before this one arrives, that one takes over. An amount still being
+    # added when a trip leaves goes on in where it left from, which counts for less
+    # and less as the trip goes on, and for nothing once it arrives.
     class Trip < Data
       # A trip at `timing` along `move`, which leaves from `origin`. The channel
       # had last arrived at `since`.
@@ -33,19 +35,30 @@ module DopeSheet
       # When the channel arrives.
       def finish: () -> Float
 
+      # When this starts, and 0, which puts it before an amount that starts then.
+      def order: () -> [Float, Integer]
+
+      # Whether the channel is only leaving at `time`.
+      def starting?: (Float time) -> bool
+
+      # Whether the channel has arrived by `time`.
+      def over?: (Float time) -> bool
+
       # The channel's number at `time`: from `finish` on, exactly the one it
       # arrives at.
       def at: (Float time) -> Float
 
       # When the channel last arrived, as of `time`. A trip that another took
-      # over from before then never arrived.
+      # over from before then never arrived, and neither did an amount that was
+      # still being added when this trip left.
       def landed: (Float time) -> Float
 
-      # This trip, taking over from `trip`, or leaving from where that arrived.
-      def after: (Trip trip) -> Trip
+      # What the channel does once it's on this trip instead of `leg`.
+      def after: (Leg leg) -> Leg
 
-      # Where a trip that takes over from this one at `time` leaves from.
-      def origin_at: (Float time) -> _Origin
+      # The amounts still being added at `time` to where this trip left from, each
+      # as much of it as counts then.
+      def going: (Float time) -> Nudges
 
       # `channel` making this trip.
       def join: (Channel channel) -> Channel
@@ -56,6 +69,8 @@ module DopeSheet
 
       # The channel arriving at `time` at `value`.
       def stopped: (Float time, Float value) -> Trip
+
+      private def progress: (Float time) -> Float
     end
   end
 end

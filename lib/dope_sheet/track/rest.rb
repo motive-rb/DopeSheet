@@ -7,6 +7,8 @@ module DopeSheet
   class Track
     class Rest < Data.define(:to)
       def at(_time) = to
+
+      def going(_time) = Nudges::NONE
     end
   end
 end

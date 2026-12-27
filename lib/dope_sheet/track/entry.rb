@@ -1,0 +1,18 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    class Entry < Data.define(:change, :leg)
+      def self.opening(trip) = new(change: trip, leg: Leg.new(trip:))
+
+      def start = change.start
+
+      def follows?(other) = (change.order <=> other.order) == 1
+
+      def followed_by(change) = Entry.new(change:, leg: change.after(leg))
+    end
+  end
+end

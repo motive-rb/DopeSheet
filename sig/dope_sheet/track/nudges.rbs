@@ -3,26 +3,20 @@
 
 module DopeSheet
   class Track
-    # The amounts that count toward a channel's number from one time until the
-    # next change: those that are still being added, and one that stands for
-    # all that are over, however many there have been.
+    # Amounts added to a channel's number: those that are still being added, and
+    # one that stands for all that were over when the last of them started, however
+    # many there have been.
     class Nudges < Data
-      # `nudges` counting from `start`.
-      def self.new: (start: Float, nudges: Array[Nudge]) -> instance
+      # The amounts in `nudges`, in order of their starts.
+      def self.new: (Array[Nudge] nudges) -> instance
 
-      def initialize: (start: Float, nudges: Array[Nudge]) -> void
-
-      # Nothing added from `start` on, or from forever ago unless given.
-      def self.none: (?Float start) -> Nudges
-
-      # `nudge` alone, from when it starts.
-      def self.of: (Nudge nudge) -> Nudges
-
-      # When these start to count.
-      attr_reader start: Float
+      def initialize: (Array[Nudge] nudges) -> void
 
       # The amounts, in order of their starts.
       attr_reader nudges: Array[Nudge]
+
+      # Nothing added.
+      NONE: Nudges
 
       # `value` with what has been added to it by `time`.
       def at: (Float time, Float value) -> Float
@@ -31,13 +25,19 @@ module DopeSheet
       # infinity for the others.
       def landed: (Float time) -> Array[Float]
 
-      # These, with what `earlier` leaves. When nothing is added from `start` on,
-      # nothing earlier counts either.
-      def after: (Nudges earlier) -> Nudges
+      # These and those in `other`.
+      def +: (Nudges other) -> Nudges
 
-      # The amounts that still count from `time` on, with those that are over by
-      # then as one.
-      def left: (Float time) -> Array[Nudge]
+      # These with `share` times the amount of each.
+      def scaled: (Float share) -> Nudges
+
+      # Those that are still being added at `time`.
+      def going: (Float time) -> Nudges
+
+      # These and `nudge`, with those that are over when it starts as one.
+      def add: (Nudge nudge) -> Nudges
+
+      private def left: (Float time) -> Array[Nudge]
     end
   end
 end

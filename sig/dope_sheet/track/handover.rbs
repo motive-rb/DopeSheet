@@ -5,16 +5,16 @@ module DopeSheet
   class Track
     # One trip taking over from another.
     class Handover < Data
-      # The trip `trip` giving way at `time`, when its channel is at `here`.
-      def self.new: (trip: Trip, time: Float, here: Float) -> instance
+      # The leg `leg` giving way at `time`, when its channel is at `here`.
+      def self.new: (leg: Leg, time: Float, here: Float) -> instance
 
-      def initialize: (trip: Trip, time: Float, here: Float) -> void
+      def initialize: (leg: Leg, time: Float, here: Float) -> void
 
-      # The trip `trip` giving way at `time`.
-      def self.of: (Trip trip, Float time) -> Handover
+      # The leg `leg` giving way at `time`.
+      def self.of: (Leg leg, Float time) -> Handover
 
-      # The trip that gives way.
-      attr_reader trip: Trip
+      # What gives way.
+      attr_reader leg: Leg
 
       # When it gives way.
       attr_reader time: Float
@@ -22,8 +22,8 @@ module DopeSheet
       # The channel's number then.
       attr_reader here: Float
 
-      # Where the next trip leaves from.
-      def origin: () -> _Origin
+      # How the channel goes on from there, beneath the next trip.
+      def trip: () -> Trip
 
       private def momentum: (Float speed) -> Momentum
 

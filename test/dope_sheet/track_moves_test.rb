@@ -65,6 +65,14 @@ class TrackMovesTest < Minitest::Test
     end
   end
 
+  # The same, for a channel that's also being moved by an amount all the while.
+  def test_nobody_can_see_where_a_move_took_over_from_one_with_an_amount_under_way
+    drift = Track.new.key(0.0, x: 0.0).move(0.0, over: 1.0, ease: :smooth, x: 100.0).move_by(0.2, over: 2.0, ease: :smooth, x: 60.0)
+    pan = drift.move(0.6, over: 1.0, ease: :smooth, x: -40.0)
+
+    [0.7, 1.0, 1.4].each { |time| assert_operator jolt(pan.move(time, over: 1.0, ease: :smooth, x: 200.0), 0.3..3.0), :<, 25, time }
+  end
+
   def test_a_channel_sent_back_coasts_a_little_first_and_never_past_where_it_was_going = [0.5, 5.0].each do |over|
     xs = (0..100).map { ROLL.move(0.8, over:, ease: :smooth, x: 0.0).at(0.8 + (over * it / 100.0))[:x] }
 

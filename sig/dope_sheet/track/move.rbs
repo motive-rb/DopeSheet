@@ -48,6 +48,13 @@ module DopeSheet
       # has gone, from 0 to 1: exactly at `to` once all of it has.
       def call: (Float value, Float progress) -> Float
 
+      # How much a change in where the channel left from still counts, once
+      # `progress` of the time has gone: in full at 0, and not at all at 1.
+      def kept: (Float progress) -> Float
+
+      # This move with `share` times its number and its bend.
+      def scaled: (Float share) -> Move
+
       private def between: (Float value, Float eased) -> Float
     end
 

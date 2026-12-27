@@ -4,21 +4,18 @@
 module DopeSheet
   class Track
     # One number of a track, such as its `x`, at every time: where its trips
-    # take it, and the amounts added to that.
+    # take it, and the amounts added to those.
     class Channel < Data
-      # A channel that makes the trips in `trips`, with `nudges` added.
-      def self.new: (trips: Plan[Trip], nudges: Plan[Nudges]) -> instance
+      # A channel that does what's in `plan`.
+      def self.new: (plan: Plan) -> instance
 
-      def initialize: (trips: Plan[Trip], nudges: Plan[Nudges]) -> void
+      def initialize: (plan: Plan) -> void
 
       # A channel that makes `trip` alone.
       def self.opening: (Trip trip) -> Channel
 
-      # The trips the channel makes.
-      attr_reader trips: Plan[Trip]
-
-      # The amounts added to the channel's number.
-      attr_reader nudges: Plan[Nudges]
+      # The trips the channel makes and the amounts added to them.
+      attr_reader plan: Plan
 
       # The channel's number at `time`.
       def at: (Float time) -> Float
@@ -33,20 +30,15 @@ module DopeSheet
       # The channel with `trip`, of any kind, too.
       def add: (Trip trip) -> Channel
 
-      # The channel making `trip` too, which takes over from any trip that's
-      # under way when it starts.
+      # The channel with `trip` in its plan. It takes over from any trip that's
+      # under way when it starts, or adds to that one if it's an amount.
       def go: (Trip trip) -> Channel
-
-      # The channel with `added` added.
-      def nudge: (Nudges added) -> Channel
 
       # The channel without what starts after `time`.
       def before: (Float time) -> Channel
 
-      # The channel staying from `time` on where it is then, with nothing added.
+      # The channel staying from `time` on where it is then.
       def stopped: (Float time) -> Channel
-
-      private def still: (Float time) -> Trip
     end
   end
 end

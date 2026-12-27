@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # What a channel does from one time until the next change: the trip that it's
+    # on, and the amounts added since that trip left.
+    class Leg < Data
+      # A leg of `trip`, with `nudges` added, none unless given.
+      def self.new: (trip: Trip, ?nudges: Nudges) -> instance
+
+      def initialize: (trip: Trip, ?nudges: Nudges) -> void
+
+      # The trip that the channel is on.
+      attr_reader trip: Trip
+
+      # The amounts added since that trip left.
+      attr_reader nudges: Nudges
+
+      # When the trip arrives.
+      def finish: () -> Float
+
+      # The leg with `nudge` added too.
+      def nudged: (Nudge nudge) -> Leg
+
+      # The channel's number at `time`.
+      def at: (Float time) -> Float
+
+      # When the channel last arrived, or an amount had last been added, as of
+      # `time`.
+      def landed: (Float time) -> Float
+
+      # The amounts still being added at `time`, each as much of it as counts
+      # then.
+      def going: (Float time) -> Nudges
+
+      # Where a trip that takes over at `time` leaves from. The channel coasts on
+      # from the speed that it has without the amounts still being added, and
+      # those go on by themselves.
+      def origin_at: (Float time) -> _Origin
+
+      private def given_over: (Float time, Nudges going) -> Leg
+
+      private def without: (Nudges going) -> Leg
+    end
+  end
+end

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** A move or a key that leaves after an amount was added with `DopeSheet::Track#move_by` arrives exactly at the number you give it, where it used to arrive that amount away from it. If you allowed for the amount in the numbers of later moves, give them the numbers you mean. If you stopped the track with `from` only to be rid of the amount, you don't need to. An amount still adds to the move that's under way when it starts, and stays added to that move.
+- When a move starts before the whole of an amount has been added to its channel, `DopeSheet::Track#finish` and the keys you add go by when the move arrives, and not by when the amount would have.
+
 ## [0.3.1] - 2026-12-27
 
 ### Added

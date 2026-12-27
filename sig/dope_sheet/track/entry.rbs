@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # One entry in a channel's plan: a trip or an amount, and what the channel does
+    # from when that starts until the next entry.
+    class Entry < Data
+      # An entry for `change`, from which the channel is on `leg`.
+      def self.new: (change: Trip, leg: Leg) -> instance
+
+      def initialize: (change: Trip, leg: Leg) -> void
+
+      # The first entry of a plan, for `trip`.
+      def self.opening: (Trip trip) -> Entry
+
+      # The trip or the amount, as it was given.
+      attr_reader change: Trip
+
+      # What the channel does from when that starts.
+      attr_reader leg: Leg
+
+      # When the entry starts to count.
+      def start: () -> Float
+
+      # Whether this entry comes after one for `other`.
+      def follows?: (Trip other) -> bool
+
+      # An entry for `change`, going on from this one.
+      def followed_by: (Trip change) -> Entry
+    end
+  end
+end

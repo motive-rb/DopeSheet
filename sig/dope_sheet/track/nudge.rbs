@@ -21,8 +21,14 @@ module DopeSheet
       # The amount.
       def to: () -> Float
 
-      # `channel` with this nudge.
-      def join: (Channel channel) -> Channel
+      # When this starts, and 1, which puts it after a trip that starts then.
+      def order: () -> [Float, Integer]
+
+      # `leg` with this added to it.
+      def after: (Leg leg) -> Leg
+
+      # This nudge with `share` times its amount.
+      def scaled: (Float share) -> Nudge
     end
   end
 end

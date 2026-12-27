@@ -5,26 +5,22 @@
 
 module DopeSheet
   class Track
-    class Channel < Data.define(:trips, :nudges)
-      def self.opening(trip) = new(trips: Plan.of(trip), nudges: Plan.of(Nudges.none))
+    class Channel < Data.define(:plan)
+      def self.opening(trip) = new(plan: Plan.of(trip))
 
-      def at(time) = nudges.latest(time).at(time, trip(time).at(time))
+      def at(time) = plan.latest(time).at(time)
 
-      def trip(time) = trips.latest(time)
+      def trip(time) = plan.latest(time).trip
 
-      def landed(time) = [trip(time).landed(time), *nudges.latest(time).landed(time)].max
+      def landed(time) = plan.latest(time).landed(time)
 
       def add(trip) = trip.join(self)
 
-      def go(trip) = with(trips: trips.add(trip))
+      def go(trip) = with(plan: plan.add(trip))
 
-      def nudge(added) = with(nudges: nudges.add(added))
+      def before(time) = with(plan: plan.until(time))
 
-      def before(time) = with(trips: trips.until(time), nudges: nudges.until(time))
-
-      def stopped(time) = before(time).go(still(time)).nudge(Nudges.none(time))
-
-      private def still(time) = trip(time).stopped(time, at(time))
+      def stopped(time) = with(plan: plan.cut(trip(time).stopped(time, at(time))))
     end
   end
 end

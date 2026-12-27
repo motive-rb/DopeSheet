@@ -5,7 +5,7 @@
 
 module DopeSheet
   class Track
-    class Handover < Data.define(:trip, :time, :here)
+    class Handover < Data.define(:leg, :time, :here)
       # A curve can be any lambda, so the speed is measured, over the
       # microsecond that DopeSheet's times are exact to, on each side.
       GRAINS = [0.000_001, -0.000_001].freeze
@@ -16,9 +16,9 @@ module DopeSheet
       GLIMPSES = (0..12).map { 0.5 ** it }
       private_constant :GRAINS, :GLIMPSES
 
-      def self.of(trip, time) = new(trip:, time:, here: trip.at(time))
+      def self.of(leg, time) = new(leg:, time:, here: leg.at(time))
 
-      def origin = momentum(speed).spent(time)
+      def trip = momentum(speed).spent(time)
 
       private def momentum(speed) = Momentum.new(from: here, speed:, reach: farthest(speed))
 
@@ -32,9 +32,9 @@ module DopeSheet
 
       private def distances = GLIMPSES.map { distance(it * left) }
 
-      private def distance(seconds) = trip.at(time + seconds) - here
+      private def distance(seconds) = leg.at(time + seconds) - here
 
-      private def left = trip.finish - time
+      private def left = leg.finish - time
     end
   end
 end

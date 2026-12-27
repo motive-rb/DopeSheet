@@ -20,6 +20,10 @@ module DopeSheet
 
       def call(value, progress) = (progress < 1) ? between(value, Ease.call(ease || :linear, progress)) : to
 
+      def kept(progress) = call(1.0, progress) - call(0.0, progress)
+
+      def scaled(share) = with(to: to * share, bend: bend && (bend * share))
+
       private def between(value, eased) = (bend ? Bend.new(bend, eased) : Slide.new(eased)).call(value, to)
     end
 

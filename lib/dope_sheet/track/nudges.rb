@@ -5,19 +5,23 @@
 
 module DopeSheet
   class Track
-    class Nudges < Data.define(:start, :nudges)
-      def self.none(start = -Float::INFINITY) = new(start:, nudges: [])
-
-      def self.of(nudge) = new(start: nudge.start, nudges: [nudge])
+    class Nudges < Data.define(:nudges)
+      NONE = new([])
 
       def at(time, value) = nudges.reduce(value) { |number, nudge| number + nudge.at(time) }
 
       def landed(time) = nudges.map { it.landed(time) }
 
-      def after(earlier) = nudges.empty? ? self : with(nudges: [*earlier.left(start), nudges.fetch(-1)])
+      def +(other) = with(nudges: nudges + other.nudges)
 
-      def left(time)
-        over, going = nudges.partition { it.finish <= time }
+      def scaled(share) = with(nudges: nudges.map { it.scaled(share) })
+
+      def going(time) = with(nudges: nudges.reject { it.over?(time) })
+
+      def add(nudge) = with(nudges: [*left(nudge.start), nudge])
+
+      private def left(time)
+        over, going = nudges.partition { it.over?(time) }
         over.empty? ? going : [Nudge.sum(over), *going]
       end
     end

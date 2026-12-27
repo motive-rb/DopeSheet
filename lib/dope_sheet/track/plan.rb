@@ -5,23 +5,26 @@
 
 module DopeSheet
   class Track
-    class Plan < Data.define(:items)
-      def self.of(item) = new(items: [item])
+    class Plan < Data.define(:entries)
+      def self.of(trip) = new(entries: [Entry.opening(trip)])
 
-      def latest(time) = items.fetch(started(time) - 1)
+      def latest(time) = entries.fetch(started(time) - 1).leg
 
-      def until(time) = with(items: items.first(started(time)))
+      def until(time) = first(started(time))
 
-      def add(item)
-        start = item.start
-        after(start).reduce(self.until(start).append(item)) { |plan, later| plan.append(later) }
-      end
+      def add(change) = entries.drop(place(change)).reduce(cut(change)) { |plan, later| plan.append(later.change) }
 
-      protected def append(item) = with(items: [*items, item.after(items.fetch(-1))])
+      def cut(change) = first(place(change)).append(change)
 
-      private def after(time) = items.drop(started(time))
+      protected def append(change) = with(entries: [*entries, entries.fetch(-1).followed_by(change)])
 
-      private def started(time) = items.bsearch_index { it.start > time } || items.size
+      private def first(count) = with(entries: entries.first(count))
+
+      private def started(time) = count { it.start > time }
+
+      private def place(change) = count { it.follows?(change) }
+
+      private def count(&later) = entries.bsearch_index(&later) || entries.size
     end
   end
 end

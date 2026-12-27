@@ -15,11 +15,15 @@ module DopeSheet
 
       def self.sum(nudges) = new(timing: Timing.latest(nudges), move: Move.new(to: nudges.sum(&:to)))
 
-      def to = move.to
-
       def initialize(timing:, move:, origin: Rest.new(0.0), since: -Float::INFINITY) = super
 
-      def join(channel) = channel.nudge(Nudges.of(self))
+      def to = move.to
+
+      def order = [start, 1]
+
+      def after(leg) = leg.nudged(self)
+
+      def scaled(share) = with(move: move.scaled(share))
     end
   end
 end

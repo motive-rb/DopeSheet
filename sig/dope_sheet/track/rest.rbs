@@ -3,10 +3,13 @@
 
 module DopeSheet
   class Track
-    # Where a trip leaves from, which may still be moving: a Rest, or a Trip.
+    # Where a trip leaves from, which may still be moving: a Rest, or a Leg.
     interface _Origin
       # The channel's number at `time`, but for the trip that leaves.
       def at: (Float time) -> Float
+
+      # The amounts still being added at `time`.
+      def going: (Float time) -> Nudges
     end
 
     # A channel that isn't moving.
@@ -21,6 +24,9 @@ module DopeSheet
 
       # The same number at every time.
       def at: (Float _time) -> Float
+
+      # None at any time.
+      def going: (Float _time) -> Nudges
     end
   end
 end
