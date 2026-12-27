@@ -35,11 +35,21 @@ module DopeSheet
       # The window numbered `index`.
       def window: (Integer index) -> Window
 
+      # The numbers of the windows that `range` goes through.
+      def over: (Range[Float] range) -> Range[Integer]
+
+      # The numbers of windows before the one numbered `number`, the last first.
+      def back_from: (Integer number) -> Enumerable[Integer]
+
+      # The numbers of windows after the one numbered `number`, in order.
+      def on_from: (Integer number) -> Enumerable[Integer]
+
+      # What the scene's time does in the window numbered `index`, in order of time.
+      def stretches: (Integer index) -> Array[Stretch | Steady]
+
       private def indexes: (*Float times) -> Range[Integer]
 
       private def gone: (Integer index, Float from, Float to) -> Float
-
-      private def stretches: (Integer index) -> Array[Stretch | Steady]
     end
   end
 end

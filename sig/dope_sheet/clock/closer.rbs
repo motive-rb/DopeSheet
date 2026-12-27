@@ -21,10 +21,10 @@ module DopeSheet
       attr_reader points: Array[Point]
 
       # A look at each side of a jump, or at each half of the window when the part
-      # doesn't jump. None is through a window that's too narrow for it.
+      # doesn't jump.
       def looks: () -> Array[Look]
 
-      private def windows: () -> [Window, Window]
+      private def windows: () -> Array[Window]
 
       private def jump: () -> Gap?
 

@@ -20,6 +20,9 @@ module DopeSheet
       # How far the scene's time has got, counted from anywhere.
       attr_reader travel: Curve
 
+      # When the scene's time may turn round in this stretch.
+      def turns: () -> Array[Float]
+
       # How much of the scene's time goes by from `from` to `to`, in this stretch.
       def gone: (Float from, Float to) -> Float
 
@@ -38,6 +41,9 @@ module DopeSheet
 
       # How fast the scene's time runs.
       attr_reader rate: Float
+
+      # Never, since a stretch at one speed doesn't turn round.
+      def turns: () -> Array[Float]
 
       # How much of the scene's time goes by from `from` to `to`, in this stretch.
       def gone: (Float from, Float to) -> Float

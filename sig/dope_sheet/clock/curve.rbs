@@ -25,6 +25,9 @@ module DopeSheet
       # Where the curve is when it's steady.
       def level: () -> Float
 
+      # When the curve crosses zero.
+      def zeros: () -> Array[Float]
+
       # How fast the curve rises at each time, in a second.
       def slope: () -> Curve
 

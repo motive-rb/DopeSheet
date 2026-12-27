@@ -7,6 +7,11 @@ module DopeSheet
   module Moment
     GRAIN = 0.000_001
 
+    # Twice that, so that rounding can't leave out what counts as falling at the end
+    # of a range.
+    ROOM = 2 * GRAIN
+    private_constant :ROOM
+
     def self.come?(moment, time) = !to_come?(moment, time)
 
     def self.to_come?(moment, time)
@@ -16,6 +21,10 @@ module DopeSheet
     end
 
     def self.in?(moment, range) = come?(range.begin || -Float::INFINITY, moment) && by_end?(moment, range)
+
+    def self.around(range) = Range.new((range.begin || -Float::INFINITY) - ROOM, (range.end || Float::INFINITY) + ROOM)
+
+    def self.span(times) = Range.new(times.fetch(0), times.fetch(-1))
 
     private_class_method def self.by_end?(moment, range)
       finish = range.end || Float::INFINITY

@@ -5,10 +5,16 @@
 
 module DopeSheet
   class Clock
-    class Lens < Data.define(:middle, :half)
-      def self.between(first, last) = new(middle: (first + last) / 2, half: (last - first) / 2)
+    class Lens < Data.define(:first, :last)
+      def middle = (first + last) / 2
 
-      def time(place) = middle + (half * place)
+      def half = (last - first) / 2
+
+      def time(place)
+        # Rounding can put an end of the lens a hair outside it, and an end of an
+        # endless lens far outside it.
+        (middle + (half * place)).clamp(first, last)
+      end
 
       def place(time) = (time - middle) / half
 

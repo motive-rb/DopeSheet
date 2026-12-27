@@ -20,11 +20,17 @@ module DopeSheet
 
       def window(index) = @corners.window(index)
 
-      private def indexes(*times) = times.map { index(it) }.sort.then { |ends| (ends.fetch(0))..(ends.fetch(-1)) }
+      def over(range) = Range.new(index(range.begin), index(range.end))
+
+      def back_from(index) = @corners.back_from(index)
+
+      def on_from(index) = @corners.on_from(index)
+
+      def stretches(index) = @stretches[index] ||= Sketch.of(@part, window(index)).looks.map { @teller.stretch(it) }
+
+      private def indexes(*times) = Moment.span(times.map { index(it) }.sort)
 
       private def gone(index, from, to) = stretches(index).sum { it.gone(from, to) }
-
-      private def stretches(index) = @stretches[index] ||= Sketch.of(@part, window(index)).looks.map { @teller.stretch(it) }
     end
   end
 end

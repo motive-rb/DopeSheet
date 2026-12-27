@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # Which of the scene's times a clock gets to along a path. One within a
+    # microsecond of where the path starts isn't among them, since the clock was
+    # there before.
+    class Reach < Data
+      # What a clock gets to along `path`, and up to `slack` seconds past its end.
+      def self.of: (Path path, Float slack) -> Reach
+
+      # What a clock gets to from `start` to `finish`, going `way`, and up to `slack`
+      # seconds past that.
+      def self.new: (start: Float, finish: Float, way: Integer, slack: Float) -> instance
+
+      def initialize: (start: Float, finish: Float, way: Integer, slack: Float) -> void
+
+      # The scene's time as the path starts.
+      attr_reader start: Float
+
+      # The scene's time as the path ends.
+      attr_reader finish: Float
+
+      # Which way the scene's time goes: 1 or -1.
+      attr_reader way: Integer
+
+      # How far past #finish counts as reached. It's less than 0 when a time that's
+      # only just short of #finish doesn't.
+      attr_reader slack: Float
+
+      # Whether the clock gets to `moment`.
+      def takes?: (Float moment) -> bool
+
+      private def left?: (Float moment) -> bool
+
+      private def past: (Float number, Float moment) -> Float
+    end
+  end
+end

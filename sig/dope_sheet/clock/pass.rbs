@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # Something that gives cues in a range.
+    interface _Cued
+      # The cues that fall in `range`, in order.
+      def cues_in: (Range[Float?] range) -> Array[Cue]
+    end
+
+    # A clock's way past some of a scene's cues.
+    class Pass < Data
+      # The pass along `path`, and up to `slack` seconds of the scene past its end.
+      def self.along: (Path path, Float slack) -> Pass
+
+      # The pass along `path`, which gets to what's in `reach`.
+      def self.new: (path: Path, reach: Reach) -> instance
+
+      def initialize: (path: Path, reach: Reach) -> void
+
+      # Where the clock goes.
+      attr_reader path: Path
+
+      # What it gets to.
+      attr_reader reach: Reach
+
+      # Whether any of the pass is in `range` in the film.
+      def during?: (Range[Float] range) -> bool
+
+      # The cues of `list` that the clock passes while the film goes through `range`,
+      # each at the film's time when it does. Some can fall just outside `range`.
+      def cues: (_Cued list, Range[Float?] range) -> Array[Cue]
+
+      private def replay: (Cue cue) -> Cue
+
+      private def passed: (_Cued list, Range[Float?] range) -> Array[Cue]
+
+      private def scene: (Range[Float?] range) -> Range[Float]
+    end
+  end
+end

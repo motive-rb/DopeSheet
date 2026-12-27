@@ -6,7 +6,7 @@
 module DopeSheet
   class Clock
     class Closer < Data.define(:part, :window, :points)
-      def looks = windows.reject(&:narrow?).map { Look.at(part, it) }
+      def looks = windows.map { Look.at(part, it) }
 
       private def windows = jump&.split(window) || window.halves
 

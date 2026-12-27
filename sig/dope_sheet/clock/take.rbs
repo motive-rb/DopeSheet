@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # What a clock does from one jump to the next.
+    class Take < Data
+      # The take that's made of `runs`.
+      def self.of: (Array[Run] runs) -> Take
+
+      # The take along `paths`, in order.
+      def self.new: (paths: Array[Path]) -> instance
+
+      def initialize: (paths: Array[Path]) -> void
+
+      # Where the clock goes, and where it stands still.
+      attr_reader paths: Array[Path]
+
+      # The take from when the clock first moves. Nobody saw it get to where it had
+      # always been.
+      def rolling: () -> Take
+
+      # How the clock gets to a scene's cues in this take: it lands, and then it passes
+      # them.
+      def passes: () -> Array[Landing | Pass]
+
+      private def landing: () -> Array[Landing]
+
+      private def moving: () -> Array[Path]
+
+      private def slack: (Path path) -> Float
+    end
+  end
+end

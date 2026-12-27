@@ -5,6 +5,8 @@ module DopeSheet
   class Clock
     # A part's number at one time.
     class Point < Data
+      HAIR: Float
+
       # The number of `part` at `time`. Raises TypeError when it answers anything but
       # a number.
       def self.of: (_Part part, Float time) -> Point
@@ -20,8 +22,17 @@ module DopeSheet
       # The part's number.
       attr_reader number: Float
 
+      # Whether the number is `number`, but for rounding.
+      def at?: (Float number) -> bool
+
+      # Which way it is from the number to `number`: 1 when that's greater, -1 when it's
+      # less, and 0 when it's the same, but for rounding.
+      def way_to: (Float number) -> Integer
+
       # How far the number is from that of `other`.
       def rise: (Point other) -> Float
+
+      private def side: (Float number) -> Integer
 
       private def self.number?: (untyped answer) -> true
     end

@@ -13,9 +13,13 @@ module DopeSheet
 
       # How much each number counts in each term: those at the ends, half as much.
       WEIGHTS = PLACES.map { |place| Waves.new(place:).first(16).map { it / ((place.abs < 1) ? 8 : 16) } }.transpose.freeze
-      private_constant :PLACES, :WEIGHTS
 
-      def self.at(part, window) = through(window.times(PLACES).map { Point.of(part, it) }, part:, window:)
+      # A curve that follows the part has no more terms than this of the 16 that it
+      # could have. The others are faint.
+      FEW = 13
+      private_constant :PLACES, :WEIGHTS, :FEW
+
+      def self.at(part, window) = window.lens.then { |lens| through(PLACES.map { Point.of(part, lens.time(it)) }, part:, window:) }
 
       def self.through(points, **) = new(points:, series: Series.new(terms: terms(points.map(&:number))), **)
 
@@ -23,10 +27,7 @@ module DopeSheet
 
       def curve = Curve.new(lens:, series: clear)
 
-      def close?
-        # The terms of a curve that follows the part fade out before the last three.
-        clear.terms.size < PLACES.size - 3
-      end
+      def close? = window.narrow? || clear.terms.size <= FEW
 
       def closer = Closer.new(part:, window:, points:)
 

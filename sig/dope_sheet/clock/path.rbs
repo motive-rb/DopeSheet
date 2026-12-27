@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # Runs in a row in which the scene's time goes the same way, or stands still all
+    # the while.
+    class Path < Data
+      # The path along `runs`, in order.
+      def self.new: (runs: Array[Run]) -> instance
+
+      def initialize: (runs: Array[Run]) -> void
+
+      # The runs.
+      attr_reader runs: Array[Run]
+
+      # Which way the scene's time goes: 1 for forward, -1 for backward, and 0 when it
+      # stands still.
+      def way: () -> Integer
+
+      # The film's time and the scene's as the path starts.
+      def start: () -> Point
+
+      # The film's time and the scene's as the path ends.
+      def finish: () -> Point
+
+      # When the path starts and ends in the film.
+      def span: () -> Range[Float]
+
+      # The film's time when the path gets to `number` in the scene, or when it ends
+      # if it stops short of that.
+      def time_of: (Float number) -> Float
+
+      # The scene's times that the path goes through while the film goes through
+      # `range`.
+      def over: (Range[Float] range) -> Range[Float]
+
+      private def crossing: (Float number) -> Crossing?
+
+      private def at: (Float time) -> Float
+
+      private def run_at: (Float time) -> Run
+
+      private def first: () -> Run
+
+      private def last: () -> Run
+    end
+  end
+end

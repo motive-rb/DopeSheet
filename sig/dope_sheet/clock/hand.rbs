@@ -8,8 +8,6 @@ module DopeSheet
     class Hand
       @part: _Part
 
-      @reel: Reel
-
       # What the scene's time does where `look` found what it is.
       def self.stretch: (Look look) -> (Stretch | Steady)
 
@@ -18,11 +16,15 @@ module DopeSheet
 
       def initialize: (_Part part) -> void
 
-      # How much of the scene's time goes by from `from` to `to`.
-      def elapsed: (Float from, Float to) -> Float
+      # What goes by when.
+      attr_reader reel: Reel
 
       # The scene's time at `time` in the film: what the part answers.
       def at: (Float time) -> Float
+
+      # A time in `window`, away from both ends, where the part could jump, and the
+      # scene's time then.
+      def anchor: (Window window) -> Point
     end
   end
 end

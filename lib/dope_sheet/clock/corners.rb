@@ -24,15 +24,17 @@ module DopeSheet
 
       def self.at(times) = new(times: [-FOREVER, *[0.0, *times].uniq.sort, FOREVER])
 
-      def index(time) = times.bsearch_index { it > time } || times.size
+      def index(time) = next_after(time).clamp(1, last)
 
       def window(index) = Window.new(from: times.fetch(index - 1), to: times.fetch(index), early: EARLY)
-    end
 
-    class Ticks < Data.define(:length)
-      def index(time) = (time / length).floor
+      def back_from(number) = (number - 1).downto(index(times.fetch(0)))
 
-      def window(index) = Window.new(from: index * length, to: (index + 1) * length)
+      def on_from(number) = (number + 1).upto(last)
+
+      private def next_after(time) = times.bsearch_index { it > time } || last
+
+      private def last = times.size - 1
     end
   end
 end

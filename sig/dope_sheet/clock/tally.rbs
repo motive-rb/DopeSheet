@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # How far the scene's time has got since 0, added up corner by corner as it's
+    # asked for, and remembered.
+    class Tally
+      @reel: Reel
+
+      @start: Integer
+
+      @levels: Array[Float]
+
+      # A tally of what goes by in `reel`.
+      def self.new: (Reel reel) -> instance
+
+      def initialize: (Reel reel) -> void
+
+      # How far the scene's time has got at `time`, which can't come before 0.
+      def at: (Float time) -> Float
+
+      private def counted: (Integer corner, Float time) -> Float
+
+      private def level: (Integer corner) -> Float
+
+      private def count_on: (Integer corner) -> void
+
+      private def length: (Integer corner) -> Float
+
+      private def window: (Integer corner) -> Window
+    end
+  end
+end

@@ -3,10 +3,16 @@
 
 module DopeSheet
   class Sheet
-    # The cues of a sheet.
+    # Cues at times that are known.
     class CueList < Data
+      # A list with nothing on it.
+      NONE: CueList
+
       # The list `cues`, or a list of the cues in an Array.
-      def self.of: (Array[Cue] | CueList cues) -> CueList
+      def self.of: (Array[Cue] | CueList | Rerun cues) -> (CueList | Rerun)
+
+      # A list of `cues`, each put in its place in turn.
+      def self.gather: (Array[Cue] cues) -> CueList
 
       # A list of `cues`, which are in order of time.
       def self.new: (cues: Array[Cue]) -> instance
@@ -22,6 +28,11 @@ module DopeSheet
 
       # The cues that fall in `range`, in order.
       def cues_in: (Range[Float?] range) -> Array[Cue]
+
+      # The cues as `clock` gives them.
+      def on: (Clock clock) -> Rerun
+
+      private def place: (Float time) -> Integer
     end
   end
 end

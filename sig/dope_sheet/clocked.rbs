@@ -6,6 +6,9 @@ module DopeSheet
   class Clocked < Data
     include Part
 
+    # `part` on `clock`, whether or not it includes Part.
+    def self.of: (_Part part, Clock clock) -> _Part
+
     # `part` as `clock` runs it. This is also how to put a part of yours on a clock
     # when it doesn't include Part.
     def self.new: (part: _Part, clock: Clock) -> instance

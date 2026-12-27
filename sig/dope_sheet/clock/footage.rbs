@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # A length of the film, as the runs that a clock makes in it.
+    class Footage < Data
+      # `footages` one after another.
+      def self.join: (Array[Footage] footages) -> Footage
+
+      # As much of `footages`, each of which comes before the last, as it takes to know
+      # how what follows them begins.
+      def self.lead: (Enumerator::Lazy[Footage] footages) -> Footage
+
+      # As much of `footages`, each of which comes after the last, as it takes to know
+      # how what precedes them ends.
+      def self.tail: (Enumerator::Lazy[Footage] footages) -> Footage
+
+      # The footage of `runs`, in order.
+      def self.new: (runs: Array[Run]) -> instance
+
+      def initialize: (runs: Array[Run]) -> void
+
+      # What the clock does in it.
+      attr_reader runs: Array[Run]
+
+      # Whether the scene's time gets further in it than what counts as one time.
+      def enough?: () -> bool
+
+      # How the clock gets to a scene's cues in it, in order.
+      def passes: () -> Array[Landing | Pass]
+
+      private def self.enough: (Enumerator::Lazy[Footage] footages) { (Footage, Footage) -> Footage } -> Footage
+
+      private def first: () -> Take
+
+      private def takes: () -> Array[Take]
+
+      private def travel: () -> Float
+
+      private def points: () -> Array[Point]
+    end
+  end
+end

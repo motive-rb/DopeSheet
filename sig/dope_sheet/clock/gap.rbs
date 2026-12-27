@@ -29,8 +29,9 @@ module DopeSheet
       # number changes in the gap without a jump.
       def jump: (_Part part) -> Gap?
 
-      # What's left of `window` on each side of the gap.
-      def split: (Window window) -> [Window, Window]
+      # What's left of `window` on each side of the gap, where that's wide enough to look
+      # through.
+      def split: (Window window) -> Array[Window]
 
       # The gap narrowed down, half by half, to where the number of `part` changes the
       # most.
@@ -41,6 +42,8 @@ module DopeSheet
 
       # Whether the gap is too narrow to halve.
       def closed?: () -> bool
+
+      private def sheer: (Gap gap) -> Gap?
 
       private def halves: (Point point) -> [Gap, Gap]
 

@@ -10,6 +10,8 @@ module DopeSheet
 
       WEIGHTS: Array[Array[Float]]
 
+      FEW: Integer
+
       # A look at `part` through `window`.
       def self.at: (_Part part, Window window) -> Look
 
@@ -37,8 +39,9 @@ module DopeSheet
       # The curve through the numbers, without what's only rounding.
       def curve: () -> Curve
 
-      # Whether the curve follows the part all the way. It doesn't where the part turns
-      # a corner or jumps.
+      # Whether the curve follows the part all the way, or as far as anyone can see
+      # through a window that narrow. It doesn't where the part turns a corner or
+      # jumps.
       def close?: () -> bool
 
       # What looks closer at the part.

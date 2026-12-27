@@ -25,13 +25,17 @@ module DopeSheet
   #     replay = DopeSheet::Clock.new(time: replays[:time])
   #     replay.at(5.0)              # => 2.0
   #
-  # Put any part on a clock with `on`:
+  # Put a scene on a clock, or any part of one, with `on`:
   #
-  #     door.on(ramp).at(6.0)       # where the door is, in slow motion
+  #     slowed = scene.on(ramp)
+  #     slowed.at(6.0)              # where everything is, in slow motion
+  #     slowed.cues_in(4.0...6.0)   # what's heard, when it's heard
   #
   # A clock is a value, though it remembers what it has worked out.
   class Clock < Data
     @told: Speed | Hand
+
+    @course: Course
 
     # A clock that `speed` tells how fast time runs, or that `time` tells what time
     # it is. A clock that's told its speed is at 0 in the scene when the film is at
@@ -73,12 +77,16 @@ module DopeSheet
     # The answer is exact, but for how a Float rounds, along every curve that Ease
     # has, whatever takes over from what. For a curve or a part of yours, it's
     # within a microsecond, corners and jumps included, once the clock has seen
-    # them. The clock looks at a curve of yours at least 32 times in each move, and
-    # at a part of yours at least 64 times a second, and it looks closer wherever
-    # what it sees isn't smooth. So it can miss what comes and goes between two
-    # looks: a dip that's shorter than a twentieth of the move, or than a fortieth of
-    # a second.
+    # them. The clock looks at a curve of yours at least 32 times in each move. It
+    # looks at a part of yours, or at any part that's on a clock, at least 64 times a
+    # second. Wherever what it sees isn't smooth, it looks closer. So it can miss
+    # what comes and goes between two looks: a dip that's shorter than a twentieth of
+    # the move, or than a fortieth of a second.
     def elapsed: (Float from, Float to) -> Float
+
+    # How the clock gets to a scene's cues while the film goes through `range`, for a
+    # Sheet.
+    def passes: (Range[Float?] range) -> Array[Landing | Pass]
 
     # What the clock is told, for Marshal, which can't save what it remembers.
     def marshal_dump: () -> Hash[Symbol, _Part?]

@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # The moment when a clock lands somewhere in a scene, or sets off for the first
+    # time.
+    class Landing < Data
+      # A landing at `point`, from which time goes `way`.
+      def self.at: (Point point, Integer way) -> Landing
+
+      # A landing at the film's time `time` on the scene's time `number`, from which
+      # time goes `way`.
+      def self.new: (time: Float, number: Float, way: Integer) -> instance
+
+      def initialize: (time: Float, number: Float, way: Integer) -> void
+
+      # When the clock lands, in the film.
+      attr_reader time: Float
+
+      # Where it lands in the scene.
+      attr_reader number: Float
+
+      # Which way the scene's time goes from there: 1 for forward, -1 for backward, and
+      # 0 when it stands still.
+      attr_reader way: Integer
+
+      # Whether the clock lands in `range` in the film.
+      def during?: (Range[Float] range) -> bool
+
+      # The cues of `list` that the clock lands on.
+      def cues: (_Cued list, Range[Float?] _range) -> Array[Cue]
+    end
+  end
+end

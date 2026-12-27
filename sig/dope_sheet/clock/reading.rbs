@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # What a clock says all through one Stretch.
+    class Reading < Data
+      # The reading of a clock that has the number of `point` at its time, in `stretch`.
+      def self.from: (Point point, Stretch | Steady stretch) -> Reading
+
+      # The reading of a clock that's at `level` at the time `since`, in `stretch`.
+      def self.new: (stretch: Stretch | Steady, since: Float, level: Float) -> instance
+
+      def initialize: (stretch: Stretch | Steady, since: Float, level: Float) -> void
+
+      # The stretch of the film.
+      attr_reader stretch: Stretch | Steady
+
+      # A time in it.
+      attr_reader since: Float
+
+      # The scene's time then.
+      attr_reader level: Float
+
+      # The scene's time at `time`.
+      def at: (Float time) -> Float
+
+      # The runs that the stretch falls into, in order: one, or one more for each time
+      # that the scene's time turns round.
+      def runs: () -> Array[Run]
+
+      private def turns: () -> Array[Point]
+
+      private def turn?: (Point before, Point point) -> bool
+
+      private def candidates: () -> Array[Point]
+
+      private def start: () -> Point
+
+      private def finish: () -> Point
+
+      private def point: (Float time) -> Point
+    end
+  end
+end

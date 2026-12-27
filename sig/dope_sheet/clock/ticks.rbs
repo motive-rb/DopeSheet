@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # What stands in for the corners of a part that can't say when they are: the
+    # ticks of a clock.
+    class Ticks < Data
+      # Ticks every `length` seconds.
+      def self.new: (length: Float) -> instance
+
+      def initialize: (length: Float) -> void
+
+      # The seconds from one tick to the next.
+      attr_reader length: Float
+
+      # The number of the window that `time` is in. The one from 0 is numbered 0. Raises
+      # ArgumentError for a time so far away that a tick makes no difference to it, such
+      # as infinity.
+      def index: (Float time) -> Integer
+
+      # The window numbered `index`, from one tick to the next.
+      def window: (Integer index) -> Window
+
+      # The numbers of the windows before the one numbered `number`, the last first, up
+      # to the one before 0.
+      def back_from: (Integer number) -> Enumerator[Integer, untyped]
+
+      # The number of the window after the one numbered `number`.
+      def on_from: (Integer number) -> Array[Integer]
+    end
+  end
+end

@@ -6,20 +6,23 @@ module DopeSheet
     # What turns a time in the film into a place in a Series, and back.
     class Lens < Data
       # A lens with `first` at its place -1 and `last` at its place 1.
-      def self.between: (Float first, Float last) -> Lens
+      def self.new: (first: Float, last: Float) -> instance
 
-      # A lens that reaches `half` seconds to each side of `middle`.
-      def self.new: (middle: Float, half: Float) -> instance
+      def initialize: (first: Float, last: Float) -> void
 
-      def initialize: (middle: Float, half: Float) -> void
+      # The time at place -1.
+      attr_reader first: Float
+
+      # The time at place 1.
+      attr_reader last: Float
 
       # The time at place 0.
-      attr_reader middle: Float
+      def middle: () -> Float
 
       # The seconds from there to either end.
-      attr_reader half: Float
+      def half: () -> Float
 
-      # The time at `place`.
+      # The time at `place`, which is never outside the lens.
       def time: (Float place) -> Float
 
       # The place of `time`.

@@ -26,9 +26,6 @@ module DopeSheet
       # Whether the window is too narrow to look through.
       def narrow?: () -> bool
 
-      # The times at `places` in the lens.
-      def times: (Array[Float] places) -> Array[Float]
-
       # The time in the window that's nearest `time`.
       def nearest: (Float time) -> Float
 
@@ -42,8 +39,8 @@ module DopeSheet
       # The window from `time` on.
       def after: (Float time) -> Window
 
-      # The window up to `first`, and from `last` on.
-      def outside: (Float first, Float last) -> [Window, Window]
+      # The window up to `first`, and from `last` on, but for one that's too narrow.
+      def outside: (Float first, Float last) -> Array[Window]
 
       # The first half of the window, and the second.
       def halves: () -> [Window, Window]

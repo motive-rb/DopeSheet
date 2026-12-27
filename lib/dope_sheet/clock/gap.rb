@@ -12,7 +12,7 @@ module DopeSheet
 
       def rise = before.rise(after)
 
-      def jump(part) = closest(part).then { it if it.rise > rise / 1000 }
+      def jump(part) = closed? ? nil : sheer(closest(part))
 
       def split(window) = window.outside(before.time, after.time)
 
@@ -22,9 +22,13 @@ module DopeSheet
 
       def closed? = lens.narrow?
 
+      # However steep a curve is, less of its rise is left the narrower the gap gets.
+      # All of a jump's is.
+      private def sheer(gap) = (gap.rise > 0.9 * rise) ? gap : nil
+
       private def halves(point) = [with(after: point), with(before: point)]
 
-      private def lens = Lens.between(before.time, after.time)
+      private def lens = Lens.new(first: before.time, last: after.time)
     end
   end
 end

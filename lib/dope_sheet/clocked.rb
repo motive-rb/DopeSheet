@@ -7,6 +7,11 @@ module DopeSheet
   class Clocked < Data.define(:part, :clock)
     include Part
 
+    def self.of(part, clock) = case part
+      when Part then part.on(clock)
+      else new(part:, clock:)
+    end
+
     def at(time) = part.at(clock.at(time))
   end
 end

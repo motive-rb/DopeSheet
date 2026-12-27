@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # Where a clock goes in a scene as the film runs, worked out window by window as
+    # it's asked for, and remembered.
+    class Course
+      @told: Speed | Hand
+
+      @reel: Reel
+
+      @frames: Hash[Integer, Footage]
+
+      # Where a clock goes when `told` says how the scene's time runs.
+      def self.new: (Speed | Hand told) -> instance
+
+      def initialize: (Speed | Hand told) -> void
+
+      # How the clock gets to a scene's cues while the film goes through `range`.
+      def passes: (Range[Float?] range) -> Array[Landing | Pass]
+
+      private def during: (Range[Float] film) -> Array[Landing | Pass]
+
+      private def footage: (Range[Integer] indexes) -> Footage
+
+      private def lead: (Integer index) -> Footage
+
+      private def tail: (Integer index) -> Footage
+
+      private def frames: (Enumerable[Integer] indexes) -> Enumerator::Lazy[Footage]
+
+      private def frame: (Integer index) -> Footage
+
+      private def runs: (Stretch | Steady stretch) -> Array[Run]
+    end
+  end
+end

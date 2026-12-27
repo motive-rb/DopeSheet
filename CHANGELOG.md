@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `DopeSheet::Sheet#on` puts a whole scene on a `DopeSheet::Clock`, and its cues follow. Each comes when the clock gets to it, with the details it had, and comes again when the clock passes it again, as in a replay. The cues that a jump passes over don't come.
+- `DopeSheet::Cue#direction` says which way time was running when the cue came: `:forward` or `:backward`.
+
 ## [0.6.2] - 2026-12-27
 
 ### Added

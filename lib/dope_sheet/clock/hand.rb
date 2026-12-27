@@ -6,6 +6,8 @@
 module DopeSheet
   class Clock
     class Hand
+      attr_reader :reel
+
       def self.stretch(look) = look.curve.then { |travel| Stretch.of(look.window, travel.slope, travel) }
 
       def initialize(part)
@@ -13,9 +15,9 @@ module DopeSheet
         @reel = Reel.new(part, Hand)
       end
 
-      def elapsed(from, to) = @reel.elapsed(from, to)
-
       def at(time) = @part.at(time)
+
+      def anchor(window) = Point.of(self, window.lens.middle)
     end
   end
 end

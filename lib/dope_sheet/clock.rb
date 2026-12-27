@@ -10,12 +10,15 @@ module DopeSheet
       raise ArgumentError, "tell a clock either its speed: or its time:" unless told.one?
 
       @told = told.fetch(0)
+      @course = Course.new(@told)
       super
     end
 
     def at(time) = @told.at(time)
 
-    def elapsed(from, to) = @told.elapsed(from, to)
+    def elapsed(from, to) = @told.reel.elapsed(from, to)
+
+    def passes(range) = @course.passes(range)
 
     def marshal_dump
       # What a clock remembers would keep Marshal from loading it.

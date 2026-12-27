@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # Part of a stretch in which the scene's time goes one way, or stands still.
+    class Run < Data
+      # The run of `reading` from the first of `points` to the last.
+      def self.across: (Array[Point] points, Reading reading) -> Run
+
+      # The run of `reading` from `first` to `last`.
+      def self.new: (reading: Reading, first: Point, last: Point) -> instance
+
+      def initialize: (reading: Reading, first: Point, last: Point) -> void
+
+      # What the clock says meanwhile.
+      attr_reader reading: Reading
+
+      # The film's time and the scene's as the run starts.
+      attr_reader first: Point
+
+      # The film's time and the scene's as the run ends.
+      attr_reader last: Point
+
+      # Which way the scene's time goes: 1 for forward, -1 for backward, and 0 when it
+      # stands still.
+      def way: () -> Integer
+
+      # Whether time goes the same way in `other`.
+      def goes_on_in?: (Run other) -> bool
+
+      # Whether the clock jumps from the end of this run to the start of `other`.
+      def cuts_to?: (Run other) -> bool
+
+      # Whether the run isn't over before `time`.
+      def lasts?: (Float time) -> bool
+
+      # The scene's time at `time`, or at the end of the run that's nearest it.
+      def at: (Float time) -> Float
+
+      # The start or the end of the run, whichever is at `number` in the scene, or
+      # `nil`.
+      def end_at: (Float number) -> Point?
+
+      # When the run starts and ends in the film.
+      def span: () -> Range[Float]
+    end
+  end
+end
