@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-27
+
 ### Added
 
 - `DopeSheet::Clock` says what time it is in a scene at any time in a film, so you can ask the scene where everything is in slow motion, backward, or in a replay. Tell it how fast time runs with `speed:`, such as a `DopeSheet::Dial`, or what time it is with `time:`, such as one channel of a `DopeSheet::Track`. Its `elapsed` says how much of the scene's time goes by between two times in the film.
@@ -137,7 +139,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.1
 [0.6.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.0
 [0.5.5]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.5
 [0.5.4]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.5.4
