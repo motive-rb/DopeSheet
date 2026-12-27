@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  # Something that is somewhere at every time, such as a Tween, a Track, one channel
+  # of a Track, a Dial, or a Fade.
+  interface _Part
+    # Where the part is at `time`.
+    def at: (Float time) -> untyped
+  end
+
+  # What every part of DopeSheet's can do. A part of yours only has to answer `at`,
+  # but include this too, and it can go on a Clock as they do.
+  module Part : _Part
+    # The part as `clock` runs it, to slow it down, stop it, run it backward, or play
+    # it again:
+    #
+    #     half = DopeSheet::Clock.new(speed: DopeSheet::Dial.steady(0.5))
+    #     door = DopeSheet::Tween.new(from: 0.0, to: 90.0, duration: 1.0)
+    #     door.at(1.0)                # => 90.0
+    #     door.on(half).at(1.0)       # => 45.0
+    #
+    # The result answers `at` and `on`, and nothing else that the part did. To put
+    # one channel of a track on a clock, take the channel first:
+    # `camera[:zoom].on(ramp)`.
+    def on: (Clock clock) -> _Part
+  end
+end

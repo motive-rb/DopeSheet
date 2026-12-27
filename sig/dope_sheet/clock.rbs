@@ -25,9 +25,9 @@ module DopeSheet
   #     replay = DopeSheet::Clock.new(time: replays[:time])
   #     replay.at(5.0)              # => 2.0
   #
-  # Ask the scene about the time that the clock answers:
+  # Put any part on a clock with `on`:
   #
-  #     scene.at(ramp.at(6.0))      # where everything is, in slow motion
+  #     door.on(ramp).at(6.0)       # where the door is, in slow motion
   #
   # A clock is a value, though it remembers what it has worked out.
   class Clock < Data

@@ -5,5 +5,6 @@
 
 module DopeSheet
   module Cornered
+    include Part
   end
 end

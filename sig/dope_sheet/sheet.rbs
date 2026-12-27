@@ -2,13 +2,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  # Something on a sheet that is somewhere at every time, such as a Tween,
-  # a Track, one channel of a Track, a Dial, or a Fade.
-  interface _Part
-    # Where the part is at `time`.
-    def at: (Float time) -> untyped
-  end
-
   # A moment that something should mark, such as a sound or a burst of
   # dust: when it falls, its #name, and #details, plain values for
   # whatever marks it, such as where it falls or how high it sounds.

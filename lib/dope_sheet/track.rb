@@ -5,6 +5,8 @@
 
 module DopeSheet
   class Track < Data.define(:steps, :rig)
+    include Part
+
     def initialize(steps: [], rig: Rig::BLANK) = super
 
     def key(time, **changes) = with(rig: rig.key(time, moves(changes)))

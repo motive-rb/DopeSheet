@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require_relative "dope_sheet/moment"
+require_relative "dope_sheet/part"
 require_relative "dope_sheet/cornered"
 require_relative "dope_sheet/ease"
 require_relative "dope_sheet/tween"
@@ -37,6 +38,7 @@ require_relative "dope_sheet/timeline"
 require_relative "dope_sheet/timeline/shares"
 require_relative "dope_sheet/timeline/span"
 require_relative "dope_sheet/typist"
+require_relative "dope_sheet/clocked"
 require_relative "dope_sheet/clock"
 require_relative "dope_sheet/clock/waves"
 require_relative "dope_sheet/clock/calculus"

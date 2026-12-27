@@ -6,6 +6,8 @@ module DopeSheet
   # as it is, or the lines of a script, which share the time between two
   # times. Ask a timeline which span a time falls in and how far into it.
   class Timeline < Data
+    include Part
+
     # Scenes from 0, each `lengths` seconds long, in order.
     def self.of: (**Float lengths) -> Timeline
 

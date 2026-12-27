@@ -26,6 +26,8 @@ module DopeSheet
   # Two times within a microsecond of each other count as one, so what's said
   # here of things that happen at the same time holds for `0.3` and `0.1 + 0.2`.
   class Track < Data
+    include Part
+
     # What each channel has, by name: a number, or anything at all in a channel in
     # `steps`.
     type values = Hash[Symbol, untyped]

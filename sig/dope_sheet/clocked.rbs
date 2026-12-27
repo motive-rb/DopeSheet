@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  # A part on a Clock, as `on` answers it.
+  class Clocked < Data
+    include Part
+
+    # `part` as `clock` runs it. This is also how to put a part of yours on a clock
+    # when it doesn't include Part.
+    def self.new: (part: _Part, clock: Clock) -> instance
+
+    def initialize: (part: _Part, clock: Clock) -> void
+
+    # The part that the clock runs.
+    attr_reader part: _Part
+
+    # The clock that runs it.
+    attr_reader clock: Clock
+
+    # Where the part is when the film is at `time`.
+    def at: (Float time) -> untyped
+  end
+end

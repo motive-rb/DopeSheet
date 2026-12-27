@@ -1,0 +1,12 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clocked < Data.define(:part, :clock)
+    include Part
+
+    def at(time) = part.at(clock.at(time))
+  end
+end

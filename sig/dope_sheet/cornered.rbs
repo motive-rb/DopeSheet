@@ -11,6 +11,7 @@ module DopeSheet
 
   # A part that answers one number and can say when its corners are, so that a Clock can add up
   # how far it goes without searching for them.
-  module Cornered : _Cornered
+  module Cornered : _Part, _Cornered
+    include Part
   end
 end
