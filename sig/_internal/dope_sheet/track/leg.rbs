@@ -30,22 +30,22 @@ module DopeSheet
       def nudged: (Nudge nudge) -> Leg
 
       # What the channel has at `time`.
-      def at: (Float time) -> untyped
+      def at: (Float | Integer time) -> untyped
 
       # When the channel last arrived, or an amount had last been added, as of
       # `time`.
-      def landed: (Float time) -> Float
+      def landed: (Float | Integer time) -> Float
 
       # The amounts still being added at `time`, each as much of it as counts
       # then.
-      def going: (Float time) -> Nudges
+      def going: (Float | Integer time) -> Nudges
 
       # Where a trip that takes over at `time` leaves from. The channel coasts on
       # from the speed that it has without the amounts still being added, and
       # those go on by themselves.
-      def origin_at: (Float time) -> _Origin
+      def origin_at: (Float | Integer time) -> _Origin
 
-      private def given_over: (Float time, Nudges going) -> Leg
+      private def given_over: (Float | Integer time, Nudges going) -> Leg
 
       private def without: (Nudges going) -> Leg
     end

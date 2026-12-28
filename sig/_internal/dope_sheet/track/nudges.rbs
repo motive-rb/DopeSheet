@@ -19,11 +19,11 @@ module DopeSheet
       NONE: Nudges
 
       # `value` with what has been added to it by `time`.
-      def at: (Float time, Float value) -> Float
+      def at: (Float | Integer time, Float value) -> Float
 
       # When each amount had been added, for those that had by `time`, and minus
       # infinity for the others.
-      def landed: (Float time) -> Array[Float]
+      def landed: (Float | Integer time) -> Array[Float]
 
       # When what's added can turn a corner.
       def corners: () -> Array[Float]
@@ -35,12 +35,12 @@ module DopeSheet
       def scaled: (Float share) -> Nudges
 
       # Those that are still being added at `time`.
-      def going: (Float time) -> Nudges
+      def going: (Float | Integer time) -> Nudges
 
       # These and `nudge`, with those that are over when it starts as one.
       def add: (Nudge nudge) -> Nudges
 
-      private def left: (Float time) -> Array[Nudge]
+      private def left: (Float | Integer time) -> Array[Nudge]
     end
   end
 end

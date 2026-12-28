@@ -22,7 +22,7 @@ module DopeSheet
 
       def arrival(timing) = Arrival.new(timing:, move: self)
 
-      def call(value, progress) = (progress < 1) ? between(value, Ease.call(ease || :linear, progress)) : to
+      def call(value, progress) = (progress < 1) ? between(value, Ease.call(ease || :linear, progress)) : Floating.of(to)
 
       def kept(progress) = call(1.0, progress) - call(0.0, progress)
 

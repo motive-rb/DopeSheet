@@ -18,19 +18,19 @@ module DopeSheet
       # or the move it's given to when `ease` is `nil`. With a `bend`, the channel
       # moves along a quadratic Bézier curve whose control point is `bend`: it
       # heads for that number, and turns to `to` before it gets there.
-      def self.new: (to: Float, ?ease: Ease::curve?, ?bend: Float?) -> instance
+      def self.new: (to: Float | Integer, ?ease: Ease::curve?, ?bend: Float | Integer | nil) -> instance
 
-      def initialize: (to: Float, ?ease: Ease::curve?, ?bend: Float?) -> void
+      def initialize: (to: Float | Integer, ?ease: Ease::curve?, ?bend: Float | Integer | nil) -> void
 
       # The number the channel moves to.
-      attr_reader to: Float
+      attr_reader to: Float | Integer
 
       # The curve the channel moves along, or `nil` for that of the key
       # or the move.
       attr_reader ease: Ease::curve?
 
       # The number the channel bends toward on the way, or `nil`.
-      attr_reader bend: Float?
+      attr_reader bend: Float | Integer | nil
     end
   end
 end

@@ -8,7 +8,9 @@ module DopeSheet
     class Changes < Data.define(:steps, :ease)
       def self.moves(steps, ease: :linear, **changes) = new(steps:, ease:).moves(changes)
 
-      def moves(changes) = changes.to_h { |name, change| [name, checked(name, kind(name).along(ease, change))] }
+      def moves(changes) = changes.to_h { |name, change| [name, checked(name, kind(name).along(ease, numbered(name, change)))] }
+
+      private def numbered(name, change) = steps.include?(name) ? change : Floating.change(change)
 
       private def kind(name) = steps.include?(name) ? Cut : Move
 

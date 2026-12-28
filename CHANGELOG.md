@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A `Track` and a `Dial` given whole numbers answer in Floats, as they do when given Floats, and their signatures take an Integer. A channel in `steps` still holds the value that you give it.
+
 ## [0.16.1] - 2026-12-28
 
 ### Fixed

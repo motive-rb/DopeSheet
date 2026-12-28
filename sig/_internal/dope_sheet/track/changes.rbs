@@ -26,6 +26,8 @@ module DopeSheet
       # and KeyError for a curve that Ease doesn't have.
       def moves: (Hash[Symbol, untyped] changes) -> Hash[Symbol, Move]
 
+      private def numbered: (Symbol name, untyped change) -> untyped
+
       private def kind: (Symbol name) -> singleton(Move)
 
       private def checked: (Symbol name, Move move) -> Move

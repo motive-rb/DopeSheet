@@ -18,7 +18,7 @@ module DopeSheet
       def write: (Array[Trip] changes) -> self
 
       # The draft with the channel going on along its route up to `time`.
-      def by: (Float time) -> self
+      def by: (Float | Integer time) -> self
 
       # The draft with an entry for `change` right after the last.
       def then_on: (Trip change) -> self

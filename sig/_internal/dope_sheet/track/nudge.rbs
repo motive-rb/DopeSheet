@@ -18,11 +18,13 @@ module DopeSheet
       # The nudge that `nudges` amount to once they're all over.
       def self.sum: (Array[Nudge] nudges) -> Nudge
 
+      private def self.latest: (Array[Nudge] nudges) -> Timing
+
       # How much of the amount has been added by `time`.
-      def at: (Float time) -> Float
+      def at: (Float | Integer time) -> Float
 
       # When the amount had been added, or minus infinity before then.
-      def landed: (Float time) -> Float
+      def landed: (Float | Integer time) -> Float
 
       # Whether this comes after `other` in a plan, as an amount does when it starts
       # later or at the same time, so that it adds to a trip that it starts with.

@@ -32,21 +32,21 @@ module DopeSheet
       def follows?: (Trip other) -> bool
 
       # Whether the channel has gone no further than where it leaves from by `time`.
-      def starting?: (Float time) -> bool
+      def starting?: (Float | Integer time) -> bool
 
       # Whether the channel has arrived by `time`.
-      def over?: (Float time) -> bool
+      def over?: (Float | Integer time) -> bool
 
       # What the channel ends up with.
       def to: () -> untyped
 
       # What the channel has at `time` when it would have had `value` without this
       # trip.
-      def call: (untyped value, Float time) -> untyped
+      def call: (untyped value, Float | Integer time) -> untyped
 
       # How much of where it left from still counts at `time`: 1 as the trip starts,
       # and 0 once it's over.
-      def kept: (Float time) -> Float
+      def kept: (Float | Integer time) -> Float
 
       # When the number can turn a corner on this trip, wherever it left from.
       def corners: () -> Array[Float]
@@ -55,7 +55,7 @@ module DopeSheet
       def after: (Leg leg) -> Leg
 
       # This trip, leaving at `time` and arriving when it would have.
-      def leaving: (Float time) -> self
+      def leaving: (Float | Integer time) -> self
 
       # `entry` followed by one for this, which puts this in place of the move that
       # was under way.
@@ -67,7 +67,7 @@ module DopeSheet
 
       private def origin_after: (Leg leg) -> _Origin
 
-      private def progress: (Float time) -> Float
+      private def progress: (Float | Integer time) -> Float
     end
   end
 end

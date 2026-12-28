@@ -35,7 +35,7 @@ module DopeSheet
 
       # The route from there on, if the channel has arrived there by `time` and has
       # somewhere left to go.
-      def onwards: (Float time) -> Array[Route]
+      def onwards: (Float | Integer time) -> Array[Route]
 
       # The route by way of `stop` too.
       def with_stop: (Trip stop) -> Route
@@ -49,9 +49,9 @@ module DopeSheet
 
       private def sooner?: (Trip stop) -> bool
 
-      private def beyond: (Float time) -> Route
+      private def beyond: (Float | Integer time) -> Route
 
-      private def to_come: (Array[Trip] trips, Float time) -> Array[Trip]
+      private def to_come: (Array[Trip] trips, Float | Integer time) -> Array[Trip]
     end
   end
 end

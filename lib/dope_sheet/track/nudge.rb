@@ -13,7 +13,9 @@ module DopeSheet
         moves.transform_values { new(timing:, move: it) }
       end
 
-      def self.sum(nudges) = new(timing: Timing.latest(nudges), move: Move.new(to: nudges.sum(&:to)))
+      def self.sum(nudges) = new(timing: latest(nudges), move: Move.new(to: nudges.sum(&:to)))
+
+      private_class_method def self.latest(nudges) = Timing.at(nudges.map(&:finish).max)
 
       def at(time) = call(0.0, time)
 

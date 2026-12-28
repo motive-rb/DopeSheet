@@ -8,7 +8,7 @@ module DopeSheet
     # Everything the track has been given to do.
     attr_reader rig: Rig
 
-    private def add: (Float time, Hash[Symbol, Trip] trips) -> Track
+    private def add: (Float | Integer time, Hash[Symbol, Trip] trips) -> Track
 
     private def moves: (Hash[Symbol, untyped] changes) -> Hash[Symbol, Move]
   end

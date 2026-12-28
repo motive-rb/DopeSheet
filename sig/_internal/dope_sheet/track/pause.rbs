@@ -8,7 +8,7 @@ module DopeSheet
     class Pause < Timing
       # The timing of a key that `moves` arrive at, by channel: a pause when there
       # are none.
-      def self.unless: (Hash[Symbol, Move] moves, start: Float, finish: Float) -> Timing
+      def self.unless: (Hash[Symbol, Move] moves, start: Float | Integer, finish: Float | Integer) -> Timing
 
       # Whether this comes before `other`, as it does when both end at one time: a key
       # then can leave from this one, whatever other keys there are.
@@ -16,7 +16,7 @@ module DopeSheet
 
       # Whether a key at `time` can leave from here: even at the same time, since
       # then someone has asked for a cut.
-      def leads_to?: (Float time) -> bool
+      def leads_to?: (Float | Integer time) -> bool
     end
   end
 end

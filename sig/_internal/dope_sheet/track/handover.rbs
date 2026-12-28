@@ -11,7 +11,7 @@ module DopeSheet
       def initialize: (leg: Leg, time: Float, here: Float) -> void
 
       # The leg `leg` giving way at `time`.
-      def self.of: (Leg leg, Float time) -> Handover
+      def self.of: (Leg leg, Float | Integer time) -> Handover
 
       # What gives way.
       attr_reader leg: Leg
@@ -35,7 +35,7 @@ module DopeSheet
 
       private def distances: () -> Array[Float]
 
-      private def distance: (Float seconds) -> Float
+      private def distance: (Float | Integer seconds) -> Float
 
       private def left: () -> Float
 

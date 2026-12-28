@@ -9,10 +9,10 @@ module DopeSheet
     # arrives: a channel that holds isn't on its way there, to be sent elsewhere.
     class Hold < Arrival
       # A channel that has `value` from `time` on.
-      def self.from: (Float time, untyped value) -> Hold
+      def self.from: (Float | Integer time, untyped value) -> Hold
 
       # `value` until this arrives, and then what this was given.
-      def call: (untyped value, Float time) -> untyped
+      def call: (untyped value, Float | Integer time) -> untyped
 
       private def origin_after: (Leg leg) -> _Origin
     end

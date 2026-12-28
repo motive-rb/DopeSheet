@@ -4,13 +4,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  class Tween < Data.define(:from, :to, :duration, :ease, :start)
+  class Tween < Floating.define(:from, :to, :duration, :ease, :start)
     include Cornered
 
-    def initialize(from:, to:, duration:, ease: :linear, start: 0.0)
-      from, to, duration, start = [from, to, duration, start].map { Floating.of(it) }
-      super
-    end
+    def initialize(from:, to:, duration:, ease: :linear, start: 0.0) = super
 
     def at(time) = from + travel(progress(time))
 

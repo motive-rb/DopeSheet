@@ -21,7 +21,7 @@ module DopeSheet
 
     # A dial set to `setting` since before any time, whose turns move along `ease`,
     # an Ease curve, which is `:linear` unless given.
-    def self.steady: (Float setting, ?ease: Ease::curve) -> Dial
+    def self.steady: (Float | Integer setting, ?ease: Ease::curve) -> Dial
 
     # The curve that a turn moves along.
     attr_reader ease: Ease::curve
@@ -40,11 +40,11 @@ module DopeSheet
     #
     # Raises KeyError when `ease` is a curve that Ease doesn't have, and
     # ArgumentError for a negative `over`.
-    def turn: (Float to, at: Float, over: Float) -> Dial
+    def turn: (Float | Integer to, at: Float | Integer, over: Float | Integer) -> Dial
 
     # Where the dial is at `time`: exactly on its last setting once the turn there
     # is over, and at `setting` before the first turn.
-    def at: (Float time) -> Float
+    def at: (Float | Integer time) -> Float
 
     # Where the dial is before its first turn.
     def setting: () -> Float

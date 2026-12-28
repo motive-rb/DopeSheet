@@ -14,22 +14,22 @@ module DopeSheet
       attr_reader eased: Float
 
       # The number `eased` of the way from `value` to `target`.
-      def call: (Float value, Float target) -> Float
+      def call: (Float value, Float | Integer target) -> Float
     end
 
     # A channel that moves along a quadratic Bézier curve through a bend.
     class Bend
       # The curve toward `bend`, `eased` of the way along.
-      def initialize: (Float bend, Float eased) -> void
+      def initialize: (Float | Integer bend, Float eased) -> void
 
       # The number on the curve from `value` to `target`.
-      def call: (Float value, Float target) -> Float
+      def call: (Float value, Float | Integer target) -> Float
 
       private def leaving: (Float value) -> Float
 
       private def bending: () -> Float
 
-      private def arriving: (Float target) -> Float
+      private def arriving: (Float | Integer target) -> Float
 
       @bend: Float
 

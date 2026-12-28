@@ -21,22 +21,22 @@ module DopeSheet
       BLANK: Rig
 
       # The rig, if its first key has been by `time`, or what stands in for it.
-      def by: (Float time) -> (Rig | Nowhere)
+      def by: (Float | Integer time) -> (Rig | Nowhere)
 
       # The rig with a key at `time`, when the channels in `moves` arrive.
-      def key: (Float time, Hash[Symbol, Move] moves) -> Rig
+      def key: (Float | Integer time, Hash[Symbol, Move] moves) -> Rig
 
       # The rig with its channels making `trips`, by name.
       def add: (Hash[Symbol, Trip] trips) -> Rig
 
       # The rig without the moves that start after `time`.
-      def before: (Float time) -> Rig
+      def before: (Float | Integer time) -> Rig
 
       # The rig with every channel staying from `time` on where it is then.
-      def stopped: (Float time) -> Rig
+      def stopped: (Float | Integer time) -> Rig
 
       # What each channel has at `time`, by name.
-      def at: (Float time) -> values
+      def at: (Float | Integer time) -> values
 
       # The time of the first key, or 0 without keys.
       def start: () -> Float
@@ -46,7 +46,7 @@ module DopeSheet
 
       private def arrive: (Hash[Symbol, Move] moves, Timing timing) -> Rig
 
-      private def arrived: (Float time) -> Float
+      private def arrived: (Float | Integer time) -> Float
     end
   end
 end

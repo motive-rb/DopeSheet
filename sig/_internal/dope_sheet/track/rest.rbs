@@ -6,10 +6,10 @@ module DopeSheet
     # Where a trip leaves from, which may still be moving: a Rest, or a Leg.
     interface _Origin
       # What the channel has at `time`, but for the trip that leaves.
-      def at: (Float time) -> untyped
+      def at: (Float | Integer time) -> untyped
 
       # The amounts still being added at `time`.
-      def going: (Float time) -> Nudges
+      def going: (Float | Integer time) -> Nudges
 
       # When the number can turn a corner.
       def corners: () -> Array[Float]
@@ -26,10 +26,10 @@ module DopeSheet
       attr_reader to: untyped
 
       # The same at every time.
-      def at: (Float _time) -> untyped
+      def at: (Float | Integer _time) -> untyped
 
       # None at any time.
-      def going: (Float _time) -> Nudges
+      def going: (Float | Integer _time) -> Nudges
 
       # None.
       def corners: () -> Array[Float]

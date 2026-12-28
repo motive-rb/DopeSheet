@@ -21,10 +21,10 @@ module DopeSheet
       attr_reader entries: Array[Entry]
 
       # What the channel does at `time`.
-      def latest: (Float time) -> Leg
+      def latest: (Float | Integer time) -> Leg
 
       # The plan without what starts after `time`.
-      def until: (Float time) -> Plan
+      def until: (Float | Integer time) -> Plan
 
       # The plan with an entry for `change` in its place. Of two trips that start
       # at one time, the one added later comes later, and an amount comes after
@@ -35,7 +35,7 @@ module DopeSheet
       def cut: (Trip change) -> Plan
 
       # How many entries have started by `time`.
-      def started: (Float time) -> Integer
+      def started: (Float | Integer time) -> Integer
 
       private def rewritten: (Integer count, Array[Trip] changes) -> Plan
 

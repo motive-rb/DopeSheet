@@ -23,7 +23,7 @@ module DopeSheet
       def by_way_of: (Arrival stop) -> Arrival
 
       # This trip, leaving at `time` if it would have left before.
-      def no_sooner_than: (Float time) -> Arrival
+      def no_sooner_than: (Float | Integer time) -> Arrival
 
       private def way: (Plan plan) -> Trip
     end

@@ -5,21 +5,18 @@ module DopeSheet
   class Track
     # When a move starts and when it ends.
     class Timing < Data
-      # A move from `start` to `finish`. A track's first key has a move that
+            # A move from `start` to `finish`. A track's first key has a move that
       # started forever ago, at minus infinity.
-      def self.new: (start: Float, finish: Float) -> instance
+      def self.new: (start: Float | Integer, finish: Float | Integer) -> instance
 
-      def initialize: (start: Float, finish: Float) -> void
+      def initialize: (start: Float | Integer, finish: Float | Integer) -> void
 
       # A move that starts and ends at `time`.
-      def self.at: (Float time) -> Timing
+      def self.at: (Float | Integer time) -> Timing
 
       # A move that starts at `start` and takes `length` seconds. Raises
       # ArgumentError for a negative `length`.
-      def self.over: (Float start, Float length) -> Timing
-
-      # When the last of `trips` ends.
-      def self.latest: (Array[Trip] trips) -> Timing
+      def self.over: (Float | Integer start, Float | Integer length) -> Timing
 
       # When the move starts.
       attr_reader start: Float
@@ -37,25 +34,25 @@ module DopeSheet
 
       # Whether a key at `time` can leave from the end of this one: only from an
       # earlier end, since the channel would jump.
-      def leads_to?: (Float time) -> bool
+      def leads_to?: (Float | Integer time) -> bool
 
       # Whether the move ends as soon as it starts.
       def cut?: () -> bool
 
       # Whether the move has ended by `time`.
-      def over?: (Float time) -> bool
+      def over?: (Float | Integer time) -> bool
 
       # Whether the move has gone no further than its start by `time`. One that also
       # ends then has.
-      def starting?: (Float time) -> bool
+      def starting?: (Float | Integer time) -> bool
 
       # How much of the move's time has gone at `time`: 1 once it's over. A move
       # that started forever ago is always over.
-      def progress: (Float time) -> Float
+      def progress: (Float | Integer time) -> Float
 
-      private def under_way?: (Float time) -> bool
+      private def under_way?: (Float | Integer time) -> bool
 
-      private def share: (Float time) -> Float
+      private def share: (Float | Integer time) -> Float
     end
   end
 

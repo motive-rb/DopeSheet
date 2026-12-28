@@ -7,11 +7,11 @@ module DopeSheet
   class Dial < Data.define(:channel, :ease)
     include Cornered
 
-    def self.steady(setting, ease: :linear) = new(channel: Channel.steady(setting), ease:)
+    def self.steady(setting, ease: :linear) = new(channel: Channel.steady(Floating.of(setting)), ease:)
 
     def turn(to, at:, over:) = with(channel: channel.move(Track::Move.along(ease, to), Timing.over(at, over)))
 
-    def at(time) = channel.at(time)
+    def at(time) = channel.at(Floating.of(time))
 
     def setting = at(-Float::INFINITY)
 

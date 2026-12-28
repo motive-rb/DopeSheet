@@ -5,12 +5,10 @@
 
 module DopeSheet
   class Track
-    class Timing < Data.define(:start, :finish)
+    class Timing < Floating.define(:start, :finish)
       def self.at(time) = new(start: time, finish: time)
 
-      def self.over(start, length) = length.negative? ? raise(ArgumentError, "a move can't take #{length} seconds") : new(start:, finish: start + length)
-
-      def self.latest(trips) = at(trips.map(&:finish).max)
+      def self.over(start, length) = length.negative? ? raise(ArgumentError, "a move can't take #{length} seconds") : new(start:, finish: start.to_f + length)
 
       def corners = [start, (start + finish) / 2, finish]
 

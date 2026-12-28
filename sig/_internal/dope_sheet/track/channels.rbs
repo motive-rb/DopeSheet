@@ -17,7 +17,7 @@ module DopeSheet
       def []: (Symbol name) -> Channel
 
       # What each channel has at `time`, by name.
-      def at: (Float time) -> values
+      def at: (Float | Integer time) -> values
 
       # The channels making a key's `trips`, by name. The first key's set which
       # channels there are.
@@ -28,13 +28,13 @@ module DopeSheet
       def add: (Hash[Symbol, Trip] trips) -> Channels
 
       # The channels without the trips that start after `time`.
-      def before: (Float time) -> Channels
+      def before: (Float | Integer time) -> Channels
 
       # The channels staying from `time` on where they are then.
-      def stopped: (Float time) -> Channels
+      def stopped: (Float | Integer time) -> Channels
 
       # When each channel last arrived, as of `time`.
-      def landed: (Float time) -> Array[Float]
+      def landed: (Float | Integer time) -> Array[Float]
 
       private def change: [T < Trip] (Hash[Symbol, T] trips) { (Channel channel, T trip) -> Channel } -> Channels
 

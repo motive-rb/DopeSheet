@@ -28,7 +28,7 @@ module DopeSheet
       def start: () -> Float
 
       # Whether the entry is still to start at `time`.
-      def to_come?: (Float time) -> bool
+      def to_come?: (Float | Integer time) -> bool
 
       # Whether this entry comes after one for `other`.
       def follows?: (Trip other) -> bool
@@ -48,13 +48,13 @@ module DopeSheet
 
       # The entry for when the channel arrives at the first place on its route and
       # goes on to the next, if it does that by `time`.
-      def onwards: (Float time) -> Array[Entry]
+      def onwards: (Float | Integer time) -> Array[Entry]
 
       private def go_on: (Route rest) -> Onward
 
       private def ahead: () -> Trip
 
-      private def leg_to: (Trip trip, Float time) -> Leg
+      private def leg_to: (Trip trip, Float | Integer time) -> Leg
     end
   end
 end

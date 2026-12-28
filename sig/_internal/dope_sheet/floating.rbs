@@ -2,10 +2,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  # A time, a length, or a number to move to, as DopeSheet works with it: a Float
-  # from where it comes in, since Ruby divides one Integer by another into an Integer.
-  module Floating
+  # Ruby divides one Integer by another into an Integer, so a time, a length, or a
+  # number to move to is made a Float where it comes in. A value class is defined
+  # from this one when every member of it that can be an Integer is one of those.
+  class Floating < Data
+    def initialize: (**untyped members) -> void
+
     # `number` as a Float when it's an Integer, and as it is otherwise.
-    def self.of: (Float | Integer number) -> Float
+    def self.of: (untyped number) -> untyped
+
+    # What a channel that isn't in steps is given, a number or a Move, in Floats.
+    def self.change: (untyped change) -> untyped
+
+    private def self.move: (Track::Move move) -> Track::Move
   end
 end

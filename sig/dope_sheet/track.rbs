@@ -105,12 +105,12 @@ module DopeSheet
     # Raises KeyError for a channel that the first key didn't set, and for a
     # curve that Ease doesn't have. Raises TypeError for a channel that isn't in
     # `steps` and isn't given a number.
-    def key: (Float time, ?ease: Ease::curve, **change changes) -> Track
+    def key: (Float | Integer time, ?ease: Ease::curve, **change changes) -> Track
 
     # The track with a key at `time` that doesn't move anything, so that a key
     # added after it leaves from `time`. A move under way then goes on. A key added
     # at `time` too is a cut: its channels carry on until then, and jump.
-    def hold: (Float time) -> Track
+    def hold: (Float | Integer time) -> Track
 
     # The track with a move that starts at `time` and takes `over` seconds, and
     # leaves each channel in `changes` at the number given for it there. The
@@ -147,7 +147,7 @@ module DopeSheet
     # curve that Ease doesn't have. Raises TypeError for a channel that isn't in
     # `steps` and isn't given a number. Raises ArgumentError for a move that starts
     # before the first key, or that has a negative `over`.
-    def move: (Float time, over: Float, ?ease: Ease::curve, **change changes) -> Track
+    def move: (Float | Integer time, over: Float | Integer, ?ease: Ease::curve, **change changes) -> Track
 
     # The track with a move that starts at `time`, takes `over` seconds, and
     # changes the number of each channel in `amounts` by the amount given for it
@@ -184,7 +184,7 @@ module DopeSheet
     #
     # Raises the errors that `move` does, and ArgumentError for a channel in
     # `steps`, which can't go part of the way.
-    def move_by: (Float time, over: Float, ?ease: Ease::curve, **change amounts) -> Track
+    def move_by: (Float | Integer time, over: Float | Integer, ?ease: Ease::curve, **change amounts) -> Track
 
     # The track without the keys and moves that start after `time`, so that it
     # can go somewhere else from then on. A move that has started by then, one
@@ -193,7 +193,7 @@ module DopeSheet
     # Before the first key, a track without keys.
     #
     # To stop a move that's under way, use `from`.
-    def before: (Float time) -> Track
+    def before: (Float | Integer time) -> Track
 
     # The track stopped at `time`: every channel stays where it is then, and
     # whatever was planned for later is forgotten. The next move or key leaves
@@ -202,11 +202,11 @@ module DopeSheet
     # first key, the track as it is.
     #
     # To let the moves that are under way finish, use `before`.
-    def from: (Float time) -> Track
+    def from: (Float | Integer time) -> Track
 
     # What each channel has at `time`, or `nil` before the first key. For one
     # channel, use `[]`.
-    def at: (Float time) -> values?
+    def at: (Float | Integer time) -> values?
 
     # One channel of the track, as a part that answers what the channel has instead
     # of a Hash, for something that needs one number that moves, such as the pitch

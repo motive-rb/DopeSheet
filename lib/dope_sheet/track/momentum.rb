@@ -11,7 +11,7 @@ module DopeSheet
       # Going on along the old move instead would stop the channel dead where that
       # one ends, and spending the speed over the whole of the next move would
       # carry it past anywhere it was going.
-      private def coast(time) = Passage.new(trip: Trip.new(timing: braking(time), move:), origin: Rest.new(from), since: time)
+      private def coast(time) = Passage.new(trip: Trip.new(timing: braking(time), move:), origin: Rest.new(from), since: time.to_f)
 
       # :out_quad brakes evenly to a stop, from twice its average speed.
       private def move = Move.new(to: from + reach, ease: :out_quad)

@@ -22,7 +22,7 @@ module DopeSheet
 
       def key(arrival) = add(arrival.along(plan))
 
-      def move(move, timing) = add(Trip.new(timing:, move:))
+      def move(move, timing) = add(Trip.new(timing:, move: Floating.change(move)))
 
       def before(time) = with(plan: plan.until(time))
 

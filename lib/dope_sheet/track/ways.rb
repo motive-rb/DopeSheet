@@ -11,7 +11,7 @@ module DopeSheet
 
     class Bend
       def initialize(bend, eased)
-        @bend = bend
+        @bend = bend.to_f
         @eased = eased
         @rest = 1 - eased
       end

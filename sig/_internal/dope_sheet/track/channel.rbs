@@ -26,11 +26,11 @@ module DopeSheet
       # What the channel has at `time`: a number, or anything for a channel in the
       # track's `steps`. Before the track's first key, it already has the first thing
       # it was given.
-      def at: (Float time) -> untyped
+      def at: (Float | Integer time) -> untyped
 
       # When the channel last arrived, or an amount had last been added, as of
       # `time`.
-      def landed: (Float time) -> Float
+      def landed: (Float | Integer time) -> Float
 
       # When the channel's number can turn a corner, for a Clock: when each move and
       # each amount starts, is halfway, and ends. When `film` is given, those far from it
@@ -47,10 +47,10 @@ module DopeSheet
       def move: (Move move, Timing timing) -> Channel
 
       # The channel without what starts after `time`.
-      def before: (Float time) -> Channel
+      def before: (Float | Integer time) -> Channel
 
       # The channel staying from `time` on where it is then.
-      def stopped: (Float time) -> Channel
+      def stopped: (Float | Integer time) -> Channel
     end
   end
 

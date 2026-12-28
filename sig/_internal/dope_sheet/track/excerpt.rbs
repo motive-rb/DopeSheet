@@ -10,7 +10,7 @@ module DopeSheet
       def self.of: (Plan plan, Range[Float] film) -> Excerpt
 
       # The entries of `plan` that start at `time`.
-      def self.at: (Plan plan, Float time) -> Excerpt
+      def self.at: (Plan plan, Float | Integer time) -> Excerpt
 
       # The excerpt of `entries`, in order.
       def self.new: (entries: Array[Entry]) -> instance
@@ -27,11 +27,11 @@ module DopeSheet
       # the next does.
       def corners: () -> Array[Float]
 
-      private def self.up_to: (Plan plan, Float time) -> Array[Entry]
+      private def self.up_to: (Plan plan, Float | Integer time) -> Array[Entry]
 
-      private def self.up_to_next: (Plan plan, Float time) -> Array[Entry]
+      private def self.up_to_next: (Plan plan, Float | Integer time) -> Array[Entry]
 
-      private def self.early: (Plan plan, Float time) -> Integer
+      private def self.early: (Plan plan, Float | Integer time) -> Integer
 
       private def ends: () -> Array[Float]
     end

@@ -16,7 +16,7 @@ module DopeSheet
       GLIMPSES = (0..12).map { 0.5 ** it }
       private_constant :GRAINS, :GLIMPSES
 
-      def self.of(leg, time) = new(leg:, time:, here: leg.at(time))
+      def self.of(leg, time) = new(leg:, time: time.to_f, here: leg.at(time))
 
       def passage = momentum(speed).spent(time)
 

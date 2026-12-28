@@ -6,9 +6,9 @@ module DopeSheet
     # A keyframe of a track, as Track#keys lists them.
     class Key < Data
       # A key at `time`, when the track's channels have what's in `values`.
-      def self.new: (time: Float, values: values) -> instance
+      def self.new: (time: Float | Integer, values: values) -> instance
 
-      def initialize: (time: Float, values: values) -> void
+      def initialize: (time: Float | Integer, values: values) -> void
 
       # When the key is.
       attr_reader time: Float
