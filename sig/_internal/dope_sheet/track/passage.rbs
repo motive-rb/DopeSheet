@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # A channel on a trip, from wherever it left. An amount still being added when
+    # the trip leaves goes on in where it left from, which counts for less and less
+    # as the trip goes on, and for nothing once it arrives.
+    class Passage < Data
+      # A channel on `trip`, which leaves from `origin`. It had last arrived at
+      # `since`.
+      def self.new: (trip: Trip, origin: _Origin, since: Float) -> instance
+
+      def initialize: (trip: Trip, origin: _Origin, since: Float) -> void
+
+      # A channel on `trip` that has been where the trip goes all along.
+      def self.opening: (Trip trip) -> Passage
+
+      # A channel that stays at `number` from `time` on.
+      def self.staying: (Float time, Float number) -> Passage
+
+      # The trip that the channel is on.
+      attr_reader trip: Trip
+
+      # Where the channel left from.
+      attr_reader origin: _Origin
+
+      # When the channel had last arrived as it left.
+      attr_reader since: Float
+
+      # When the channel arrives.
+      def finish: () -> Float
+
+      # Whether the channel has gone no further than where it left from by `time`.
+      def starting?: (Float time) -> bool
+
+      # What the channel has at `time`: once it has arrived, exactly what the trip
+      # was given.
+      def at: (Float time) -> untyped
+
+      # When the channel last arrived, as of `time`. A trip that another took
+      # over from before then never arrived, and neither did an amount that was
+      # still being added when this one left.
+      def landed: (Float time) -> Float
+
+      # The amounts still being added at `time` to where the channel left from, each
+      # as much of it as counts then.
+      def going: (Float time) -> Nudges
+
+      # When the number can turn a corner on the way.
+      def corners: () -> Array[Float]
+    end
+  end
+end

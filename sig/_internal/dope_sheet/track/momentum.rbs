@@ -24,9 +24,9 @@ module DopeSheet
       # from its speed and stops where it would have got to, so that it never
       # goes past there. A channel that isn't moving, or is about to turn back,
       # stays where it is.
-      def spent: (Float time) -> Trip
+      def spent: (Float time) -> Passage
 
-      private def coast: (Float time) -> Trip
+      private def coast: (Float time) -> Passage
 
       private def move: () -> Move
 

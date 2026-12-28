@@ -6,7 +6,7 @@
 module DopeSheet
   class Track
     class Entry < Data.define(:change, :leg)
-      def self.opening(trip) = new(change: trip, leg: Leg.new(trip:))
+      def self.opening(trip) = new(change: trip, leg: Leg.new(passage: Passage.opening(trip)))
 
       def start = change.start
 

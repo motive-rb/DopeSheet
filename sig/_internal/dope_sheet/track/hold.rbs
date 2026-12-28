@@ -11,8 +11,8 @@ module DopeSheet
       # A channel that has `value` from `time` on.
       def self.from: (Float time, untyped value) -> Hold
 
-      # What the channel has at `time`.
-      def at: (Float time) -> untyped
+      # `value` until this arrives, and then what this was given.
+      def call: (untyped value, Float time) -> untyped
 
       private def origin_after: (Leg leg) -> _Origin
     end

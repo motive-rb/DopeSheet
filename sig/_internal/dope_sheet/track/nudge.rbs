@@ -7,9 +7,9 @@ module DopeSheet
     # for adding to wherever the channel would have been.
     class Nudge < Trip
       # A nudge at `timing` along `move`, whose `to` is the amount.
-      def self.new: (timing: Timing, move: Move, ?origin: _Origin, ?since: Float) -> instance
+      def self.new: (timing: Timing, move: Move) -> instance
 
-      def initialize: (timing: Timing, move: Move, ?origin: _Origin, ?since: Float) -> void
+      def initialize: (timing: Timing, move: Move) -> void
 
       # A nudge along each of `moves`, by channel, all at `timing`. Raises
       # ArgumentError when one is a Cut, which can't go part of the way.
@@ -18,8 +18,11 @@ module DopeSheet
       # The nudge that `nudges` amount to once they're all over.
       def self.sum: (Array[Nudge] nudges) -> Nudge
 
-      # The amount.
-      def to: () -> Float
+      # How much of the amount has been added by `time`.
+      def at: (Float time) -> Float
+
+      # When the amount had been added, or minus infinity before then.
+      def landed: (Float time) -> Float
 
       # Whether this comes after `other` in a plan, as an amount does when it starts
       # later or at the same time, so that it adds to a trip that it starts with.

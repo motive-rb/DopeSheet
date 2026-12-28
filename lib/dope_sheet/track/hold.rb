@@ -8,7 +8,7 @@ module DopeSheet
     class Hold < Arrival
       def self.from(time, value) = new(timing: Timing.at(time), move: Cut.new(to: value))
 
-      def at(time) = over?(time) ? move.to : origin.at(time)
+      def call(value, time) = over?(time) ? to : value
 
       private def origin_after(leg) = Rest.new(leg.at(start))
     end

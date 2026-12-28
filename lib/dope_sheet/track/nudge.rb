@@ -15,9 +15,9 @@ module DopeSheet
 
       def self.sum(nudges) = new(timing: Timing.latest(nudges), move: Move.new(to: nudges.sum(&:to)))
 
-      def initialize(timing:, move:, origin: Rest.new(0.0), since: -Float::INFINITY) = super
+      def at(time) = call(0.0, time)
 
-      def to = move.to
+      def landed(time) = over?(time) ? finish : -Float::INFINITY
 
       def follows?(other) = Moment.come?(other.start, start)
 

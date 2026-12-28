@@ -23,7 +23,7 @@ module DopeSheet
       attr_reader here: Float
 
       # How the channel goes on from there, beneath the next trip.
-      def trip: () -> Trip
+      def passage: () -> Passage
 
       private def momentum: (Float speed) -> Momentum
 

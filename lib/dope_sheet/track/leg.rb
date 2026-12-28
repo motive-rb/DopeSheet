@@ -5,24 +5,26 @@
 
 module DopeSheet
   class Track
-    class Leg < Data.define(:trip, :nudges)
-      def initialize(trip:, nudges: Nudges::NONE) = super
+    class Leg < Data.define(:passage, :nudges)
+      def initialize(passage:, nudges: Nudges::NONE) = super
 
-      def finish = trip.finish
+      def trip = passage.trip
 
-      def corners = [trip, trip.origin, nudges].flat_map(&:corners)
+      def finish = passage.finish
+
+      def corners = [*passage.corners, *nudges.corners]
 
       def nudged(nudge) = with(nudges: nudges.add(nudge))
 
-      def at(time) = nudges.at(time, trip.at(time))
+      def at(time) = nudges.at(time, passage.at(time))
 
-      def landed(time) = [trip.landed(time), *nudges.landed(time)].max
+      def landed(time) = [passage.landed(time), *nudges.landed(time)].max
 
-      def going(time) = trip.going(time) + nudges.going(time)
+      def going(time) = passage.going(time) + nudges.going(time)
 
-      def origin_at(time) = trip.starting?(time) ? trip.origin : given_over(time, going(time))
+      def origin_at(time) = passage.starting?(time) ? passage.origin : given_over(time, going(time))
 
-      private def given_over(time, going) = Leg.new(trip: Handover.of(without(going), time).trip, nudges: going)
+      private def given_over(time, going) = Leg.new(passage: Handover.of(without(going), time).passage, nudges: going)
 
       private def without(going) = with(nudges: nudges + going.scaled(-1.0))
     end

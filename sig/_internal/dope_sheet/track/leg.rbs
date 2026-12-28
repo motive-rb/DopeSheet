@@ -6,16 +6,19 @@ module DopeSheet
     # What a channel does from one time until the next change: the trip that it's
     # on, and the amounts added since that trip left.
     class Leg < Data
-      # A leg of `trip`, with `nudges` added, none unless given.
-      def self.new: (trip: Trip, ?nudges: Nudges) -> instance
+      # A leg of `passage`, with `nudges` added, none unless given.
+      def self.new: (passage: Passage, ?nudges: Nudges) -> instance
 
-      def initialize: (trip: Trip, ?nudges: Nudges) -> void
+      def initialize: (passage: Passage, ?nudges: Nudges) -> void
 
-      # The trip that the channel is on.
-      attr_reader trip: Trip
+      # The trip that the channel is on, and where that left from.
+      attr_reader passage: Passage
 
       # The amounts added since that trip left.
       attr_reader nudges: Nudges
+
+      # The trip that the channel is on.
+      def trip: () -> Trip
 
       # When the trip arrives.
       def finish: () -> Float

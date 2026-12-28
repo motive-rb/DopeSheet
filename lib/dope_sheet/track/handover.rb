@@ -18,7 +18,7 @@ module DopeSheet
 
       def self.of(leg, time) = new(leg:, time:, here: leg.at(time))
 
-      def trip = momentum(speed).spent(time)
+      def passage = momentum(speed).spent(time)
 
       private def momentum(speed) = Momentum.new(from: here, speed:, reach: farthest(speed))
 

@@ -3,16 +3,13 @@
 
 module DopeSheet
   class Track
-    # One channel's move from where it was to where it goes. When another trip
-    # starts before this one arrives, that one takes over. An amount still being
-    # added when a trip leaves goes on in where it left from, which counts for less
-    # and less as the trip goes on, and for nothing once it arrives.
+    # One channel's move from wherever it is to where it goes, as someone asked for
+    # it. When another trip starts before this one arrives, that one takes over.
     class Trip < Data
-      # A trip at `timing` along `move`, which leaves from `origin`. The channel
-      # had last arrived at `since`.
-      def self.new: (timing: Timing, move: Move, ?origin: _Origin, ?since: Float) -> instance
+      # A trip at `timing` along `move`.
+      def self.new: (timing: Timing, move: Move) -> instance
 
-      def initialize: (timing: Timing, move: Move, ?origin: _Origin, ?since: Float) -> void
+      def initialize: (timing: Timing, move: Move) -> void
 
       # The trip that a channel makes for each of `moves`, by channel, all at
       # `timing`.
@@ -23,12 +20,6 @@ module DopeSheet
 
       # Where the channel goes, and how.
       attr_reader move: Move
-
-      # Where the channel leaves from.
-      attr_reader origin: _Origin
-
-      # When the channel had last arrived as it left.
-      attr_reader since: Float
 
       # When the channel leaves.
       def start: () -> Float
@@ -46,24 +37,22 @@ module DopeSheet
       # Whether the channel has arrived by `time`.
       def over?: (Float time) -> bool
 
-      # The channel's number at `time`: from `finish` on, exactly the one it
-      # arrives at.
-      def at: (Float time) -> Float
+      # What the channel ends up with.
+      def to: () -> untyped
 
-      # When the channel last arrived, as of `time`. A trip that another took
-      # over from before then never arrived, and neither did an amount that was
-      # still being added when this trip left.
-      def landed: (Float time) -> Float
+      # What the channel has at `time` when it would have had `value` without this
+      # trip.
+      def call: (untyped value, Float time) -> untyped
+
+      # How much of where it left from still counts at `time`: 1 as the trip starts,
+      # and 0 once it's over.
+      def kept: (Float time) -> Float
 
       # When the number can turn a corner on this trip, wherever it left from.
       def corners: () -> Array[Float]
 
       # What the channel does once it's on this trip instead of `leg`.
       def after: (Leg leg) -> Leg
-
-      # The amounts still being added at `time` to where this trip left from, each
-      # as much of it as counts then.
-      def going: (Float time) -> Nudges
 
       # `channel` making this trip.
       def join: (Channel channel) -> Channel
