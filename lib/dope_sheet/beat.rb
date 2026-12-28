@@ -7,6 +7,7 @@ module DopeSheet
   class Beat < Data.define(:length, :origin, :bar)
     def initialize(length:, origin: 0.0, bar: nil)
       Meter.of(bar)
+      length, origin = [length, origin].map { Floating.of(it) }
       super
     end
 

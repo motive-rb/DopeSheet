@@ -11,10 +11,10 @@ module DopeSheet
 
     # Whether `moment` has come by `time`: at any time after it, and from a
     # microsecond before it. One forever ago, at minus infinity, has always come.
-    def self.come?: (Float moment, Float time) -> bool
+    def self.come?: (Float | Integer moment, Float | Integer time) -> bool
 
     # Whether `moment` is still to come at `time`, by more than a microsecond.
-    def self.to_come?: (Float moment, Float time) -> bool
+    def self.to_come?: (Float | Integer moment, Float | Integer time) -> bool
 
     # The last time that's before `time`, and doesn't count as it.
     def self.before: (Float time) -> Float
@@ -26,16 +26,16 @@ module DopeSheet
     # Whether `moment` falls in `range`, a Range of times, either end of which can
     # be `nil`. One within a microsecond of an end falls at that end, so of two
     # ranges that meet, such as `0.0...0.5` and `0.5...1.0`, it falls in one.
-    def self.in?: (Float moment, Range[Float?] range) -> bool
+    def self.in?: (Float moment, Range[Float | Integer | nil] range) -> bool
 
     # `range`, widened by a hair more than what falls at either end of it, and with
     # infinity for an end that's `nil`.
-    def self.around: (Range[Float?] range) -> Range[Float]
+    def self.around: (Range[Float | Integer | nil] range) -> Range[Float]
 
     # The Range from the first of `times` to the last.
     def self.span: [T] (Array[T] times) -> Range[T]
 
-    private def self.by_end?: (Float moment, Range[Float?] range) -> bool
+    private def self.by_end?: (Float moment, Range[Float | Integer | nil] range) -> bool
 
     ROOM: Float
   end

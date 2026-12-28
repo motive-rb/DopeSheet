@@ -20,6 +20,17 @@ class TweenTest < Minitest::Test
 
   def test_without_an_ease_it_moves_steadily = assert_equal 5.0, Tween.new(from: 0, to: 10, duration: 2).at(1)
 
+  def test_every_time_can_be_a_whole_number = assert_equal 5.0, Tween.new(from: 0, to: 10, duration: 2, start: 1).at(2)
+
+  def test_whole_numbers_get_the_answers_that_floats_get
+    answers = [[0, 10, 2, 1], [0.0, 10.0, 2.0, 1.0]].map do |from, to, duration, start|
+      tween = Tween.new(from:, to:, duration:, start:)
+      [tween, tween.at(2), tween.progress(2), tween.done?(3)].inspect
+    end
+
+    assert_equal(*answers)
+  end
+
   def test_a_tween_that_starts_later_is_asked_at_the_same_times_as_everything_else
     later = RING.with(start: 2.0)
 

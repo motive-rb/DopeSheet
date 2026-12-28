@@ -17,7 +17,7 @@ module DopeSheet
     def self.to_come?(moment, time)
       # The difference between two Floats this near each other is exact, where
       # adding the grain to one of them would round.
-      moment - time > GRAIN
+      moment.to_f - time > GRAIN
     end
 
     def self.before(time) = time - ROOM

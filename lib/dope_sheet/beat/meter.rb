@@ -20,7 +20,7 @@ module DopeSheet
 
       def position(count) = place(Position.rounded(count))
 
-      private def past(beat) = within?(beat) ? beat - 1 : raise(ArgumentError, "there's no beat #{beat} in a bar of #{beats}")
+      private def past(beat) = within?(beat) ? beat.to_f - 1 : raise(ArgumentError, "there's no beat #{beat} in a bar of #{beats}")
 
       private def within?(beat) = Range.new(1, beats + 1, true).cover?(beat)
 

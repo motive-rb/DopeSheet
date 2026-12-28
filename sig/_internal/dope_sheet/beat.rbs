@@ -5,9 +5,9 @@ module DopeSheet
   class Beat
     private def meter: () -> (Meter | Unmetered)
 
-    private def counts: (Range[Float] range) -> Range[Integer]
+    private def counts: (Range[Float | Integer] range) -> Range[Integer]
 
-    private def last_by: (Float time) -> Integer
+    private def last_by: (Float | Integer time) -> Integer
 
     # The same beat, counted from `seconds` later.
     def later: (Float seconds) -> Beat

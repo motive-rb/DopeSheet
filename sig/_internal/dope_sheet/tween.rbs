@@ -9,9 +9,9 @@ module DopeSheet
     # halfway, and ends.
     def corners: (?Range[Float]? _film) -> Array[Float]
 
-    private def eased: (Float time) -> Float
+    private def eased: (Float | Integer time) -> Float
 
-    private def gone: (Float time) -> Float
+    private def gone: (Float | Integer time) -> Float
 
     private def travel: (Float share) -> Float
   end

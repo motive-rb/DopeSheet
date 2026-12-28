@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  # A time, a length, or a number to move to, as DopeSheet works with it: a Float
+  # from where it comes in, since Ruby divides one Integer by another into an Integer.
+  module Floating
+    # `number` as a Float when it's an Integer, and as it is otherwise.
+    def self.of: (Float | Integer number) -> Float
+  end
+end

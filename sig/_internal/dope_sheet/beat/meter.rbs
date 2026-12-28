@@ -19,7 +19,7 @@ module DopeSheet
 
       # How many beats it is from bar 1 to the beat numbered `beat` of the bar numbered
       # `bar`. Raises ArgumentError for a beat that a bar doesn't have.
-      def count: (Integer bar, Float beat) -> Float
+      def count: (Integer bar, Float | Integer beat) -> Float
 
       # Where the time is that comes `count` beats after bar 1 starts.
       def position: (Float count) -> Position
@@ -28,9 +28,9 @@ module DopeSheet
 
       private def self.refuse: (untyped bar) -> bot
 
-      private def past: (Float beat) -> Float
+      private def past: (Float | Integer beat) -> Float
 
-      private def within?: (Float beat) -> bool
+      private def within?: (Float | Integer beat) -> bool
 
       private def place: (Float count) -> Position
     end

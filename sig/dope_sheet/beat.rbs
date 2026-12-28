@@ -24,9 +24,9 @@ module DopeSheet
     # of which starts at `origin`.
     #
     # Raises ArgumentError for a `bar` that isn't an Integer, 1 or more.
-    def self.new: (length: Float, ?origin: Float, ?bar: Integer?) -> instance
+    def self.new: (length: Float | Integer, ?origin: Float | Integer, ?bar: Integer?) -> instance
 
-    def initialize: (length: Float, ?origin: Float, ?bar: Integer?) -> void
+    def initialize: (length: Float | Integer, ?origin: Float | Integer, ?bar: Integer?) -> void
 
     # How long a beat is.
     attr_reader length: Float
@@ -49,7 +49,7 @@ module DopeSheet
     #     beat.count(3.25)            # => 6.5
     #
     # A time within a microsecond of a beat is on that beat, so the count is whole there.
-    def count: (Float time) -> Float
+    def count: (Float | Integer time) -> Float
 
     # When the beat numbered `beat` of the bar numbered `bar` falls, or when the bar starts
     # unless `beat` is given. A fraction falls between beats:
@@ -62,7 +62,7 @@ module DopeSheet
     #
     # Raises ArgumentError for a beat that the bar doesn't have, such as 0, or 5 in a bar
     # of 4, and when the beat wasn't told how many beats are in a bar.
-    def time: (bar: Integer, ?beat: Float) -> Float
+    def time: (bar: Integer, ?beat: Float | Integer) -> Float
 
     # Which bar and which beat of it `time` is on, the way back from #time:
     #
@@ -71,15 +71,15 @@ module DopeSheet
     #     here.beat                       # => 3.1
     #
     # Raises ArgumentError when the beat wasn't told how many beats are in a bar.
-    def position: (Float time) -> Position
+    def position: (Float | Integer time) -> Position
 
     # The beat nearest `time`; of two as near, the later.
-    def nearest: (Float time) -> Float
+    def nearest: (Float | Integer time) -> Float
 
     # The beats that fall in `range`, a Range of times with a beginning and
     # an end, in order: `from...to` leaves out a beat at `to`, and
     # `from..to` keeps it. A beat within a microsecond of `from` or `to`
     # falls at that time, so ranges that meet give each beat once.
-    def within: (Range[Float] range) -> Array[Float]
+    def within: (Range[Float | Integer] range) -> Array[Float]
   end
 end

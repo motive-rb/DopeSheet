@@ -15,6 +15,17 @@ class BeatTest < Minitest::Test
 
   def test_says_which_beat_a_time_is_on = assert_equal [0.0, 6.0, 6.5, -1.0], [0.0, 3.0, 3.25, -0.5].map { HALF_SECOND.count(it) }
 
+  def test_every_time_can_be_a_whole_number = assert_equal 1.5, Beat.new(length: 2, origin: 4).count(7)
+
+  def test_whole_numbers_get_the_answers_that_floats_get
+    answers = [[2, 4, 7], [2.0, 4.0, 7.0]].map do |length, origin, time|
+      beat = Beat.new(length:, origin:, bar: 4)
+      [beat, beat.at(3), beat.count(time), beat.time(bar: 2), beat.position(time), beat.nearest(time), beat.within(origin..time)].inspect
+    end
+
+    assert_equal(*answers)
+  end
+
   def test_counting_is_the_way_back_from_when_a_beat_falls = [HALF_SECOND, Beat.new(length: 0.1), Beat.new(length: 60 / 130.0, origin: 1.7)].product((-40..400).map { it / 4.0 }) do |beat, count|
     assert_in_delta count, beat.count(beat.at(count)), 0.000_001, [beat, count]
   end

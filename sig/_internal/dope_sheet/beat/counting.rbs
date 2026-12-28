@@ -6,15 +6,15 @@ module DopeSheet
     # A time, as a beat counts it.
     class Counting < Data
       # `time`, counted in beats of `beat`.
-      def self.new: (beat: Beat, time: Float) -> instance
+      def self.new: (beat: Beat, time: Float | Integer) -> instance
 
-      def initialize: (beat: Beat, time: Float) -> void
+      def initialize: (beat: Beat, time: Float | Integer) -> void
 
       # The beat.
       attr_reader beat: Beat
 
       # The time.
-      attr_reader time: Float
+      attr_reader time: Float | Integer
 
       # How many beats it is from the beat's origin, as Beat#count says.
       def count: () -> Float

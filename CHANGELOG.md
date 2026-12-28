@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A `Tween` and a `Beat` given whole numbers answer as they do with Floats, and their signatures take an Integer. A tween of 2 seconds stood still until it was over, and a beat of 2 seconds counted 1 where 1.5 had gone by.
+
 ## [0.16.0] - 2026-12-28
 
 ### Changed

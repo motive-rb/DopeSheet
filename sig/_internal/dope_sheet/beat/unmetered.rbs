@@ -7,7 +7,7 @@ module DopeSheet
     # raises ArgumentError when it's asked about bars.
     class Unmetered
       # Raises ArgumentError.
-      def count: (Integer _bar, Float _beat) -> bot
+      def count: (Integer _bar, Float | Integer _beat) -> bot
 
       # Raises ArgumentError.
       def position: (Float _count) -> bot

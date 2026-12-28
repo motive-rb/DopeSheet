@@ -7,7 +7,10 @@ module DopeSheet
   class Tween < Data.define(:from, :to, :duration, :ease, :start)
     include Cornered
 
-    def initialize(from:, to:, duration:, ease: :linear, start: 0.0) = super
+    def initialize(from:, to:, duration:, ease: :linear, start: 0.0)
+      from, to, duration, start = [from, to, duration, start].map { Floating.of(it) }
+      super
+    end
 
     def at(time) = from + travel(progress(time))
 
