@@ -28,6 +28,8 @@ module DopeSheet
 
       def stretches(index) = @stretches[index] ||= draw(View.new(part: @part, window: window(index)))
 
+      def arc(time) = stretches(index(time)).then { |arcs| arcs.bsearch { it.lasts?(time) } || arcs.fetch(-1) }
+
       private def draw(view) = Drawing.all(@kind.across(view.ends, view)).reject(&:jump?)
 
       private def indexes(*times) = Moment.span(times.map { index(it) }.sort)

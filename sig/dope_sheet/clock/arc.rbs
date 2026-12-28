@@ -59,6 +59,15 @@ module DopeSheet
       # How much of the scene's time goes by from `from` to `to`, along the arc.
       def gone: (Float from, Float to) -> Float
 
+      # Whether the arc ends after `time`.
+      def lasts?: (Float time) -> bool
+
+      # When a clock starts to count along the arc: at whichever end is nearest 0.
+      def start: () -> Float
+
+      # How much of the scene's time goes by from #start to `time`.
+      def so_far: (Float time) -> Float
+
       # How far the middle is from halfway between the ends' numbers.
       def bend: () -> Float
 

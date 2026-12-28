@@ -22,6 +22,12 @@ module DopeSheet
 
       def gone(from, to) = window.shared(from, to).zero? ? 0.0 : reach(to) - reach(from)
 
+      def lasts?(time) = last.time > time
+
+      def start = near.time
+
+      def so_far(time) = gone(start, time)
+
       def bend = middle.number - level
 
       def jump? = false

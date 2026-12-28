@@ -7,6 +7,8 @@ module DopeSheet
     class Speed
       @tally: Tally
 
+      @levels: Hash[Float, Float]
+
       # The part that says `speed` all the time when that's a number, or `speed` itself.
       def self.part: (_Part | Float speed) -> _Part
 
@@ -23,6 +25,12 @@ module DopeSheet
 
       # A time in `window`, and the scene's time then.
       def anchor: (Window window) -> Point
+
+      private def counted: (Float time) -> Float
+
+      private def level: (Arc arc) -> Float
+
+      private def remembered: (Float time) -> Float
     end
   end
 end

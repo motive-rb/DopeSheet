@@ -41,6 +41,9 @@ module DopeSheet
       # What the scene's time does in the window numbered `index`, in order of time.
       def stretches: (Integer index) -> Array[Arc]
 
+      # The arc that `time` is in.
+      def arc: (Float time) -> Arc
+
       private def draw: (View view) -> Array[Arc]
 
       private def indexes: (*Float times) -> Range[Integer]
