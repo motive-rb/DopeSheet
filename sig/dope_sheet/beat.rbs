@@ -25,6 +25,16 @@ module DopeSheet
     # between beats, and a negative count before #origin.
     def at: (Float | Integer count) -> Float
 
+    # How many beats from #origin `time` is, which is the way back from #at. Between beats
+    # it has a fraction, and before #origin it's negative:
+    #
+    #     beat = DopeSheet::Beat.new(length: 0.5)
+    #     beat.count(3.0)             # => 6.0
+    #     beat.count(3.25)            # => 6.5
+    #
+    # A time within a microsecond of a beat is on that beat, so the count is whole there.
+    def count: (Float time) -> Float
+
     # The same beat, counted from `seconds` later.
     def later: (Float seconds) -> Beat
 
@@ -37,10 +47,12 @@ module DopeSheet
     # falls at that time, so ranges that meet give each beat once.
     def within: (Range[Float] range) -> Array[Float]
 
-    private def after: (Float time) -> Enumerator::Lazy[Float, untyped]
+    private def counts: (Range[Float] range) -> Range[Integer]
 
-    private def beats: (Integer first) -> Enumerator::Lazy[Float, untyped]
+    private def last_by: (Float time) -> Integer
 
-    private def count: (Float time) -> Integer
+    private def nearly: (Float time) -> Float
+
+    private def whole: (Integer count, Float time) -> Float?
   end
 end

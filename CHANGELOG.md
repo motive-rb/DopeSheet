@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `DopeSheet::Beat#count` says which beat a time is on, counted from the beat's `origin`, with a fraction between beats. It's the way back from `at`.
+
 ## [0.8.3] - 2026-12-28
 
 ### Added

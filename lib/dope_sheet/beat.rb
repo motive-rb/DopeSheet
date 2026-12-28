@@ -9,16 +9,20 @@ module DopeSheet
 
     def at(count) = origin + (count * length)
 
+    def count(time) = nearly(time).then { |count| whole(count.round, time) || count }
+
     def later(seconds) = with(origin: origin + seconds)
 
-    def nearest(time) = at(((time - origin) / length).round)
+    def nearest(time) = at(count(time).round)
 
-    def within(range) = after(range.begin).take_while { Moment.in?(it, range) }.to_a
+    def within(range) = counts(range).map { at(it) }.select { Moment.in?(it, range) }
 
-    private def after(time) = beats(count(time)).drop_while { Moment.to_come?(time, it) }
+    private def counts(range) = Range.new(last_by(range.begin), last_by(range.end))
 
-    private def beats(first) = Enumerator.produce(first) { it + 1 }.lazy.map { at(it) }
+    private def last_by(time) = count(time).floor
 
-    private def count(time) = ((time - origin) / length).floor
+    private def nearly(time) = (time - origin) / length
+
+    private def whole(count, time) = (count.to_f if (at(count) - time).abs <= Moment::GRAIN)
   end
 end
