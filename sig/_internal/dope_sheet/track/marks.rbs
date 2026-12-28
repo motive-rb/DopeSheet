@@ -33,10 +33,13 @@ module DopeSheet
       # The time of the first key, or 0 without keys.
       def start: () -> Float
 
-      # The time of the last key by `time`, or minus infinity before the first.
-      def latest: (Float time) -> Float
+      # Whether the first key has been by `time`.
+      def begun?: (Float time) -> bool
 
-      private def count: (Float time) -> Integer
+      # When a key at `time` can leave, as far as the other keys go.
+      def before_key: (Float time) -> Float
+
+      private def place: (Float time) -> Integer
     end
   end
 end

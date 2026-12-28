@@ -65,10 +65,11 @@ module DopeSheet
     attr_reader steps: Array[Symbol]
 
     # The track with a key at `time`, when each channel in `changes` arrives at
-    # the number given for it there. The channel leaves when the track last
-    # arrived, and moves along `ease`, an Ease curve, which is `:linear` unless
-    # given. A channel in `steps` keeps the value it has until `time`. Every other
-    # channel carries on with what it was doing.
+    # the number given for it there. The channel leaves when anything in the track
+    # last arrived before `time`, as the track is when you add the key, and moves
+    # along `ease`, an Ease curve, which is `:linear` unless given. A channel in
+    # `steps` keeps the value it has until `time`. Every other channel carries on
+    # with what it was doing.
     #
     # An amount that `move_by` adds while the channel is on its way stays added, so
     # the channel arrives that far from the key's number. One that was added before
@@ -89,7 +90,13 @@ module DopeSheet
     #
     # A key in the middle of a channel's way to a later key is a stop on that way
     # too. A move that's over before the key arrives comes first: the channel goes
-    # on from the move's number, and still arrives at the key's on time.
+    # on from the move's number, and still arrives at the key's on time. When a key
+    # and the end of a move come at the same time, the key's number counts.
+    #
+    # The channel jumps to the key's number only when you ask for a cut: when the
+    # track has a hold or a stop at `time`, or already has a key or a cut of the same
+    # channel there. Of two keys of a channel at one time, the one that you add later
+    # counts from then on.
     #
     # The first key sets every channel the track will have. A key before the first
     # moves the track's start back, and a channel that isn't in it waits at its
@@ -101,7 +108,8 @@ module DopeSheet
     def key: (Float time, ?ease: Ease::curve, **change changes) -> Track
 
     # The track with a key at `time` that doesn't move anything, so that a key
-    # added after it leaves from `time`. A move under way then goes on.
+    # added after it leaves from `time`. A move under way then goes on. A key added
+    # at `time` too is a cut: its channels carry on until then, and jump.
     def hold: (Float time) -> Track
 
     # The track with a move that starts at `time` and takes `over` seconds, and
@@ -119,7 +127,8 @@ module DopeSheet
     # A key in the middle of the move is a stop on the way: the channel arrives at
     # the key's number at the key's time, goes on from there, and arrives at the
     # move's number when the move ends. It doesn't matter which of the two you add
-    # first. A key that arrives after the move still arrives on time.
+    # first. A key that arrives after the move still arrives on time, and one that
+    # arrives as the move ends takes the place of the move's number.
     #
     # A move that starts while another is moving the same channel takes over
     # from it. The channel leaves from where it is, at the speed it has, and

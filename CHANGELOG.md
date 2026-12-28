@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** A key at the time when a move ends, or when another channel arrives, no longer makes its channels jump there. They're on their way from when the track last arrived before that. If you want the jump, put a hold there first: `track.hold(3.0).key(3.0, sway: 9.0)`.
+
 ## [0.15.0] - 2026-12-28
 
 ### Changed

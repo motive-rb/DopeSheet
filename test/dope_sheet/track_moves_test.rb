@@ -42,6 +42,21 @@ class TrackMovesTest < Minitest::Test
 
   def test_a_key_in_the_middle_of_a_move_is_listed_with_the_number_that_the_track_has = assert_equal [[0.0, 0.0], [2.5, 7.0]], FACE.key(2.5, sway: 7.0).keys.map { [it.time, it.values[:sway]] }
 
+  def test_a_key_when_a_move_of_its_channel_ends_takes_the_place_of_its_number
+    key_first = Track.new.key(0.0, sway: 0.0).key(3.0, sway: 9.0).move(1.0, over: 2.0, sway: 3.0)
+    move_first = Track.new.key(0.0, sway: 0.0).move(1.0, over: 2.0, sway: 3.0).key(3.0, sway: 9.0)
+
+    assert_equal [[4.5, 9.0, 9.0]] * 2, [key_first, move_first].map { |track| [1.5, 3.0, 9.0].map { track.at(it)[:sway] } }
+  end
+
+  def test_two_keys_at_one_time_move_their_channels_side_by_side_whichever_comes_first = [%i[sway brow], %i[brow sway]].each do |first, second|
+    pose = Track.new.key(0.0, sway: 0.0, brow: 0.0).key(2.0, first => 1.0).key(2.0, second => 1.0)
+
+    assert_equal [{ sway: 0.5, brow: 0.5 }, { sway: 1.0, brow: 1.0 }], [1.0, 2.0].map { pose.at(it) }
+  end
+
+  def test_a_second_key_of_a_channel_at_one_time_is_a_cut_in_the_middle_of_a_move_too = assert_equal [0.0, 4.0, 10.0], [2.499, 2.5, 3.0].map { FACE.key(2.5, sway: 0.0).key(2.5, sway: 4.0).at(it)[:sway].round(1) }
+
   def test_a_key_when_a_move_starts_is_where_that_move_leaves_from = assert_equal [6.0, 8.0, 10.0], [1.0, 2.0, 3.0].map { FACE.key(1.0, sway: 6.0).at(it)[:sway] }
 
   def test_only_the_times_of_keys_and_moves_decide_and_not_what_was_written_first

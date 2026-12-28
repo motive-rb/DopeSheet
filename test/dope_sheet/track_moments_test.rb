@@ -35,11 +35,11 @@ class TrackMomentsTest < Minitest::Test
     assert_in_delta STILL.move(0.3, over: 1.0, ease: :smooth, x: 4.0).at(0.8)[:x], track.at(0.8)[:x]
   end
 
-  def test_a_key_that_arrives_when_another_channel_does_leaves_then
-    track = STILL.move(0.1, over: 0.2, x: 1.0).key(0.3, y: 1.0)
+  def test_a_key_that_arrives_when_another_channel_does_leaves_when_the_track_last_arrived_before_that = assert_equal [0.5, 1.0], [0.15, 0.3].map { STILL.move(0.1, over: 0.2, x: 1.0).key(0.3, y: 1.0).at(it)[:y].round(9) }
 
-    assert_equal [0.0, 1.0], [track.at(0.299_998)[:y], track.at(0.3)[:y]]
-  end
+  def test_a_key_at_the_time_of_a_hold_is_a_cut = assert_equal [0.0, 1.0], [0.299_998, 0.3].map { STILL.hold(LATE).key(0.3, y: 1.0).at(it)[:y] }
+
+  def test_a_key_at_the_time_of_a_cut_of_its_channel_takes_its_place = assert_equal [0.0, 1.0], [0.299_998, 0.3].map { STILL.move(LATE, over: 0.0, x: 7.0).key(0.3, x: 1.0).at(it)[:x] }
 
   def test_a_key_among_others_ends_on_the_later_of_two_keys_at_one_time = assert_equal [5.0, 5.0], [0.3, 9.0].map { STILL.key(LATE, x: 10.0).key(0.3, x: 5.0).at(it)[:x] }
 

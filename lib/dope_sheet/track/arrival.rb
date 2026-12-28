@@ -10,9 +10,13 @@ module DopeSheet
 
       def join(entry) = entry.turn(self, entry.route.via(self))
 
-      def by_way_of(stop) = stop.no_sooner_than(start)
+      def along(plan) = Excerpt.at(plan, finish).cut? ? leaving(finish) : way(plan).by_way_of(self)
+
+      def by_way_of(stop) = stop.no_sooner_than(over?(stop.finish) ? finish : start)
 
       def no_sooner_than(time) = leaving([start, time].max)
+
+      private def way(plan) = plan.latest(Moment.before(finish)).passage.trip
     end
     private_constant :Arrival
   end

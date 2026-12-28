@@ -31,6 +31,20 @@ module DopeSheet
       # halfway, as `:in_out_cubic` does, and at its end.
       def corners: () -> Array[Float]
 
+      # Whether this comes before `other` in order of when they end. Of two that end
+      # at one time, the one added later comes later.
+      def precedes?: (Timing other) -> bool
+
+      # Whether a key at `time` can leave from the end of this one: only from an
+      # earlier end, since the channel would jump.
+      def leads_to?: (Float time) -> bool
+
+      # Whether the move ends as soon as it starts.
+      def cut?: () -> bool
+
+      # Whether the move has ended by `time`.
+      def over?: (Float time) -> bool
+
       # Whether the move has gone no further than its start by `time`. One that also
       # ends then has.
       def starting?: (Float time) -> bool

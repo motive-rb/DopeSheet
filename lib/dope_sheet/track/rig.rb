@@ -8,9 +8,9 @@ module DopeSheet
     class Rig < Data.define(:channels, :marks)
       BLANK = new(channels: Channels.new({}), marks: Marks::NONE)
 
-      def by(time) = marks.latest(time).finite? ? self : Nowhere.new(rig: self, time:)
+      def by(time) = marks.begun?(time) ? self : Nowhere.new(rig: self, time:)
 
-      def key(time, moves) = arrive(moves, Timing.new(start: arrived(time), finish: time))
+      def key(time, moves) = arrive(moves, Pause.unless(moves, start: arrived(time), finish: time))
 
       def add(trips) = with(channels: channels.add(trips))
 
@@ -26,7 +26,7 @@ module DopeSheet
 
       private def arrive(moves, timing) = with(channels: channels.key(Arrival.all(moves, timing)), marks: marks.add(timing))
 
-      private def arrived(time) = [marks.latest(time), *channels.landed(time)].max
+      private def arrived(time) = [marks.before_key(time), *channels.landed(Moment.before(time))].max
     end
     private_constant :Rig
   end

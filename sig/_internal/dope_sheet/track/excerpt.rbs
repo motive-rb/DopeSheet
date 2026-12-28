@@ -9,7 +9,10 @@ module DopeSheet
       # before and one after.
       def self.of: (Plan plan, Range[Float] film) -> Excerpt
 
-      # The excerpt of `entries`: at least one, in order.
+      # The entries of `plan` that start at `time`.
+      def self.at: (Plan plan, Float time) -> Excerpt
+
+      # The excerpt of `entries`, in order.
       def self.new: (entries: Array[Entry]) -> instance
 
       def initialize: (entries: Array[Entry]) -> void
@@ -17,9 +20,14 @@ module DopeSheet
       # The entries, in order of when they start.
       attr_reader entries: Array[Entry]
 
+      # Whether someone has the channel start and arrive at once in one of these.
+      def cut?: () -> bool
+
       # When the channel's number can turn a corner: from when each entry starts until
       # the next does.
       def corners: () -> Array[Float]
+
+      private def self.up_to: (Plan plan, Float time) -> Array[Entry]
 
       private def self.up_to_next: (Plan plan, Float time) -> Array[Entry]
 

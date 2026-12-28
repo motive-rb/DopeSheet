@@ -13,12 +13,19 @@ module DopeSheet
       # route.
       def join: (Entry entry) -> Entry
 
+      # This trip as part of `plan`. When the channel is on its way to a later key by
+      # then, this leaves no sooner than that way does. When the channel already has a
+      # key or a cut at that time, this is a cut from there.
+      def along: (Plan plan) -> Arrival
+
       # `stop` as a stop on the way to this key, which the channel is on from when
-      # this one leaves.
+      # this one leaves. When both arrive at one time, `stop` leaves then.
       def by_way_of: (Arrival stop) -> Arrival
 
       # This trip, leaving at `time` if it would have left before.
       def no_sooner_than: (Float time) -> Arrival
+
+      private def way: (Plan plan) -> Trip
     end
   end
 end

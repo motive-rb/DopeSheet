@@ -28,9 +28,6 @@ module DopeSheet
       # it was given.
       def at: (Float time) -> untyped
 
-      # The trip that the channel is on at `time`, or was on last.
-      def trip: (Float time) -> Trip
-
       # When the channel last arrived, or an amount had last been added, as of
       # `time`.
       def landed: (Float time) -> Float
@@ -43,8 +40,7 @@ module DopeSheet
       # The channel with `trip`, of any kind, in its plan.
       def add: (Trip trip) -> Channel
 
-      # The channel with a key that it arrives at by `arrival`. When it's on its way
-      # to a later key by then, it leaves no sooner than it does on that way.
+      # The channel with a key that it arrives at by `arrival`.
       def key: (Arrival arrival) -> Channel
 
       # The channel making `move` at `timing` too.

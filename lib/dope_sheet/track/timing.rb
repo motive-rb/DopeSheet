@@ -14,6 +14,14 @@ module DopeSheet
 
       def corners = [start, (start + finish) / 2, finish]
 
+      def precedes?(other) = Moment.to_come?(other.finish, finish)
+
+      def leads_to?(time) = Moment.to_come?(time, finish)
+
+      def cut? = over?(start)
+
+      def over?(time) = Moment.come?(finish, time)
+
       def starting?(time) = Moment.come?(time, start) && under_way?(time)
 
       def progress(time) = under_way?(time) ? share(time) : 1.0

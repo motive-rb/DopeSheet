@@ -16,6 +16,9 @@ module DopeSheet
     # Whether `moment` is still to come at `time`, by more than a microsecond.
     def self.to_come?: (Float moment, Float time) -> bool
 
+    # The last time that's before `time`, and doesn't count as it.
+    def self.before: (Float time) -> Float
+
     # How many seconds have gone by since `moment` at `time`, to the microsecond: 0
     # until it comes.
     def self.since: (Float moment, Float time) -> Float

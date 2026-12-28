@@ -14,15 +14,13 @@ module DopeSheet
 
       def at(time) = plan.latest(time).at(time)
 
-      def trip(time) = plan.latest(time).passage.trip
-
       def landed(time) = plan.latest(time).landed(time)
 
       def corners(film = Moment.around(nil..)) = Excerpt.of(plan, film).corners
 
       def add(trip) = with(plan: plan.add(trip))
 
-      def key(arrival) = add(trip(arrival.finish).by_way_of(arrival))
+      def key(arrival) = add(arrival.along(plan))
 
       def move(move, timing) = add(Trip.new(timing:, move:))
 
