@@ -11,6 +11,10 @@ module DopeSheet
   class Sheet < Data
     include Part
 
+    include Recall
+
+    include Remembering
+
     # A sheet with `parts`, `cues`, in any order, and `beat`: none unless given.
     def self.new: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue], ?beat: Beat?) -> instance
 
@@ -32,7 +36,10 @@ module DopeSheet
     attr_reader cue_list: voice
 
     # What gives the cues of the sheet and of its parts, for another Sheet.
-    def heard: () -> voice
+    attr_reader heard: voice
+
+    # The rows of cues named `name` on the sheet and its parts, for Recall.
+    def rows: (Symbol name) -> Array[_Row]
 
     # The sheet's beat, or `nil`. A sheet on a Clock has none.
     attr_reader beat: Beat?
@@ -89,6 +96,44 @@ module DopeSheet
     #     sheet.cues_in(0.2...0.3).size                        # => 0
     #     sheet.cues_in(0.3...0.4).size                        # => 1
     def cues_in: (Range[Float?] range) -> Array[Cue]
+
+    # The last cue named `name` to fall by `time`, on the sheet or on a part of it, or
+    # `nil` before the first. A cue within a microsecond of `time` has fallen. Of cues
+    # that fall at one time, it's the last in `cues`:
+    #
+    #     walk = DopeSheet::Sheet.new
+    #       .cue(2.0, :land, foot: :left)
+    #       .cue(6.22, :land, foot: :right)
+    #     walk.latest(:land, 6.4).details     # => { foot: :right }
+    #     walk.latest(:land, 0.0)             # => nil
+    #
+    # When a Clock passes a cue again, the cue falls again.
+    #
+    # Raises KeyError for a name that no cue on the sheet has, since it's probably
+    # misspelled. When the sheet has the name, but a Clock never gets to the cue, the
+    # answer is `nil`.
+    #
+    # A sheet with thousands of cues answers about as quickly as one with ten. The first
+    # time you ask, though, a sheet with a part of yours on it, or with a scene on a
+    # Clock that has the name, works out all of that part's or scene's cues. Then it
+    # remembers them. So it raises ArgumentError when that Clock may never stop, as `on`
+    # says.
+    def latest: (Symbol name, Float time) -> Cue?
+
+    # How many seconds before `time` the last cue named `name` fell, to the microsecond,
+    # or `nil` before the first. It finds the cue as `latest` does, and raises the same
+    # errors:
+    #
+    #     walk.since(:land, 6.4)      # => 0.18
+    #     walk.since(:land, 0.0)      # => nil
+    #
+    # So something that starts over each time a cue falls, such as the dust that a foot
+    # kicks up, can be a part whose time starts at 0:
+    #
+    #     dust = DopeSheet::Fade.new(start: 0.0, finish: 0.5, fade_out: 0.5)
+    #     ago = walk.since(:land, 6.4)
+    #     ago ? dust.at(ago) : 0.0    # => 0.64
+    def since: (Symbol name, Float time) -> Float?
 
     # The sheet as `clock` runs it, to slow it down, stop it, run it backward, or play
     # it again. Every part is where it is at the clock's time, and every cue comes

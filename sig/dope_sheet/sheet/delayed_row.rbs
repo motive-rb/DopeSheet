@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Sheet
+    # A row of cues in a scene that starts at a time on a sheet.
+    class DelayedRow < Data
+      # `row`, whose time starts at `start`.
+      def self.new: (row: _Row, start: Start) -> instance
+
+      def initialize: (row: _Row, start: Start) -> void
+
+      # The row, at the scene's times.
+      attr_reader row: _Row
+
+      # When the scene starts.
+      attr_reader start: Start
+
+      # The last cue to fall by `time` on the sheet, at its time there, or `nil` before
+      # the first.
+      def latest: (Float time) -> Cue?
+    end
+  end
+end

@@ -14,7 +14,7 @@ module DopeSheet
 
     # Cues that are worked out for each range that's asked about, since a clock can
     # give them without end.
-    module Voice : Data, _Given
+    module Voice : Data, _Given, _Rows
       # What gives the cues of `part`.
       def self.of: (_Part part) -> voice
 

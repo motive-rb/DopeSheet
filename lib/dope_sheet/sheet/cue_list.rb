@@ -5,23 +5,29 @@
 
 module DopeSheet
   class Sheet
-    class CueList < Data.define(:cues)
-      NONE = new(cues: [])
-
+    class CueList < Data.define(:row, :by_name)
       def self.of(cues) = case cues
         when Array then gather(cues)
         else cues
       end
 
-      def self.gather(cues) = new(cues: cues.each_with_object([]) { |cue, row| place(cue, row) })
+      def self.gather(cues) = Row.gather(cues).then { new(row: it, by_name: it.by_name) }
 
-      def self.place(cue, row) = row.insert(row.bsearch_index { Moment.to_come?(it.time, cue.time) } || row.size, cue)
+      NONE = gather([])
 
-      def add(cue) = with(cues: CueList.place(cue, cues.dup))
+      def cues = row.cues
 
-      def cues_in(range) = cues.select { Moment.in?(it.time, range) }
+      def cues_in(range) = row.cues_in(range)
+
+      def rows(name) = [*by_name[name]]
+
+      def row_of(name) = by_name.fetch(name, NONE.row)
+
+      def add(cue) = with(row: row.add(cue), by_name: by_name.merge(filed(cue)))
 
       def on(clock) = cues.empty? ? self : clock.play(self)
+
+      private def filed(cue) = cue.name.then { |name| { name => row_of(name).add(cue) } }
     end
   end
 end

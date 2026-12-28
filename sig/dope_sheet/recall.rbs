@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  # Finds the last cue of a name to fall, for a Sheet.
+  module Recall : Sheet::_Rows
+    # The last cue named `name` to fall by `time`, as Sheet#latest says.
+    def latest: (Symbol name, Float time) -> Cue?
+
+    # How long ago that cue fell, as Sheet#since says.
+    def since: (Symbol name, Float time) -> Float?
+
+    private def named: (Symbol name) -> Array[Sheet::_Row]
+  end
+end

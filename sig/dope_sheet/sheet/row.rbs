@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Sheet
+    # Cues of one name, from which someone can ask for the last to fall.
+    interface _Row
+      # The last cue to fall by `time`, or `nil` before the first.
+      def latest: (Float time) -> Cue?
+    end
+
+    # What finds the rows of cues that have a name.
+    interface _Rows
+      # The rows of cues that are named `name`: none when no cue is, and an empty one
+      # when a clock never gets to any.
+      def rows: (Symbol name) -> Array[_Row]
+    end
+
+    # Cues in order of time; of cues within a microsecond of each other, in the order
+    # they were added.
+    class Row < Data
+      # A row of `cues`, which are in any order, each put in its place in turn.
+      def self.gather: (Array[Cue] cues) -> Row
+
+      # Puts `cue` in its place among `row`, which is in order: after every cue that
+      # falls by its time.
+      def self.place: (Cue cue, Array[Cue] row) -> Array[Cue]
+
+      # How many of the cues in `row`, which is in order, have fallen by `time`.
+      def self.fallen: (Array[Cue] row, Float time) -> Integer
+
+      # A row of `cues`, which are in order.
+      def self.new: (cues: Array[Cue]) -> instance
+
+      def initialize: (cues: Array[Cue]) -> void
+
+      # The cues, in order.
+      attr_reader cues: Array[Cue]
+
+      # The row with `cue` in its place.
+      def add: (Cue cue) -> Row
+
+      # A row for the cues of each name.
+      def by_name: () -> Hash[Symbol, Row]
+
+      # The cues that fall in `range`, in order.
+      def cues_in: (Range[Float?] range) -> Array[Cue]
+
+      # The last cue to fall by `time`, or `nil` before the first.
+      def latest: (Float time) -> Cue?
+
+      private def nearly: (Float time) -> Array[Cue]
+    end
+  end
+end

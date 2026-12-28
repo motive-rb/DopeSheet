@@ -10,9 +10,13 @@ module DopeSheet
 
       def self.of(voices, own) = voices.reject { CueList::NONE.equal?(it) }.then { |scenes| scenes.empty? ? own : new(scenes:, own:) }
 
-      def given(range) = [*scenes, own].flat_map { it.cues_in(range) }
+      def given(range) = voices.flat_map { it.cues_in(range) }
+
+      def rows(name) = voices.flat_map { it.rows(name) }
 
       def add(cue) = with(own: own.add(cue))
+
+      private def voices = [*scenes, own]
     end
   end
 end

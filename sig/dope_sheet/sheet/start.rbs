@@ -23,6 +23,10 @@ module DopeSheet
       # The part's times for `range` on the sheet, and a hair more at each end.
       def before: (Range[Float?] range) -> Range[Float]
 
+      # `cue` of the part, if there is one, at the sheet's time.
+      def delay: (Cue cue) -> Cue
+               | (Cue? cue) -> Cue?
+
       # What gives the cues of `scene` at the sheet's times.
       def play: (voice scene) -> Delayed
 

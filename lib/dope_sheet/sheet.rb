@@ -6,17 +6,24 @@
 module DopeSheet
   class Sheet < Data.define(:parts, :cues, :beat)
     include Part
+    include Recall
+    include Remembering
 
     alias cue_list cues
 
+    attr_reader :heard
+
     def initialize(parts: {}, cues: [], beat: nil)
       cues = CueList.of(cues)
+      @heard = Mix.of(parts.values.map { Voice.of(it) }, cues)
       super
     end
 
     def cues = heard.cues
 
-    def heard = Mix.of(parts.values.map { Voice.of(it) }, cue_list)
+    def cues_in(range) = heard.cues_in(range)
+
+    def rows(name) = heard.rows(name)
 
     def put(name, part, at: 0.0) = with(parts: parts.merge(name => Start.put(part, at)))
 
@@ -25,8 +32,6 @@ module DopeSheet
     def at(time) = parts.transform_values { it.at(time) }
 
     def cue(time, name, **details) = with(cues: cue_list.add(Cue.new(time:, name:, details:)))
-
-    def cues_in(range) = heard.cues_in(range)
 
     def on(clock) = with(parts: clocked(clock), cues: cue_list.on(clock), beat: clock.beat(beat))
 

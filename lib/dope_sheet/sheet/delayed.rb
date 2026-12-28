@@ -8,7 +8,9 @@ module DopeSheet
     class Delayed < Data.define(:scene, :start)
       include Voice
 
-      def given(range) = due(range).map { it.later(start.time) }
+      def given(range) = due(range).map { start.delay(it) }
+
+      def rows(name) = scene.rows(name).map { DelayedRow.new(row: it, start:) }
 
       private def due(range) = scene.cues_in(start.before(range))
     end

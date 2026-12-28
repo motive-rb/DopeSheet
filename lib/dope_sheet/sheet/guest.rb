@@ -6,7 +6,7 @@
 module DopeSheet
   class Sheet
     class Guest < Data.define(:part)
-      include Voice
+      include Known
 
       # A clock has to run for every part that may have cues, so it doesn't for these.
       SILENT = [Dial, Fade, Timeline, Track, Track::Channel, Tween].freeze
@@ -14,7 +14,14 @@ module DopeSheet
 
       def self.of(part) = SILENT.include?(part.class) ? CueList::NONE : new(part:)
 
+      def initialize(part:)
+        @known = {}
+        super
+      end
+
       def given(range) = part.cues_in(Moment.around(range))
+
+      def rows(name) = known.rows(name)
     end
   end
 end

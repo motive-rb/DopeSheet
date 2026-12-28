@@ -20,6 +20,12 @@ class Asked < SimpleDelegator
     __getobj__ < other
   end
 
+  # DopeSheet compares two times by the difference between them.
+  def -(other)
+    @comparisons += 1
+    __getobj__ - other
+  end
+
   # Ruby calls this when the other number comes first, as in 1.0 > asked.
   def coerce(other)
     @comparisons += 1

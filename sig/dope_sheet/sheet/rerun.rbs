@@ -5,7 +5,7 @@ module DopeSheet
   class Sheet
     # The cues of a scene on a Clock.
     class Rerun < Data
-      include Voice
+      include Known
 
       # The cues of `scene` as `clock` gives them.
       def self.new: (scene: voice, clock: Clock) -> instance
@@ -20,6 +20,9 @@ module DopeSheet
 
       # The cues that the clock gets to while the film goes through `range`.
       def given: (Range[Float?] range) -> Array[Cue]
+
+      # The row of cues named `name`, as the clock gives them, if the scene has any.
+      def rows: (Symbol name) -> Array[_Row]
     end
   end
 end

@@ -3,38 +3,48 @@
 
 module DopeSheet
   class Sheet
-    # Cues at times that are known.
+    # Cues at times that are known, which it can find by their names.
     class CueList < Data
-      # A list with nothing on it.
-      NONE: CueList
-
       # `cues`, or a list of the cues in an Array.
       def self.of: (Array[Cue] | voice cues) -> voice
 
-      # A list of `cues`, which are in any order, each put in its place in turn.
+      # A list of `cues`, which are in any order.
       def self.gather: (Array[Cue] cues) -> CueList
 
-      # A list of `cues`, which are in order of time.
-      def self.new: (cues: Array[Cue]) -> instance
+      # A list with nothing on it.
+      NONE: CueList
 
-      def initialize: (cues: Array[Cue]) -> void
+      # A list of the cues in `row`, with a row for each name in `by_name`.
+      def self.new: (row: Row, by_name: Hash[Symbol, Row]) -> instance
+
+      def initialize: (row: Row, by_name: Hash[Symbol, Row]) -> void
+
+      # Every cue.
+      attr_reader row: Row
+
+      # The cues of each name.
+      attr_reader by_name: Hash[Symbol, Row]
 
       # The cues, in order of time; of cues within a microsecond of each other, in
       # the order they were added.
-      attr_reader cues: Array[Cue]
-
-      # Puts `cue` in its place among `row`, which is in order: after every cue that
-      # falls by its time.
-      def self.place: (Cue cue, Array[Cue] row) -> Array[Cue]
-
-      # The list with `cue` in its place.
-      def add: (Cue cue) -> CueList
+      def cues: () -> Array[Cue]
 
       # The cues that fall in `range`, in order.
       def cues_in: (Range[Float?] range) -> Array[Cue]
 
+      # The row of cues named `name`, if there's any.
+      def rows: (Symbol name) -> Array[Row]
+
+      # The row of cues named `name`, which is empty when there's none.
+      def row_of: (Symbol name) -> Row
+
+      # The list with `cue` in its place.
+      def add: (Cue cue) -> CueList
+
       # What gives the cues as `clock` runs them. An empty list stays as it is.
       def on: (Clock | Start clock) -> voice
+
+      private def filed: (Cue cue) -> Hash[Symbol, Row]
     end
   end
 end

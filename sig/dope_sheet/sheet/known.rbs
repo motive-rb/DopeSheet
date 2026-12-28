@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Sheet
+    # Cues that take a while to work out. It works them all out the first time that
+    # someone asks for the last of a name, and remembers them.
+    module Known : Data, _Given, _Rows
+      include Voice
+
+      include Remembering
+
+      @known: Hash[Symbol, CueList]
+
+      private def known: () -> CueList
+    end
+  end
+end

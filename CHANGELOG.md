@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `DopeSheet::Sheet#since` says how many seconds ago the last cue of a name fell, so a lamp can flare when it's lit, or a camera can shake less and less after a blow. `DopeSheet::Sheet#latest` answers that cue itself, with its details. Both answer `nil` before the first, and raise a `KeyError` for a name that no cue on the sheet has.
+
 ## [0.7.1] - 2026-12-27
 
 ### Fixed

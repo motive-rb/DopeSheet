@@ -6,9 +6,16 @@
 module DopeSheet
   class Sheet
     class Rerun < Data.define(:scene, :clock)
-      include Voice
+      include Known
+
+      def initialize(scene:, clock:)
+        @known = {}
+        super
+      end
 
       def given(range) = clock.passes(range).flat_map { it.cues(scene, range) }
+
+      def rows(name) = scene.rows(name).empty? ? [] : [known.row_of(name)]
     end
   end
 end

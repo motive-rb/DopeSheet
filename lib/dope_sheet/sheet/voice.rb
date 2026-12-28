@@ -14,7 +14,7 @@ module DopeSheet
 
       def cues = cues_in(nil..)
 
-      def cues_in(range) = CueList.gather(given(range)).cues_in(range)
+      def cues_in(range) = Row.gather(given(range)).cues_in(range)
 
       def add(cue) = Mix.new(scenes: [self], own: CueList::NONE.add(cue))
 
