@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-28
+
 ### Added
 
 - `DopeSheet::Sheet#since` says how many seconds ago the last cue of a name fell, so a lamp can flare when it's lit, or a camera can shake less and less after a blow. `DopeSheet::Sheet#latest` answers that cue itself, with its details. Both answer `nil` before the first, and raise a `KeyError` for a name that no cue on the sheet has.
@@ -173,7 +175,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.2
 [0.7.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.1
 [0.7.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.0
 [0.6.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.6.3
