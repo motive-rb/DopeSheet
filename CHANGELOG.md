@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `DopeSheet::Clock.new` takes a number as its `speed:`, for a scene that runs at one speed from start to finish, such as `DopeSheet::Clock.new(speed: 0.5)` for half speed.
+
 ## [0.7.3] - 2026-12-28
 
 ### Fixed

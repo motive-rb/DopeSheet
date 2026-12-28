@@ -10,8 +10,13 @@ module DopeSheet
 
       def self.stretch(look) = look.curve.then { |pace| Stretch.of(look.window, pace, pace.integral) }
 
-      def initialize(part)
-        @reel = Reel.new(part, Speed)
+      def self.part(speed) = case speed
+        when Float, Integer, Rational then Dial.steady(speed.to_f)
+        else speed
+      end
+
+      def initialize(speed)
+        @reel = Reel.new(Speed.part(speed), Speed)
         @tally = Tally.new(@reel)
       end
 

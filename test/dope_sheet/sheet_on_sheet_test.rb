@@ -20,7 +20,7 @@ class SheetOnSheetTest < Minitest::Test
     .cue(1.0, :splash, side: :left)
     .cue(2.5, :clink)
   FILM = Sheet.new.put(:hook, HOOK).put(:pour, POUR, at: 7.0)
-  HALF = DopeSheet::Clock.new(speed: DopeSheet::Dial.steady(0.5))
+  HALF = DopeSheet::Clock.new(speed: 0.5)
 
   # A performer of a caller's, who hops once a second, and lands with a thud.
   # Asked for a range of times, it does what most people would write.
@@ -162,7 +162,7 @@ class SheetOnSheetTest < Minitest::Test
     assert_equal POUR.at(1.5), film.at(10.0)[:pour]
   end
 
-  def test_a_cue_says_which_way_it_runs_wherever_its_scene_starts = assert_equal [:backward], Sheet.new.put(:hook, HOOK.on(DopeSheet::Clock.new(speed: DopeSheet::Dial.steady(-1.0))), at: 7.0).cues.map(&:direction)
+  def test_a_cue_says_which_way_it_runs_wherever_its_scene_starts = assert_equal [:backward], Sheet.new.put(:hook, HOOK.on(DopeSheet::Clock.new(speed: -1.0)), at: 7.0).cues.map(&:direction)
 
   # What moves and sounds keeps its cues on a clock, off a sheet too.
   def test_a_part_of_yours_keeps_its_cues_on_a_clock = assert_equal [[2.0, 4.0], [4.0]], [Hopper.hopping([1.0, 2.0]).on(HALF).cues_in(0.0..9.0), Hopper.hopping([1.0, 2.0]).on(HALF).cues_in(2.1..9.0)].map { |cues| cues.map { it.time.round(9) } }

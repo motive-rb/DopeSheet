@@ -42,6 +42,14 @@ class ClockTest < Minitest::Test
 
   def test_a_clock_at_full_speed_says_exactly_the_time_it_is_asked_about = [-3.7, 0.0, 0.1, 0.3, 9.1].each { assert_equal it, Clock.new(speed: Dial.steady(1.0)).at(it) }
 
+  def test_a_number_is_a_speed_that_never_changes
+    half = Clock.new(speed: 0.5)
+
+    assert_equal [-1.0, 0.0, 1.5], [-2.0, 0.0, 3.0].map { half.at(it) }
+    assert_equal [1.0, 3.0, 0.0], [half.elapsed(2.0, 4.0), Clock.new(speed: 1).elapsed(1.0, 4.0), Clock.new(speed: 0).at(9.0)]
+    assert_equal [0.5, Clock.new(speed: 0.5)], [half.speed, half]
+  end
+
   def test_a_clock_starts_at_0_when_the_film_does = Ease::CURVES.each_key { |ease| assert_equal 0.0, Clock.new(speed: Dial.steady(3.0, ease:).turn(-1.0, at: -0.4, over: 1.3)).at(0.0) }
 
   def test_a_clock_runs_before_the_film_starts_too = assert_equal [-1.0, -2.5], [-2.0, -4.0].map { Clock.new(speed: Dial.steady(1.0).turn(0.5, at: -3.0, over: 0.0)).at(it) }

@@ -213,7 +213,7 @@ class SheetOnClockTest < Minitest::Test
     assert_operator asked, :<, 1000
   end
 
-  private def at_speed(rate) = Clock.new(speed: Dial.steady(rate))
+  private def at_speed(rate) = Clock.new(speed: rate)
 
   # A clock that goes from one of `points` to the next, each a time in the film and
   # the scene's time then. Two at one time are a cut.

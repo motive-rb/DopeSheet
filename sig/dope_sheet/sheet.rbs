@@ -143,7 +143,7 @@ module DopeSheet
     #     scene = DopeSheet::Sheet.new
     #       .put(:door, DopeSheet::Tween.new(from: 0.0, to: 90.0, duration: 1.0))
     #       .cue(1.0, :slam, pitch: 0.8)
-    #     half = DopeSheet::Clock.new(speed: DopeSheet::Dial.steady(0.5))
+    #     half = DopeSheet::Clock.new(speed: 0.5)
     #     slowed = scene.on(half)
     #     slowed.at(1.0)              # => { door: 45.0 }
     #     slowed.cues.map(&:time)     # => [2.0]

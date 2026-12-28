@@ -16,7 +16,7 @@ module DopeSheet
     # The part as `clock` runs it, to slow it down, stop it, run it backward, or play
     # it again:
     #
-    #     half = DopeSheet::Clock.new(speed: DopeSheet::Dial.steady(0.5))
+    #     half = DopeSheet::Clock.new(speed: 0.5)
     #     door = DopeSheet::Tween.new(from: 0.0, to: 90.0, duration: 1.0)
     #     door.at(1.0)                # => 90.0
     #     door.on(half).at(1.0)       # => 45.0

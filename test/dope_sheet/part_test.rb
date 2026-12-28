@@ -8,7 +8,7 @@ require "dope_sheet"
 class PartTest < Minitest::Test
   include DopeSheet
 
-  HALF = Clock.new(speed: Dial.steady(0.5))
+  HALF = Clock.new(speed: 0.5)
   CARD = Track.new(steps: [:face]).key(0.0, x: 0.0, face: :down).key(4.0, x: 40.0, face: :up)
 
   # Every kind of part that DopeSheet has.

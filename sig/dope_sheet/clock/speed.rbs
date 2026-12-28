@@ -10,10 +10,13 @@ module DopeSheet
       # What the scene's time does where `look` found how fast it runs.
       def self.stretch: (Look look) -> (Stretch | Steady)
 
-      # Time that runs as fast as `part` says.
-      def self.new: (_Part part) -> instance
+      # The part that says `speed` all the time when that's a number, or `speed` itself.
+      def self.part: (_Part | Float speed) -> _Part
 
-      def initialize: (_Part part) -> void
+      # Time that runs as fast as `speed` is, or as fast as it says when it's a part.
+      def self.new: (_Part | Float speed) -> instance
+
+      def initialize: (_Part | Float speed) -> void
 
       # What goes by when.
       attr_reader reel: Reel

@@ -17,7 +17,7 @@ class SheetLatestTest < Minitest::Test
     .cue(5.0, :hum)
     .cue(6.22, :land, foot: :left)
     .cue(8.0, :land, foot: :right)
-  HALF = Clock.new(speed: DopeSheet::Dial.steady(0.5))
+  HALF = Clock.new(speed: 0.5)
 
   # A performer of a caller's, who counts how often someone asks for his cues.
   Drummer = Struct.new(:beats, :asked) do

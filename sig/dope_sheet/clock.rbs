@@ -13,6 +13,11 @@ module DopeSheet
   #     ramp.at(4.0)                # => 4.0
   #     ramp.at(6.0)                # => 4.425
   #
+  # For a scene that runs at one speed from start to finish, the speed can be a number:
+  #
+  #     half = DopeSheet::Clock.new(speed: 0.5)
+  #     half.at(6.0)                # => 3.0
+  #
   # Or tell it what time it is, with any part whose number is the scene's time,
   # such as one channel of a Track. This scene plays for 5 seconds, cuts back to its
   # second 2, and plays on from there:
@@ -41,16 +46,17 @@ module DopeSheet
 
     # A clock that `speed` tells how fast time runs, or that `time` tells what time
     # it is. A clock that's told its speed is at 0 in the scene when the film is at
-    # 0, and it runs before that too.
+    # 0, and it runs before that too. With a number for `speed`, it always runs that
+    # fast, as it does with a Dial that's never turned.
     #
     # Raises ArgumentError unless it's given one of the two. Raises TypeError for a
     # part that answers anything but a number, such as a whole Track.
-    def self.new: (?speed: _Part?, ?time: _Part?) -> instance
+    def self.new: (?speed: _Part | Float | nil, ?time: _Part?) -> instance
 
-    def initialize: (?speed: _Part?, ?time: _Part?) -> void
+    def initialize: (?speed: _Part | Float | nil, ?time: _Part?) -> void
 
-    # What tells the clock how fast time runs, or `nil`.
-    attr_reader speed: _Part?
+    # What tells the clock how fast time runs, a part or a number, or `nil`.
+    attr_reader speed: _Part | Float | nil
 
     # What tells the clock what time it is, or `nil`.
     attr_reader time: _Part?
