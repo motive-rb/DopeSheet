@@ -9,9 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** The classes that `DopeSheet::Track` works with inside, such as `Track::Channel` and `Track::Rig`, are private. `Track::Key` and `Track::Move` stay, and `track[:x]` answers what it did: a part.
+
+## [0.12.0] - 2026-12-28
+
+### Removed
+
 - **Breaking:** The classes that `DopeSheet::Clock` works with inside, such as `Clock::Reel` and `Clock::Path`, are private.
 - **Breaking:** The classes that `DopeSheet::Sheet` works with inside, such as `Sheet::Row` and `Sheet::Start`, are private, and so are `Clocked`, `Recall`, and `Remembering`. In place of `Clocked.new(part:, clock:)`, write `DopeSheet::Sheet.new.put(:x, part).on(clock)[:x]`.
-- **Breaking:** The classes that `DopeSheet::Track` works with inside, such as `Track::Channel` and `Track::Rig`, are private. `Track::Key` and `Track::Move` stay, and `track[:x]` answers what it did: a part.
 
 ## [0.11.0] - 2026-12-28
 
@@ -251,7 +256,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.12.0
 [0.11.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.11.0
 [0.10.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.10.0
 [0.9.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.9.0
