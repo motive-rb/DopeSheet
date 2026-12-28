@@ -42,6 +42,9 @@ module DopeSheet
       # Whether the number is at `mark`, but for rounding.
       def at?: (Float mark) -> bool
 
+      # Whether the number may stop or turn at `mark`, but for rounding.
+      def stops_at?: (Float mark) -> bool
+
       private def side: (Float mark) -> Integer
 
       private def leeway: (Float mark) -> Float

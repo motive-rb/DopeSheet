@@ -28,6 +28,9 @@ module DopeSheet
       # When it starts and ends.
       def span: () -> Range[Float]
 
+      # The time in it that's nearest `time`.
+      def nearest: (Float time) -> Float
+
       # How long it takes.
       def length: () -> Float
 

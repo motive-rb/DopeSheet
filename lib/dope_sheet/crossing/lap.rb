@@ -15,9 +15,9 @@ module DopeSheet
 
       private def quarters(finish) = lens.fill([start, finish]).each_cons(2)
 
-      private def start = lens.corner(window.from)
+      private def start = lens.edge(window.from)
 
-      private def finish = lens.corner(window.to)
+      private def finish = lens.edge(window.to)
 
       # Just before a corner, the part is already past it.
       private def last_step = Step.up_to(lens, finish)

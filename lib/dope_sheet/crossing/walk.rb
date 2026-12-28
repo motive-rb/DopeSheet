@@ -8,7 +8,11 @@ module DopeSheet
     class Walk < Data.define(:lens, :interval)
       include Gait
 
-      def time_of(mark) = (time_past(mark) unless finish.at?(mark)) || finish.time
+      def reach(film) = Reach.of([film.begin, film.end].map { number(it) })
+
+      def time_of(mark) = (time_past(mark) unless finish.stops_at?(mark)) || finish.time
+
+      private def number(time) = lens.look(interval.nearest(time)).number
 
       private def time_past(mark) = interval.span.bsearch { past?(it, mark) }
 

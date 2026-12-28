@@ -14,6 +14,8 @@ module DopeSheet
 
       def roomy = widened(high - low)
 
+      def counts(step) = (((low / step).ceil)..((high / step).floor))
+
       private def widened(room) = with(low: low - room, high: high + room)
     end
   end

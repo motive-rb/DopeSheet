@@ -25,6 +25,10 @@ module DopeSheet
       # The part's number at `time`, where it may stop or turn.
       def corner: (Float time) -> Look
 
+      # The part's number at `time`, where one lap ends and the next starts. That's a
+      # corner only when the part can say where its corners are.
+      def edge: (Float time) -> Look
+
       # The part's number an instant before `look`.
       def before: (Look look) -> Look
 

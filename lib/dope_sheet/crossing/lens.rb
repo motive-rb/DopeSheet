@@ -16,6 +16,11 @@ module DopeSheet
 
       def corner(time) = look(time).resting
 
+      def edge(time) = case part
+        when Cornered then corner(time)
+        else look(time)
+      end
+
       def before(look) = look(look.time - INSTANT)
 
       def after(look) = look(look.time + INSTANT)

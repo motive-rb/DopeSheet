@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # Every multiple of a number, below 0, at 0, and above it.
+    class Multiples < Data
+      # The multiples of `step`, which is more than 0. Raises ArgumentError for 0.
+      def self.new: (step: Float) -> instance
+
+      def initialize: (step: Float) -> void
+
+      # How far it is from one to the next.
+      attr_reader step: Float
+
+      # Those in `reach`, but for rounding, in order.
+      def between: (Reach reach) -> Array[Float]
+
+      # Whether there are any.
+      def near?: (Reach reach) -> bool
+
+      private def counts: (Reach reach) -> Range[Integer]
+    end
+  end
+end

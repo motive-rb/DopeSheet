@@ -8,20 +8,26 @@ module DopeSheet
       # The two looks.
       def interval: () -> Interval
 
+      # The numbers it goes through while the film goes through `film`, or more.
+      def reach: (Range[Float] film) -> Reach
+
       # When the number gets to `mark`.
       def time_of: (Float mark) -> Float
     end
 
     # A number going one way.
     module Gait : _Going
-      # The crossings of `marks`.
-      def crossings: (_Marks marks) -> Array[Crossing]
+      # The crossings of `marks`, earliest first, that can come while the film goes
+      # through `film`.
+      def crossings: (_Marks marks, Range[Float] film) -> Array[Crossing]
 
       # Whether the number crosses `mark`, which is between the two looks. A number that
       # starts out from a mark crossed it when it got there.
       def crosses?: (Float mark) -> bool
 
-      private def crossed: (_Marks marks) -> Array[Float]
+      private def crossed: (Array[Float] marks) -> Array[Crossing]
+
+      private def crossing: (Float mark) -> Crossing
 
       private def way: () -> Integer
 

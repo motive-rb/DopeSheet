@@ -24,6 +24,8 @@ module DopeSheet
 
       private def side(mark) = (mark > number) ? 1 : -1
 
+      def stops_at?(mark) = still && at?(mark)
+
       # A number can come as near a mark as rounding long before it arrives, so it only
       # counts as there where it stops or turns.
       private def leeway(mark) = still ? Crossing.leeway(mark) : mark.abs * ROUNDING

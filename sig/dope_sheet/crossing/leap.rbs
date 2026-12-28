@@ -18,6 +18,9 @@ module DopeSheet
       # Whether the number lands on `mark`.
       def crosses?: (Float mark) -> bool
 
+      # The number that it lands on.
+      def reach: (Range[Float] _film) -> Reach
+
       # When it lands.
       def time_of: (Float _mark) -> Float
     end

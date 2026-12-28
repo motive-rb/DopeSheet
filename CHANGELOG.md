@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `crossings` takes `every:` in place of `of:`, for each multiple of a number, below 0 as well as above it. `belt.crossings(every: 118.0, within: 0.0...12.0)` says when a wheel that goes round once in 118 pixels squeaks.
+
+### Fixed
+
+- `crossings` answers when a number arrives at a mark and stops there on a `DopeSheet::Clock`. When it slowed down to get there, the answer could be several milliseconds late.
+
 ## [0.8.2] - 2026-12-28
 
 ### Added

@@ -32,6 +32,27 @@ class CrossingTest < Minitest::Test
 
   def test_a_number_that_has_always_been_on_a_mark_crosses_it_only_when_it_comes_back = assert_equal [[8.0, false]], seen(LIFT, 0.0)
 
+  def test_every_multiple_is_a_mark_below_0_as_well_as_above_it
+    swing = Track.new.key(0.0, x: 5.0).move(0.0, over: 20.0, x: -15.0).move(20.0, over: 10.0, x: 5.0)[:x]
+    crossings = swing.crossings(every: 5.0, within: 0.0..30.0)
+
+    assert_equal [0.0, -5.0, -10.0, -15.0, -10.0, -5.0, 0.0, 5.0], crossings.map(&:mark)
+    assert_equal [5.0, 10.0, 15.0, 20.0, 22.5, 25.0, 27.5, 30.0], (crossings.map { it.time.round(6) })
+    assert_equal crossings, swing.crossings(every: -5, within: 0.0..30.0)
+  end
+
+  # 0.1 * 3 is a hair more than 0.3.
+  def test_a_number_that_stops_on_a_multiple_crosses_it = assert_equal [0.1, 0.2, 0.3], Tween.new(from: 0.0, to: 0.3, duration: 1.0, ease: :smooth).crossings(every: 0.1, within: 0.0..2.0).map { it.mark.round(6) }
+
+  def test_a_jump_crosses_the_multiple_that_it_lands_on = assert_equal [300.0], Track.new.key(0.0, x: 50.0).move(1.0, over: 0.0, x: 300.0)[:x].crossings(every: 100, within: 0.0..2.0).map(&:mark)
+
+  def test_marks_that_make_no_sense_are_an_error
+    either = "say which marks to look for, with either of: or every:"
+    errors = { {} => either, { of: 1.0, every: 1.0 } => either, { every: 0 } => "every: can't be 0, which has no multiples but itself" }
+
+    errors.each { |marks, message| assert_equal message, assert_raises(ArgumentError) { LIFT.crossings(within: 0.0..1.0, **marks) }.message }
+  end
+
   # A curve that's within rounding of its end long before it stops.
   def test_a_slow_arrival_is_when_the_number_stops
     assert_equal [[1.0, true]], seen(Tween.new(from: 0.0, to: 1.0, duration: 1.0, ease: :out_quint), 1.0)
@@ -96,6 +117,19 @@ class CrossingTest < Minitest::Test
     assert_equal [[3.0, true], [13.0, false]], seen(slowed, 40.0, 0.0...20.0)
   end
 
+  # The clock gets to the end of the move between two of its looks. A tween is done a
+  # microsecond early, which takes longer than that at this speed.
+  def test_a_slow_arrival_on_a_clock_is_when_the_number_is_there
+    clock = Clock.new(speed: 0.7)
+
+    { linear: 2 * MICROSECOND, smooth: 2 * MICROSECOND, out_quint: 0.001 }.each do |ease, close|
+      crossings = Tween.new(from: 0.0, to: 1.0, duration: 1.0, ease:).on(clock).crossings(of: 1.0, within: 0.0..4.0)
+
+      assert_equal 1, crossings.size, ease
+      assert_in_delta 1 / 0.7, crossings.fetch(0).time, close, ease
+    end
+  end
+
   def test_a_frame_after_thousands_of_moves_takes_no_longer_to_ask_about
     asked = 0
     curve = -> (progress) { (asked += 1) && progress }
@@ -103,6 +137,15 @@ class CrossingTest < Minitest::Test
     asked = 0
 
     assert_equal 1, dial.crossings(of: 0.55, within: 1900.08...1900.12).size
+    assert_operator asked, :<, 400
+  end
+
+  # A belt that passes thousands of marks in one long move.
+  def test_a_frame_looks_only_for_the_marks_that_come_in_it
+    asked = 0
+    belt = Tween.new(from: 0.0, to: 1_000_000.0, duration: 3600.0, ease: -> (progress) { (asked += 1) && progress })
+
+    assert_equal [277_800.0], belt.crossings(every: 100.0, within: 1000.0...1000.2).map(&:mark)
     assert_operator asked, :<, 400
   end
 

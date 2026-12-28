@@ -19,8 +19,13 @@ module DopeSheet
       # The looks where it starts and ends.
       attr_reader interval: Interval
 
+      # The numbers it goes through while the film goes through `film`.
+      def reach: (Range[Float] film) -> Reach
+
       # When the number gets to `mark`.
       def time_of: (Float mark) -> Float
+
+      private def number: (Float time) -> Float
 
       private def time_past: (Float mark) -> Float?
 

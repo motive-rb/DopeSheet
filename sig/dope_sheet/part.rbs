@@ -58,6 +58,14 @@ module DopeSheet
     #     bell.time                   # => 2.0
     #     bell.rising?                # => true
     #
+    # Give `every` in place of `of` for each multiple of a number, below 0, at 0, and
+    # above it. A wheel that goes round once in 118 pixels squeaks once each time:
+    #
+    #     belt = DopeSheet::Tween.new(from: 0.0, to: 300.0, duration: 3.0)
+    #     squeaks = belt.crossings(every: 118.0, within: 0.0...12.0)
+    #     squeaks.map(&:mark)         # => [118.0, 236.0]
+    #     squeaks.map { it.time.round(2) }   # => [1.18, 2.36]
+    #
     # A number that touches the mark and turns back crosses it once. One that stops on it
     # crosses it as it arrives, and not again when it goes on. One that has always been
     # there doesn't cross it. A number that jumps, as a track does at a cut, crosses the
@@ -71,12 +79,15 @@ module DopeSheet
     # Times are exact to a microsecond, and along the curves that Ease has, no crossing is
     # missed. With a curve of yours, a number can go past a mark and come back unseen in
     # less than a 32nd of the move. With a part of yours, or any part that's on a Clock,
-    # it can in less than a 64th of a second.
+    # it can in less than a 64th of a second. A part that slows to a stop on a Clock
+    # arrives as soon as rounding leaves nothing of the way to go. Along `:out_quint`,
+    # that can be a thousandth of the move early.
     #
     # Raises TypeError when the part answers anything but a number, as a whole Track does,
     # so take one channel of it first. Raises ArgumentError for a range without an end, or
     # without a beginning, when the part is one of yours or is on a Clock, since it may
-    # never stop.
-    def crossings: (of: Float, within: Range[Float?]) -> Array[Crossing]
+    # never stop. It also raises ArgumentError for both `of` and `every`, for neither, and
+    # for an `every` of 0.
+    def crossings: (within: Range[Float?], ?of: Float?, ?every: Float?) -> Array[Crossing]
   end
 end

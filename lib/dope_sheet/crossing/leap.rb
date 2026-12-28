@@ -10,6 +10,8 @@ module DopeSheet
 
       def crosses?(mark) = super && finish.at?(mark)
 
+      def reach(_film) = Reach.of([finish.number])
+
       def time_of(_mark) = finish.time
     end
   end

@@ -6,6 +6,12 @@
 module DopeSheet
   class Crossing
     class Mark < Data.define(:number)
+      def self.told(of, every)
+        raise ArgumentError, "say which marks to look for, with either of: or every:" unless [of, every].one?
+
+        every ? Multiples.new(step: every.abs.to_f) : new(number: of.to_f)
+      end
+
       def between(reach) = near?(reach) ? [number] : []
 
       def near?(reach) = reach.blurred.covers?(number)

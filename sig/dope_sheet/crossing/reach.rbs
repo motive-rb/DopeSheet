@@ -29,6 +29,9 @@ module DopeSheet
       # go past what's seen between two of them, but not by as much as that.
       def roomy: () -> Reach
 
+      # What to multiply `step` by for each of its multiples in the reach.
+      def counts: (Float step) -> Range[Integer]
+
       private def widened: (Float room) -> Reach
     end
   end

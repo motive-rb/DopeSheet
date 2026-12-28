@@ -14,6 +14,8 @@ module DopeSheet
 
       def span = Range.new(from.time, to.time)
 
+      def nearest(time) = time.clamp(span)
+
       def length = to.time - from.time
 
       def reach = Reach.of([from.number, to.number])

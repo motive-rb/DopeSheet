@@ -6,7 +6,7 @@
 module DopeSheet
   class Crossing
     class Search < Data.define(:lens, :marks, :film)
-      def crossings = laps.flat_map(&:gaits).flat_map { it.crossings(marks) }
+      def crossings = laps.flat_map(&:gaits).flat_map { it.crossings(marks, film) }
 
       def gaits(rows) = rows.select { during?(it) }.flat_map { sweep(it).gaits }
 
