@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-28
+
 ### Changed
 
 - **Breaking:** `DopeSheet::Clock` is right to within a tenth of a millisecond, along every curve that `DopeSheet::Ease` has, whatever takes over from what. The answers of `elapsed`, and of a clock that's told its `speed:`, used to be exact but for how a `Float` rounds. If your code or your tests compare them with `==`, allow a difference of `0.0001`.
@@ -191,7 +193,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.7.4...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.0
 [0.7.4]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.4
 [0.7.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.3
 [0.7.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.2
