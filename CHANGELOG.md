@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-28
+
 ### Changed
 
 - A `DopeSheet::Clock` looks at a curve of yours 32 times in each move, and at a part of yours 64 times a second, evenly apart. So it can miss a dip that's shorter than a 32nd of the move, or than a 64th of a second, where it used to be a 20th and a 40th.
@@ -197,7 +199,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.1
 [0.8.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.0
 [0.7.4]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.4
 [0.7.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.3
