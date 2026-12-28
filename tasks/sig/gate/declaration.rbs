@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # One declaration of a signature file, and the names that it declares.
+  class Declaration < Data
+    # The declaration +member+, written inside +outer+.
+    def self.new: (member: untyped, outer: String?) -> instance
+
+    def initialize: (member: untyped, outer: String?) -> void
+
+    # The declaration.
+    attr_reader member: untyped
+
+    # The full name of what it's written in, or +nil+ at the top of a file.
+    attr_reader outer: String?
+
+    # The full name of each class, module, and constant that it declares.
+    def names: () -> Array[String]
+
+    private def type_name: () -> untyped
+
+    private def from: (String name) -> Array[String]
+
+    private def members: () -> Array[untyped]
+
+    private def full: (untyped name) -> String
+  end
+end

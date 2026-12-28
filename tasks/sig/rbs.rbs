@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Only what the tooling reads of RBS, whose signatures need more libraries than
+# Steep loads here.
+module RBS
+  # The name of a type, as a signature writes it.
+  class TypeName
+  end
+
+  # Reads signature files.
+  module Parser
+    # The buffer, the directives, and the declarations of a signature file.
+    def self.parse_signature: (String source) -> [untyped, untyped, Array[untyped]]
+  end
+
+  # What a signature file says.
+  module AST
+    # What a signature file declares.
+    module Declarations
+      # A class.
+      class Class
+        # What it declares.
+        attr_reader name: TypeName
+
+        # What is declared inside it.
+        attr_reader members: Array[untyped]
+      end
+
+      # A module.
+      class Module
+        # What it declares.
+        attr_reader name: TypeName
+
+        # What is declared inside it.
+        attr_reader members: Array[untyped]
+      end
+
+      # A constant.
+      class Constant
+        # What it declares.
+        attr_reader name: TypeName
+      end
+
+      # Another name for a class.
+      class ClassAlias
+        # The other name.
+        attr_reader new_name: TypeName
+      end
+
+      # Another name for a module.
+      class ModuleAlias
+        # The other name.
+        attr_reader new_name: TypeName
+      end
+    end
+  end
+end

@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # The constants that code outside a module can name.
+  module PublicNames
+    # The full name of +owner+, and of each constant that code outside it can name.
+    def self.of: (Module owner) -> Array[String]
+
+    private def self.named: (Module owner, Symbol constant) -> (String | Array[String])
+
+    private def self.beneath: (String full, untyped value) -> (String | Array[String])
+  end
+end

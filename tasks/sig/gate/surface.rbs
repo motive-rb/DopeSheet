@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # Checks that each of a gem's signatures is on the right side of sig/_internal/.
+  # RBS loads none of the signatures there for the gem's users, and RDoc reads none
+  # of them, so they're where the signatures of private constants go.
+  class Surface < Data
+    # The check of the signatures in +root+, against +names+, the public constants.
+    def self.new: (root: String, names: Array[String]) -> instance
+
+    def initialize: (root: String, names: Array[String]) -> void
+
+    # The gem's folder.
+    attr_reader root: String
+
+    # The full name of every public constant of the gem.
+    attr_reader names: Array[String]
+
+    # The public signature files of the gem in +root+, relative to it.
+    def self.signatures: (String root) -> Array[String]
+
+    # One line for each signature that's on the wrong side of the folder.
+    def faults: () -> Array[String]
+
+    private def misplaced: (Array[[String, String]] declared) -> Array[String]
+
+    private def missing: (Array[[String, String]] declared) -> Array[String]
+
+    private def declared: () -> Array[[String, String]]
+
+    private def declarations: (String path) -> Array[String]
+
+    private def members: (String path) -> Array[untyped]
+  end
+end
