@@ -5,7 +5,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "dope_sheet"
-  spec.version = "0.8.1"
+  spec.version = "0.8.2"
   spec.authors = ["setdef"]
   spec.summary = "Timing for animation: where things are, how far each motion has gone, and which cues fall in a span, at any time"
   spec.homepage = "https://github.com/motive-rb/DopeSheet"
