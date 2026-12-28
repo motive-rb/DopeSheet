@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-28
+
 ### Removed
 
 - **Breaking:** The signatures and the reference no longer have the methods that are there only for other parts of DopeSheet, such as `Dial.new`, a track's `rig`, a sheet's `rows`, and `corners`. A type checker rejects a call to one. Make a dial with `Dial.steady`.
@@ -237,7 +239,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.10.0
 [0.9.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.9.0
 [0.8.5]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.5
 [0.8.4]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.4
