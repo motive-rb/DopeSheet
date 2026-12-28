@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.3] - 2026-12-28
+
 ### Fixed
 
 - A `Timeline` and its spans, a `Fade`, a `Typist`, a `Clock`, a `Sheet`, a `Cue`, and `crossings` take an Integer wherever they take a time, a length, or a number, and answer as they do with Floats. A part of yours that a sheet or a clock asks is handed a Float. `_Part#at` is typed to take any time, so a type checker accepts `sheet[:door].at(1)`, and a part of yours whose signature takes a Float.
@@ -292,7 +294,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.16.2...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.16.3...HEAD
+[0.16.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.16.3
 [0.16.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.16.2
 [0.16.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.16.1
 [0.16.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.16.0
