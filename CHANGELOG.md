@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-12-28
+
 ### Added
 
 - `crossings` takes `every:` in place of `of:`, for each multiple of a number, below 0 as well as above it. `belt.crossings(every: 118.0, within: 0.0...12.0)` says when a wheel that goes round once in 118 pixels squeaks.
@@ -213,7 +215,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.8.2...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.8.3...HEAD
+[0.8.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.3
 [0.8.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.2
 [0.8.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.1
 [0.8.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.0
