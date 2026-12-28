@@ -6,8 +6,6 @@ module DopeSheet
     # Five numbers, evenly apart in time, beside the parabola through the first, the
     # middle, and the last.
     class Bow < Data
-      SURE: Integer
-
       # The bow through five `numbers`, in order.
       def self.new: (numbers: Array[Float]) -> instance
                    | (Array[Float] numbers) -> instance

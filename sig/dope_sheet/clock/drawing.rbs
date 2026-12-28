@@ -5,8 +5,6 @@ module DopeSheet
   class Clock
     # An arc drawn again as more arcs, until they follow the part closely.
     class Drawing < Data
-      FINE: Float
-
       # The drawing of `arc` from its halves.
       def self.of: (Arc arc) -> Drawing
 

@@ -4,10 +4,6 @@
 module DopeSheet
   # A moment when a number that moves passes a mark, as Part#crossings answers it.
   class Crossing < Data
-    HAIR: Float
-
-    SHARE: Float
-
     # A crossing of `mark` at `time`, by a number that was `rising` or falling.
     def self.new: (time: Float, mark: Float, rising: bool) -> instance
 

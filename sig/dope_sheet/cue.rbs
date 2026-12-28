@@ -6,8 +6,6 @@ module DopeSheet
   # dust: when it falls, its #name, and #details, plain values for
   # whatever marks it, such as where it falls or how high it sounds.
   class Cue < Data
-    OTHER: Hash[Symbol, Symbol]
-
     # A cue at `time` named `name`, with `details`, none unless given, and
     # `direction`, which is `:forward` unless given.
     def self.new: (time: Float, name: Symbol, ?details: Hash[Symbol, untyped], ?direction: Symbol) -> instance

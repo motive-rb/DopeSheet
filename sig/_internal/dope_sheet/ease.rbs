@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  module Ease
+    # A third of a turn, in radians: how far the wave of `:out_elastic`
+    # turns in each tenth of the motion.
+    THIRD_OF_A_TURN: Float
+  end
+end

@@ -5,8 +5,6 @@ module DopeSheet
   class Crossing
     # A part's number at one time.
     class Look < Data
-      ROUNDING: Float
-
       # The number of `part` at `time`. Raises TypeError when the part answers anything but
       # a number.
       def self.at: (_Part part, Float time) -> Look

@@ -7,8 +7,6 @@ module DopeSheet
     # bar, count from 1. The bar before the first is bar 0, and the one before that is -1,
     # so an upbeat has a place.
     class Position < Data
-      DIGITS: Integer
-
       # `count` without the last few digits, which come from rounding, for a Meter.
       def self.rounded: (Float count) -> Float
 

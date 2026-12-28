@@ -5,8 +5,6 @@ module DopeSheet
   class Clock
     # A part's number at one time.
     class Point < Data
-      HAIR: Float
-
       # The number of `part` at `time`. Raises TypeError when it answers anything but
       # a number.
       def self.of: (_Part part, Float time) -> Point

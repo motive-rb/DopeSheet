@@ -6,8 +6,6 @@ module DopeSheet
     # A part in one window, as though it went on past the window's end the way it was
     # going.
     class View < Data
-      EARLY: Float
-
       # `part` in `window`.
       def self.new: (part: _Part, window: Window) -> instance
 

@@ -35,10 +35,6 @@ module DopeSheet
     private def gaps: (Integer count) -> Array[Float]
 
     private def seeds: () -> Enumerator[Integer, bot]
-
-    MODULUS: Integer
-
-    MULTIPLIER: Integer
   end
 
   # A string, and when each of its characters is typed: its #times.

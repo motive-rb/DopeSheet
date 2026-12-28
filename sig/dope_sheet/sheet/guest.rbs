@@ -7,8 +7,6 @@ module DopeSheet
     class Guest < Data
       include Known
 
-      SILENT: Array[Class]
-
       # What gives the cues of `part`: nothing, when it doesn't answer `cues_in`, or is
       # one of DopeSheet's that has none.
       def self.of: (untyped part) -> voice

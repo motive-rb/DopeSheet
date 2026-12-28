@@ -5,8 +5,6 @@ module DopeSheet
   class Clock
     # An arc whose numbers are what time it is in the scene.
     class Stretch < Arc
-      JUMP: Float
-
       # How far off a clock would be, in seconds of the scene, if the arc's numbers were
       # off by `number`: as far.
       def seconds: (Float number) -> Float

@@ -38,10 +38,6 @@ module DopeSheet
       private def distance: (Float seconds) -> Float
 
       private def left: () -> Float
-
-      GRAINS: Array[Float]
-
-      GLIMPSES: Array[Float]
     end
   end
 end

@@ -9,8 +9,6 @@ module DopeSheet
       # from a microsecond before it.
       INSTANT: Float
 
-      ENOUGH: Integer
-
       # The lens that looks at `part`.
       def self.new: (part: _Part) -> instance
 

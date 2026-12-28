@@ -5,8 +5,6 @@ module DopeSheet
   class Crossing
     # About a microsecond of a part, in which its number may jump.
     class Step < Data
-      SUDDEN: Integer
-
       # The step that ends at `finish`.
       def self.up_to: (Lens lens, Look finish) -> Step
 

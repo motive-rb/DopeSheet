@@ -9,8 +9,6 @@ module DopeSheet
     # one.
     GRAIN: Float
 
-    ROOM: Float
-
     # Whether `moment` has come by `time`: at any time after it, and from a
     # microsecond before it. One forever ago, at minus infinity, has always come.
     def self.come?: (Float moment, Float time) -> bool

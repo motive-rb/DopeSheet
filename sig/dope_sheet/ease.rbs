@@ -32,10 +32,6 @@ module DopeSheet
 
     private def self.wave: (Float progress) -> Float
 
-    # A third of a turn, in radians: how far the wave of `:out_elastic`
-    # turns in each tenth of the motion.
-    THIRD_OF_A_TURN: Float
-
     # The curve `curve`: the one CURVES names, or `curve` itself when it is
     # one already. Raises KeyError for a name CURVES doesn't have.
     def self.[]: (curve curve) -> ^(Float) -> Float

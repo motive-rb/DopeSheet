@@ -23,12 +23,6 @@ module DopeSheet
     class Corners < Data
       include Windowed
 
-      FOREVER: Float
-
-      APART: Float
-
-      TICK: Float
-
       # The corners of `part` around `film`, or Ticks when it can't say.
       def self.of: (_Part part, Range[Float] film) -> (Corners | Ticks)
 
