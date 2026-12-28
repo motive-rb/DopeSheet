@@ -33,4 +33,5 @@ module DopeSheet
       range.exclude_end? ? to_come?(finish, moment) : come?(moment, finish)
     end
   end
+  private_constant :Moment
 end

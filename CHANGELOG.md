@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- **Breaking:** The classes that `DopeSheet::Track` works with inside, such as `Track::Channel` and `Track::Rig`, are private. `Track::Key` and `Track::Move` stay, and `track[:x]` answers what it did: a part.
+- **Breaking:** The inner workings of DopeSheet are private, so code that names one of them breaks. What's left to name is `Track`, `Tween`, `Dial`, `Fade`, `Timeline`, `Typist`, `Ease`, `Beat`, `Clock`, `Sheet`, `Cue`, `Track::Key`, `Track::Move`, `Timeline::Span`, `Timeline::Seconds`, `Typing`, `Part`, the interface `_Part`, `Crossing`, and `Beat::Position`. A part of yours that included `Cornered` includes `Part` instead, and a `Clock` looks at it as it does at any part of yours. `track[:x]` and `on` answer a part, as `Part` describes it.
 
 ## [0.12.0] - 2026-12-28
 

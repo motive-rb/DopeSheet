@@ -7,4 +7,5 @@ module DopeSheet
   module Cornered
     include Part
   end
+  private_constant :Cornered
 end

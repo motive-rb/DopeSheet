@@ -17,7 +17,7 @@ module DopeSheet
   # A dial is a value: turning it answers a new dial and leaves the old one as it
   # was.
   class Dial < Data
-    include Cornered
+    include Part
 
     # A dial set to `setting` since before any time, whose turns move along `ease`,
     # an Ease curve, which is `:linear` unless given.

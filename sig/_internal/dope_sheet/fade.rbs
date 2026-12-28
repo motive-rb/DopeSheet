@@ -3,6 +3,8 @@
 
 module DopeSheet
   class Fade
+    include Cornered
+
     private def rise: () -> In
 
     private def fall: () -> Out

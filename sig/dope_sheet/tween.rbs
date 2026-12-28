@@ -6,7 +6,7 @@ module DopeSheet
   # along the easing curve #ease. A tween is a description, not a clock: ask
   # it where the number is at a time.
   class Tween < Data
-    include Cornered
+    include Part
 
     # A tween from `from` to `to` over `duration` seconds from `start`, which
     # is 0 unless given, along `ease` (an Ease curve), which is

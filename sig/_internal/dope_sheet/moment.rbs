@@ -2,7 +2,38 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
+  # When something starts, falls, or ends, and how a time compares with it: one
+  # within a microsecond of the moment counts as the moment.
   module Moment
+    # A microsecond, in seconds: how far apart two times can be and still count as
+    # one.
+    GRAIN: Float
+
+    # Whether `moment` has come by `time`: at any time after it, and from a
+    # microsecond before it. One forever ago, at minus infinity, has always come.
+    def self.come?: (Float moment, Float time) -> bool
+
+    # Whether `moment` is still to come at `time`, by more than a microsecond.
+    def self.to_come?: (Float moment, Float time) -> bool
+
+    # How many seconds have gone by since `moment` at `time`, to the microsecond: 0
+    # until it comes.
+    def self.since: (Float moment, Float time) -> Float
+
+    # Whether `moment` falls in `range`, a Range of times, either end of which can
+    # be `nil`. One within a microsecond of an end falls at that end, so of two
+    # ranges that meet, such as `0.0...0.5` and `0.5...1.0`, it falls in one.
+    def self.in?: (Float moment, Range[Float?] range) -> bool
+
+    # `range`, widened by a hair more than what falls at either end of it, and with
+    # infinity for an end that's `nil`.
+    def self.around: (Range[Float?] range) -> Range[Float]
+
+    # The Range from the first of `times` to the last.
+    def self.span: [T] (Array[T] times) -> Range[T]
+
+    private def self.by_end?: (Float moment, Range[Float?] range) -> bool
+
     ROOM: Float
   end
 end

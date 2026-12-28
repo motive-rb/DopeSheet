@@ -7,7 +7,7 @@ module DopeSheet
   # over #fade_in seconds from #start, and falls over #fade_out seconds
   # to #finish, steadily.
   class Fade < Data
-    include Cornered
+    include Part
 
     # A fade from `start` to `finish`, which is never unless given, over
     # `fade_in` and `fade_out` seconds, which are 0 unless given: a cut,

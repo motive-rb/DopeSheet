@@ -6,7 +6,7 @@
 require "dope_sheet"
 
 class MomentTest < Minitest::Test
-  Moment = DopeSheet::Moment
+  Moment = DopeSheet.const_get(:Moment)
 
   FOREVER = Float::INFINITY
 

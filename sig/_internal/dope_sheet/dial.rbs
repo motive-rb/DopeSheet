@@ -3,6 +3,8 @@
 
 module DopeSheet
   class Dial
+    include Cornered
+
     # A dial whose number is that of `channel`, and whose turns move along `ease`.
     # For a dial that isn't part of a track, use `steady`.
     def self.new: (channel: Track::Channel, ease: Ease::curve) -> instance
