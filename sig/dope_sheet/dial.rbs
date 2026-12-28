@@ -59,7 +59,7 @@ module DopeSheet
     def setting: () -> Float
 
     # When the dial can turn a corner, for a Clock: when each turn starts, is halfway,
-    # and ends.
-    def corners: () -> Array[Float]
+    # and ends. When `film` is given, those far from it are missing.
+    def corners: (?Range[Float] film) -> Array[Float]
   end
 end

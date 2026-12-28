@@ -38,7 +38,7 @@ module DopeSheet
 
     # When the number can turn a corner, for a Clock: when the tween starts, is
     # halfway, and ends.
-    def corners: () -> Array[Float]
+    def corners: (?Range[Float]? _film) -> Array[Float]
 
     private def eased: (Float time) -> Float
 

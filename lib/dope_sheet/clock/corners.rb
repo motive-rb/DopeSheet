@@ -17,8 +17,8 @@ module DopeSheet
       TICK = 0.25
       private_constant :FOREVER, :APART, :TICK
 
-      def self.of(part) = case part
-        when Cornered then at(part.corners.select(&:finite?))
+      def self.of(part, film) = case part
+        when Cornered then at(part.corners(film).select(&:finite?))
         else Ticks.new(length: TICK)
       end
 

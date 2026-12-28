@@ -14,6 +14,8 @@ module DopeSheet
 
       def follows?(other) = change.follows?(other)
 
+      def corners(till) = [start, *leg.corners.select { it.between?(start, till) }, till]
+
       def followed_by(change) = Entry.new(change:, leg: change.after(leg))
     end
   end

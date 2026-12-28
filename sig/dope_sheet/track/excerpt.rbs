@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # Some of the entries of a channel's plan, in a row.
+    class Excerpt < Data
+      # The entries of `plan` that count while the film goes through `film`, with a few
+      # before and one after.
+      def self.of: (Plan plan, Range[Float] film) -> Excerpt
+
+      # The excerpt of `entries`: at least one, in order.
+      def self.new: (entries: Array[Entry]) -> instance
+
+      def initialize: (entries: Array[Entry]) -> void
+
+      # The entries, in order of when they start.
+      attr_reader entries: Array[Entry]
+
+      # When the channel's number can turn a corner: from when each entry starts until
+      # the next does.
+      def corners: () -> Array[Float]
+
+      private def self.up_to_next: (Plan plan, Float time) -> Array[Entry]
+
+      private def self.early: (Plan plan, Float time) -> Integer
+
+      private def ends: () -> Array[Float]
+    end
+  end
+end

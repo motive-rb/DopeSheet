@@ -34,12 +34,13 @@ module DopeSheet
       # The plan with an entry for `change` in its place, and nothing after it.
       def cut: (Trip change) -> Plan
 
+      # How many entries have started by `time`.
+      def started: (Float time) -> Integer
+
       # The plan with an entry for `change` last.
       def append: (Trip change) -> Plan
 
       private def first: (Integer count) -> Plan
-
-      private def started: (Float time) -> Integer
 
       private def place: (Trip change) -> Integer
 

@@ -29,6 +29,10 @@ module DopeSheet
       # Whether this entry comes after one for `other`.
       def follows?: (Trip other) -> bool
 
+      # When the channel's number can turn a corner from when the entry starts until
+      # `till`, both included.
+      def corners: (Float till) -> Array[Float]
+
       # An entry for `change`, going on from this one.
       def followed_by: (Trip change) -> Entry
     end

@@ -15,7 +15,7 @@ module DopeSheet
 
     def done?(time) = Moment.come?(start + duration, time)
 
-    def corners = [0.0, 0.5, 1.0].map { start + (duration * it) }
+    def corners(_film = nil) = [0.0, 0.5, 1.0].map { start + (duration * it) }
 
     private def travel(share) = (to - from) * share
 

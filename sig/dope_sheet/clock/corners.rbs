@@ -27,8 +27,8 @@ module DopeSheet
 
       TICK: Float
 
-      # The corners of `part`, or Ticks when it can't say.
-      def self.of: (_Part part) -> _Corners
+      # The corners of `part` around `film`, or Ticks when it can't say.
+      def self.of: (_Part part, Range[Float] film) -> _Corners
 
       # Corners at 0 and at `times`.
       def self.at: (Array[Float] times) -> Corners

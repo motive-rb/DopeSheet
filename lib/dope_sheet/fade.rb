@@ -23,7 +23,7 @@ module DopeSheet
 
     def at(time) = [rise.at(time), fall.at(time)].min
 
-    def corners = [start, start + fade_in, finish - fade_out, finish]
+    def corners(_film = nil) = [start, start + fade_in, finish - fade_out, finish]
 
     private def rise = In.new(start, fade_in)
 

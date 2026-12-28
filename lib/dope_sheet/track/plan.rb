@@ -16,11 +16,11 @@ module DopeSheet
 
       def cut(change) = first(place(change)).append(change)
 
+      def started(time) = count { it.to_come?(time) }
+
       protected def append(change) = with(entries: [*entries, entries.fetch(-1).followed_by(change)])
 
       private def first(count) = with(entries: entries.first(count))
-
-      private def started(time) = count { it.to_come?(time) }
 
       private def place(change) = count { it.follows?(change) }
 

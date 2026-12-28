@@ -15,6 +15,6 @@ module DopeSheet
 
     def setting = at(-Float::INFINITY)
 
-    def corners = channel.corners
+    def corners(film = Moment.around(nil..)) = channel.corners(film)
   end
 end

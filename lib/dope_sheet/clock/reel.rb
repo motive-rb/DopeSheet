@@ -10,7 +10,7 @@ module DopeSheet
         Point.of(part, 0.0)
         @part = part
         @kind = kind
-        @corners = Corners.of(part)
+        @corners = Corners.of(part, Moment.around(nil..))
         @stretches = {}
       end
 

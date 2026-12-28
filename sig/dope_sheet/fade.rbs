@@ -37,7 +37,7 @@ module DopeSheet
 
     # When the fade can turn a corner, for a Clock: when it starts to rise or fall,
     # and when it stops.
-    def corners: () -> Array[Float]
+    def corners: (?Range[Float]? _film) -> Array[Float]
 
     private def rise: () -> In
 

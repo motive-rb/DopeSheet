@@ -36,8 +36,9 @@ module DopeSheet
       def landed: (Float time) -> Float
 
       # When the channel's number can turn a corner, for a Clock: when each move and
-      # each amount starts, is halfway, and ends.
-      def corners: () -> Array[Float]
+      # each amount starts, is halfway, and ends. When `film` is given, those far from it
+      # are missing.
+      def corners: (?Range[Float] film) -> Array[Float]
 
       # The channel with `trip`, of any kind, too.
       def add: (Trip trip) -> Channel

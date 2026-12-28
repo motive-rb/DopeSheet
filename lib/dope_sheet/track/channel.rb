@@ -18,7 +18,7 @@ module DopeSheet
 
       def landed(time) = plan.latest(time).landed(time)
 
-      def corners = plan.entries.flat_map { it.leg.corners }
+      def corners(film = Moment.around(nil..)) = Excerpt.of(plan, film).corners
 
       def add(trip) = trip.join(self)
 

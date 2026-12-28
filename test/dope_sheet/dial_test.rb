@@ -60,4 +60,14 @@ class DialTest < Minitest::Test
 
     assert_equal [1.0, 1.0, 1.5, 2.0], [dial.at(3.0), dial.at(5.0), dial.at(5.5), dial.at(6.0)]
   end
+
+  # A clock looks at the whole dial, and something that asks frame by frame only near
+  # the frame.
+  def test_says_when_it_turns_a_corner_near_a_frame_as_it_does_for_a_whole_film
+    dial = (1..50).reduce(Dial.steady(0.0)) { |so_far, second| so_far.turn(second.to_f, at: second.to_f, over: 1.5) }
+    near = dial.corners(30.1..30.2)
+
+    assert_equal dial.corners.select { it.between?(29.0, 31.0) }.uniq, near.select { it.between?(29.0, 31.0) }.uniq
+    assert_operator near.size, :<, 40
+  end
 end
