@@ -28,5 +28,6 @@ module DopeSheet
 
       private def last = runs.fetch(-1)
     end
+    private_constant :Path
   end
 end

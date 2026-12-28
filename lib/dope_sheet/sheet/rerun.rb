@@ -18,4 +18,12 @@ module DopeSheet
       def rows(name) = scene.rows(name).empty? ? [] : [known.row_of(name)]
     end
   end
+
+  # A clock gives a scene's cues this way.
+  Rerun = Sheet::Rerun
+  private_constant :Rerun
+
+  class Sheet
+    private_constant :Rerun
+  end
 end

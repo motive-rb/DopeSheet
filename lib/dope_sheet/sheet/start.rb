@@ -18,5 +18,6 @@ module DopeSheet
 
       def beat(beat) = beat&.later(time)
     end
+    private_constant :Start
   end
 end

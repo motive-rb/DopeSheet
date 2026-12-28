@@ -12,4 +12,5 @@ module DopeSheet
 
     def marshal_load(members) = initialize(**members)
   end
+  private_constant :Remembering
 end

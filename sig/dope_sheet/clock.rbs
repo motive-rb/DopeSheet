@@ -38,8 +38,6 @@ module DopeSheet
   #
   # A clock is a value, though it remembers what it has worked out.
   class Clock < Data
-    include Remembering
-
     # A clock that `speed` tells how fast time runs, or that `time` tells what time
     # it is. A clock that's told its speed is at 0 in the scene when the film is at
     # 0, and it runs before that too. With a number for `speed`, it always runs that

@@ -24,5 +24,6 @@ module DopeSheet
 
       def on_from(number) = [index(window(number).to)]
     end
+    private_constant :Ticks
   end
 end

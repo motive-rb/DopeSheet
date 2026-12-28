@@ -17,5 +17,7 @@ module DopeSheet
     # The beat of a scene that the clock runs, for a Sheet: `nil`, since a Beat always
     # takes the same time.
     def beat: (Beat? _beat) -> nil
+
+    include Remembering
   end
 end

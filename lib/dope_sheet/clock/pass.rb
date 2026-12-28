@@ -18,5 +18,6 @@ module DopeSheet
 
       private def scene(range) = Moment.around(path.over(Moment.around(range)))
     end
+    private_constant :Pass
   end
 end

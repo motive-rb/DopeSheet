@@ -18,7 +18,7 @@ module DopeSheet
 
       private def laps = corners.windows(film).map { Lap.new(search: self, window: it) }
 
-      private def corners = Clock::Corners.of(lens.part, film)
+      private def corners = Corners.of(lens.part, film)
     end
     private_constant :Search
   end

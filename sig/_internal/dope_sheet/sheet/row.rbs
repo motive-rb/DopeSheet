@@ -52,4 +52,6 @@ module DopeSheet
       private def nearly: (Float time) -> Array[Cue]
     end
   end
+
+  class Row = Sheet::Row
 end

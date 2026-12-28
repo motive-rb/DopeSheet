@@ -26,5 +26,6 @@ module DopeSheet
 
       private def point(time) = Point.of(self, time)
     end
+    private_constant :Reading
   end
 end

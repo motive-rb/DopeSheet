@@ -22,7 +22,7 @@ module DopeSheet
 
     def passes(range) = @course.passes(range)
 
-    def play(scene) = Sheet::Rerun.new(scene:, clock: self)
+    def play(scene) = Rerun.new(scene:, clock: self)
 
     def beat(_beat) = nil
   end

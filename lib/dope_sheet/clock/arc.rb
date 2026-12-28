@@ -36,5 +36,6 @@ module DopeSheet
 
       private def looks = [first, middle, last]
     end
+    private_constant :Arc
   end
 end

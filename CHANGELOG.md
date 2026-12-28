@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking:** The classes that `DopeSheet::Clock` works with inside, such as `Clock::Reel` and `Clock::Path`, are private.
+- **Breaking:** The classes that `DopeSheet::Sheet` works with inside, such as `Sheet::Row` and `Sheet::Start`, are private, and so are `Clocked`, `Recall`, and `Remembering`. In place of `Clocked.new(part:, clock:)`, write `DopeSheet::Sheet.new.put(:x, part).on(clock)[:x]`.
+
 ## [0.11.0] - 2026-12-28
 
 ### Removed

@@ -16,5 +16,6 @@ module DopeSheet
 
       def near = first.time.negative? ? last : first
     end
+    private_constant :Bounded
   end
 end

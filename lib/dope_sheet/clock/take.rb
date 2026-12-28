@@ -20,5 +20,6 @@ module DopeSheet
       # cut away hasn't.
       private def slack(path) = path.equal?(paths.last) ? -Moment::GRAIN : Moment::GRAIN
     end
+    private_constant :Take
   end
 end

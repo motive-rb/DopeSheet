@@ -36,5 +36,6 @@ module DopeSheet
 
       private def gone(index, from, to) = stretches(index).sum { it.gone(from, to) }
     end
+    private_constant :Reel
   end
 end

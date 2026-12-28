@@ -3,7 +3,22 @@
 
 module DopeSheet
   class Clock
-    class Stretch
+    # An arc whose numbers are what time it is in the scene.
+    class Stretch < Arc
+      # How far off a clock would be, in seconds of the scene, if the arc's numbers were
+      # off by `number`: as far.
+      def seconds: (Float number) -> Float
+
+      # Which way the scene's time goes at `time`.
+      def way_at: (Float time) -> Integer?
+
+      # Whether the scene's time jumps in the arc, so that what's between doesn't go by.
+      def jump?: () -> bool
+
+      private def reach: (Float time) -> Float
+
+      private def leeway: () -> Float
+
       JUMP: Float
     end
   end

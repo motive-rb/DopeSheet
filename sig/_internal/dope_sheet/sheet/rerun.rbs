@@ -25,4 +25,6 @@ module DopeSheet
       def rows: (Symbol name) -> Array[_Row]
     end
   end
+
+  class Rerun = Sheet::Rerun
 end

@@ -107,7 +107,7 @@ class SheetOnSheetTest < Minitest::Test
     late = Sheet.new.put(:tapper, tapper, at: 0.5)
 
     assert_equal [[1.0, 2.0], [1.5, 2.5], [3.0, 5.0]], [Sheet.new.put(:tapper, tapper), late, late.on(HALF)].map { |sheet| sheet.cues.map(&:time) }
-    assert_equal [2.0, 4.0], DopeSheet::Clocked.new(part: tapper, clock: HALF).cues_in(0.0..9.0).map(&:time)
+    assert_equal [2.0, 4.0], DopeSheet::Sheet.new.put(:tapper, tapper).on(HALF)[:tapper].cues_in(0.0..9.0).map(&:time)
     assert_equal [2.5, { tapper: 2 }], [late.latest(:tap, 3.0).time, late.at(3.0)]
   end
 

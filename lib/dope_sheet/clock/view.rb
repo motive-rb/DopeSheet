@@ -28,5 +28,6 @@ module DopeSheet
 
       private def mirrored(time) = part.at((2 * latest) - time)
     end
+    private_constant :View
   end
 end

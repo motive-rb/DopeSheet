@@ -27,5 +27,6 @@ module DopeSheet
 
       private def window(corner) = @reel.window(@start + corner)
     end
+    private_constant :Tally
   end
 end

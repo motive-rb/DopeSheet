@@ -8,5 +8,6 @@ module DopeSheet
     class DelayedRow < Data.define(:row, :start)
       def latest(time) = start.delay(row.latest(start.at(time)))
     end
+    private_constant :DelayedRow
   end
 end

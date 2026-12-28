@@ -29,5 +29,6 @@ module DopeSheet
 
       private def filed(cue) = cue.name.then { |name| { name => row_of(name).add(cue) } }
     end
+    private_constant :CueList
   end
 end

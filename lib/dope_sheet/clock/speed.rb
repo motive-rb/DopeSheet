@@ -29,5 +29,6 @@ module DopeSheet
 
       private def remembered(time) = @levels[time] ||= @tally.at(time)
     end
+    private_constant :Speed
   end
 end

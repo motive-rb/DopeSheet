@@ -14,5 +14,6 @@ module DopeSheet
 
       private def due(range) = scene.cues_in(start.before(range))
     end
+    private_constant :Delayed
   end
 end

@@ -10,7 +10,7 @@ module DopeSheet
       ROUNDING = 1e-15
       private_constant :ROUNDING
 
-      def self.at(part, time) = new(time:, number: Clock::Point.of(part, time).number, still: false)
+      def self.at(part, time) = new(time:, number: Point.of(part, time).number, still: false)
 
       def resting = with(still: true)
 

@@ -16,6 +16,7 @@ module DopeSheet
 
     def cues_in(range) = heard.cues_in(range)
 
-    def heard = Sheet::Voice.of(part).on(clock)
+    def heard = Voice.of(part).on(clock)
   end
+  private_constant :Clocked
 end

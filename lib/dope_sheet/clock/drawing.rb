@@ -26,5 +26,6 @@ module DopeSheet
 
       private def quarter = arc.bend / 4
     end
+    private_constant :Drawing
   end
 end

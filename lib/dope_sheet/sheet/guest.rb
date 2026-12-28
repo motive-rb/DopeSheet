@@ -25,5 +25,6 @@ module DopeSheet
 
       def rows(name) = known.rows(name)
     end
+    private_constant :Guest
   end
 end

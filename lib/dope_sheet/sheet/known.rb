@@ -11,5 +11,6 @@ module DopeSheet
 
       private def known = @known[:cues] ||= CueList.gather(cues)
     end
+    private_constant :Known
   end
 end

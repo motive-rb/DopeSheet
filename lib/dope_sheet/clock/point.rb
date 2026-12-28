@@ -29,4 +29,12 @@ module DopeSheet
       private def side(number) = (number > self.number) ? 1 : -1
     end
   end
+
+  # Finding crossings looks at a part as a clock does.
+  Point = Clock::Point
+  private_constant :Point
+
+  class Clock
+    private_constant :Point
+  end
 end

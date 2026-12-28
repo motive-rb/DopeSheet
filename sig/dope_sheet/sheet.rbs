@@ -11,14 +11,10 @@ module DopeSheet
   class Sheet < Data
     include Part
 
-    include Recall
-
-    include Remembering
-
     # A sheet with `parts`, `cues`, in any order, and `beat`: none unless given.
     def self.new: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue], ?beat: Beat?) -> instance
 
-    def initialize: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue] | voice, ?beat: Beat?) -> void
+    def initialize: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue], ?beat: Beat?) -> void
 
     # The parts, by name, each by the sheet's time, as `[]` answers it.
     attr_reader parts: Hash[Symbol, _Part]
@@ -157,6 +153,6 @@ module DopeSheet
     # cues with `cues_in` and a range with two ends. Anything else raises
     # ArgumentError. The clock can miss a cue that such a part, or a curve of yours,
     # passes and comes back over between two looks, as Clock#elapsed says.
-    def on: (Clock | Start clock) -> Sheet
+    def on: (Clock clock) -> Sheet
   end
 end

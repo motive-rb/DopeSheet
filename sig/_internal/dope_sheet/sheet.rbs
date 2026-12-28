@@ -3,6 +3,10 @@
 
 module DopeSheet
   class Sheet
+    def initialize: (?parts: Hash[Symbol, _Part], ?cues: Array[Cue] | voice, ?beat: Beat?) -> void | ...
+
+    def on: (Clock | Start clock) -> Sheet | ...
+
     # Everything the sheet has been given to cue.
     attr_reader cue_list: voice
 
@@ -13,5 +17,9 @@ module DopeSheet
     def rows: (Symbol name) -> Array[_Row]
 
     private def clocked: (Clock | Start clock) -> Hash[Symbol, _Part]
+
+    include Recall
+
+    include Remembering
   end
 end

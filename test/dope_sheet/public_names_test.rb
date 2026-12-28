@@ -10,5 +10,9 @@ class PublicNamesTest < Minitest::Test
 
   def test_how_crossings_are_found_is_private = assert_empty DopeSheet::Crossing.constants
 
+  def test_how_a_clock_works_is_private = assert_empty DopeSheet::Clock.constants
+
+  def test_how_a_sheet_works_is_private = assert_empty DopeSheet::Sheet.constants
+
   private def constants(*owners) = owners.map { it.constants.sort }
 end

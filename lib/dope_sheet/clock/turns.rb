@@ -12,5 +12,6 @@ module DopeSheet
 
       private def way_at(time) = arc.way_at(time)
     end
+    private_constant :Turns
   end
 end

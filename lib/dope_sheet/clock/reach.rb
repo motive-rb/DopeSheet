@@ -14,5 +14,6 @@ module DopeSheet
 
       private def past(number, moment) = way * (moment - number)
     end
+    private_constant :Reach
   end
 end

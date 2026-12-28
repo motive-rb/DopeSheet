@@ -24,5 +24,6 @@ module DopeSheet
 
       private def steepness = near.to(middle) + bend
     end
+    private_constant :Pace
   end
 end

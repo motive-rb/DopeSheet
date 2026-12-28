@@ -17,5 +17,6 @@ module DopeSheet
 
       def anchor(window) = Point.of(self, window.halfway)
     end
+    private_constant :Hand
   end
 end

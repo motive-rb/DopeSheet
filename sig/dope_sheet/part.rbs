@@ -24,7 +24,18 @@ module DopeSheet
     # The result answers `at`, `on`, and `cues_in`, and nothing else that the part did.
     # To put one channel of a track on a clock, take the channel first:
     # `camera[:zoom].on(ramp)`.
-    def on: (Clock | Sheet::Start clock) -> _Part
+    #
+    # A part of yours that doesn't include this module goes on a clock from a sheet that
+    # it's on:
+    #
+    #     class Lamp
+    #       def at(time) = time < 1.0 ? :dark : :lit
+    #     end
+    #
+    #     lamp = DopeSheet::Sheet.new.put(:lamp, Lamp.new).on(half)[:lamp]
+    #     lamp.at(1.0)                # => :dark
+    #     lamp.at(2.0)                # => :lit
+    def on: (Clock clock) -> Part
 
     # The part's cues that fall in `range`: none, unless its class says otherwise, as
     # Sheet does. When something of yours both moves and sounds, define `cues_in` in

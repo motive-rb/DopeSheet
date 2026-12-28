@@ -12,5 +12,6 @@ module DopeSheet
 
       def cues(list, _range) = list.cues_in(number..number).map { it.replayed(time, way) }
     end
+    private_constant :Landing
   end
 end

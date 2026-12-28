@@ -23,5 +23,6 @@ module DopeSheet
       # is at one of them.
       private def leeway = [JUMP, rise.abs / 4].max
     end
+    private_constant :Stretch
   end
 end

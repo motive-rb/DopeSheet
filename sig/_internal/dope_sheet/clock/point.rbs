@@ -3,8 +3,49 @@
 
 module DopeSheet
   class Clock
-    class Point
+    # A part's number at one time.
+    class Point < Data
+      # The number of `part` at `time`. Raises TypeError when it answers anything but
+      # a number.
+      def self.of: (_Part part, Float time) -> Point
+
+      # The time halfway between two `points`.
+      def self.halfway: (Array[Point] points) -> Float
+
+      # How far the number goes in all, from each of `points` to the next.
+      def self.travel: (Array[Point] points) -> Float
+
+      # The number `number` at `time`.
+      def self.new: (time: Float, number: Float) -> instance
+
+      def initialize: (time: Float, number: Float) -> void
+
+      # When the part had the number.
+      attr_reader time: Float
+
+      # The part's number.
+      attr_reader number: Float
+
+      # Whether the number is `number`, but for rounding.
+      def at?: (Float number) -> bool
+
+      # Which way it is from the number to `number`: 1 when that's greater, -1 when it's
+      # less, and 0 when it's the same, but for rounding.
+      def way_to: (Float number) -> Integer
+
+      # How far it is from the number to that of `other`: less than 0 when that's lower.
+      def to: (Point other) -> Float
+
+      # How far the number is from that of `other`.
+      def rise: (Point other) -> Float
+
+      private def side: (Float number) -> Integer
+
+      private def self.number?: (untyped answer) -> true
+
       HAIR: Float
     end
   end
+
+  class Point = Clock::Point
 end

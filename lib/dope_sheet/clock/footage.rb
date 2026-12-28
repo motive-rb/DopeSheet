@@ -24,5 +24,6 @@ module DopeSheet
 
       private def points = runs.flat_map { [it.first, it.last] }
     end
+    private_constant :Footage
   end
 end

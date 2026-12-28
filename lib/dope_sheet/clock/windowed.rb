@@ -10,5 +10,6 @@ module DopeSheet
 
       def windows(film) = over(film).map { window(it) }
     end
+    private_constant :Windowed
   end
 end

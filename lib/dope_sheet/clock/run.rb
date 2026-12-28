@@ -22,5 +22,6 @@ module DopeSheet
 
       def span = Range.new(first.time, last.time)
     end
+    private_constant :Run
   end
 end

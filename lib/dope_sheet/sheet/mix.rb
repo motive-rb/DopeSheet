@@ -18,5 +18,6 @@ module DopeSheet
 
       private def voices = [*scenes, own]
     end
+    private_constant :Mix
   end
 end

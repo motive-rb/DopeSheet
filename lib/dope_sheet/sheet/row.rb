@@ -27,4 +27,12 @@ module DopeSheet
       private def nearly(time) = cues.first(Row.fallen(cues, Moment.around(..time).end))
     end
   end
+
+  # Recall gathers cues as a sheet does.
+  Row = Sheet::Row
+  private_constant :Row
+
+  class Sheet
+    private_constant :Row
+  end
 end

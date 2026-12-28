@@ -12,5 +12,6 @@ module DopeSheet
 
       def shared(from, to) = nearest(to) - nearest(from)
     end
+    private_constant :Window
   end
 end

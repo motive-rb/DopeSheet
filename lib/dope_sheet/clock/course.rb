@@ -30,5 +30,6 @@ module DopeSheet
 
       private def runs(stretch) = Reading.from(@told.anchor(stretch.window), stretch).runs
     end
+    private_constant :Course
   end
 end

@@ -20,4 +20,12 @@ module DopeSheet
       def on(clock) = clock.play(self)
     end
   end
+
+  # A part on a clock gives its cues as a sheet gives those of a part.
+  Voice = Sheet::Voice
+  private_constant :Voice
+
+  class Sheet
+    private_constant :Voice
+  end
 end

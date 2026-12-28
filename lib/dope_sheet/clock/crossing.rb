@@ -18,5 +18,6 @@ module DopeSheet
 
       private def past?(here) = [0, way].include?(here <=> number)
     end
+    private_constant :Crossing
   end
 end

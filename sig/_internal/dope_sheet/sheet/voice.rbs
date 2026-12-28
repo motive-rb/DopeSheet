@@ -33,4 +33,6 @@ module DopeSheet
       def on: (Clock | Start clock) -> voice
     end
   end
+
+  module Voice = Sheet::Voice
 end

@@ -39,4 +39,12 @@ module DopeSheet
       private def last = times.size - 1
     end
   end
+
+  # Finding crossings looks at a part as a clock does.
+  Corners = Clock::Corners
+  private_constant :Corners
+
+  class Clock
+    private_constant :Corners
+  end
 end
