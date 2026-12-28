@@ -34,9 +34,5 @@ module DopeSheet
     # before #finish, as a share of its fade. A cut comes, and a fade is over,
     # from a microsecond before its time.
     def at: (Float time) -> Float
-
-    # When the fade can turn a corner, for a Clock: when it starts to rise or fall,
-    # and when it stops.
-    def corners: (?Range[Float]? _film) -> Array[Float]
   end
 end

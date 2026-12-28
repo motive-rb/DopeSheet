@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Tween
+    # When the number can turn a corner, for a Clock: when the tween starts, is
+    # halfway, and ends.
+    def corners: (?Range[Float]? _film) -> Array[Float]
+
+    private def eased: (Float time) -> Float
+
+    private def gone: (Float time) -> Float
+
+    private def travel: (Float share) -> Float
+  end
+end

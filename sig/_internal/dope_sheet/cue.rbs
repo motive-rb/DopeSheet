@@ -4,5 +4,12 @@
 module DopeSheet
   class Cue
     OTHER: Hash[Symbol, Symbol]
+
+    # The same cue, `seconds` later.
+    def later: (Float seconds) -> Cue
+
+    # The cue as a clock gives it, at `time` in the film. When time goes `way` -1, it
+    # runs in the other direction.
+    def replayed: (Float time, Integer way) -> Cue
   end
 end

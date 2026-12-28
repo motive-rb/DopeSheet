@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    class Key
+      # The keys of `rig`, in order of time.
+      def self.all: (Rig rig) -> Array[Key]
+    end
+  end
+end

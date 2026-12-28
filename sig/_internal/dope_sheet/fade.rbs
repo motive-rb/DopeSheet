@@ -44,5 +44,9 @@ module DopeSheet
 
       private def share: (Float time) -> Float
     end
+
+    # When the fade can turn a corner, for a Clock: when it starts to rise or fall,
+    # and when it stops.
+    def corners: (?Range[Float]? _film) -> Array[Float]
   end
 end

@@ -20,18 +20,6 @@ module DopeSheet
     # `overshoot` is. 1.70158, Penner's, overshoots by 10%.
     def self.out_back: (?Float overshoot) -> ^(Float) -> Float
 
-    private def self.back: (Float behind, Float overshoot) -> Float
-
-    private def self.cubed: (Float behind, Float factor) -> Float
-
-    private def self.out_elastic: (Float progress) -> Float
-
-    private def self.decay: (Float progress) -> Float
-
-    private def self.spring: (Float progress) -> Float
-
-    private def self.wave: (Float progress) -> Float
-
     # The curve `curve`: the one CURVES names, or `curve` itself when it is
     # one already. Raises KeyError for a name CURVES doesn't have.
     def self.[]: (curve curve) -> ^(Float) -> Float

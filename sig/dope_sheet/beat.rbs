@@ -73,9 +73,6 @@ module DopeSheet
     # Raises ArgumentError when the beat wasn't told how many beats are in a bar.
     def position: (Float time) -> Position
 
-    # The same beat, counted from `seconds` later.
-    def later: (Float seconds) -> Beat
-
     # The beat nearest `time`; of two as near, the later.
     def nearest: (Float time) -> Float
 

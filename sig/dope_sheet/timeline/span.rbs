@@ -19,13 +19,6 @@ module DopeSheet
       # How many seconds of the span have gone by `time`, to the microsecond: 0
       # until it starts, and more than #length once it's over.
       def since: (Float time) -> Float
-
-      # Spans of `lengths`, by name, laid end to end from `from`.
-      def self.laid: (Hash[untyped, Float] lengths, Float from) -> Hash[untyped, Span]
-
-      # When the last of `spans` ends: its start plus its length, or 0
-      # without spans.
-      def self.past: (Hash[untyped, Span] spans) -> Float
     end
 
     # A line's hold given in seconds, rather than as a share.

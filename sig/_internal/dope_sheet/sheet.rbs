@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Sheet
+    # Everything the sheet has been given to cue.
+    attr_reader cue_list: voice
+
+    # What gives the cues of the sheet and of its parts, for another Sheet.
+    attr_reader heard: voice
+
+    # The rows of cues named `name` on the sheet and its parts, for Recall.
+    def rows: (Symbol name) -> Array[_Row]
+
+    private def clocked: (Clock | Start clock) -> Hash[Symbol, _Part]
+  end
+end

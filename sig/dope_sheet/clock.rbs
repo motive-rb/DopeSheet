@@ -40,10 +40,6 @@ module DopeSheet
   class Clock < Data
     include Remembering
 
-    @told: Speed | Hand
-
-    @course: Course
-
     # A clock that `speed` tells how fast time runs, or that `time` tells what time
     # it is. A clock that's told its speed is at 0 in the scene when the film is at
     # 0, and it runs before that too. With a number for `speed`, it always runs that
@@ -93,16 +89,5 @@ module DopeSheet
     # shorter than a 32nd of the move, or than a 64th of a second. Each jump that a part
     # of yours makes can also put the answer off by what goes by in a microsecond.
     def elapsed: (Float from, Float to) -> Float
-
-    # How the clock gets to a scene's cues while the film goes through `range`, for a
-    # Sheet.
-    def passes: (Range[Float?] range) -> Array[Landing | Pass]
-
-    # What gives the cues of `scene` as the clock runs it, for a Sheet.
-    def play: (Sheet::voice scene) -> Sheet::Rerun
-
-    # The beat of a scene that the clock runs, for a Sheet: `nil`, since a Beat always
-    # takes the same time.
-    def beat: (Beat? _beat) -> nil
   end
 end

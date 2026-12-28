@@ -23,15 +23,6 @@ module DopeSheet
     # an Ease curve, which is `:linear` unless given.
     def self.steady: (Float setting, ?ease: Ease::curve) -> Dial
 
-    # A dial whose number is that of `channel`, and whose turns move along `ease`.
-    # For a dial that isn't part of a track, use `steady`.
-    def self.new: (channel: Track::Channel, ease: Ease::curve) -> instance
-
-    def initialize: (channel: Track::Channel, ease: Ease::curve) -> void
-
-    # The number and the turns it has been given.
-    attr_reader channel: Track::Channel
-
     # The curve that a turn moves along.
     attr_reader ease: Ease::curve
 
@@ -57,9 +48,5 @@ module DopeSheet
 
     # Where the dial is before its first turn.
     def setting: () -> Float
-
-    # When the dial can turn a corner, for a Clock: when each turn starts, is halfway,
-    # and ends. When `film` is given, those far from it are missing.
-    def corners: (?Range[Float] film) -> Array[Float]
   end
 end

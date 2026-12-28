@@ -25,12 +25,5 @@ module DopeSheet
     # a Clock was running the scene backward, so that its sound can be played
     # backward too.
     attr_reader direction: Symbol
-
-    # The same cue, `seconds` later.
-    def later: (Float seconds) -> Cue
-
-    # The cue as a clock gives it, at `time` in the film. When time goes `way` -1, it
-    # runs in the other direction.
-    def replayed: (Float time, Integer way) -> Cue
   end
 end

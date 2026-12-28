@@ -10,9 +10,6 @@ module DopeSheet
 
       def initialize: (time: Float, values: values) -> void
 
-      # The keys of `rig`, in order of time.
-      def self.all: (Rig rig) -> Array[Key]
-
       # When the key is.
       attr_reader time: Float
 

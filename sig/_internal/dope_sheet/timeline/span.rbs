@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Timeline
+    class Span
+      # Spans of `lengths`, by name, laid end to end from `from`.
+      def self.laid: (Hash[untyped, Float] lengths, Float from) -> Hash[untyped, Span]
+
+      # When the last of `spans` ends: its start plus its length, or 0
+      # without spans.
+      def self.past: (Hash[untyped, Span] spans) -> Float
+    end
+  end
+end

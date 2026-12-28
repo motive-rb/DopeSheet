@@ -32,15 +32,6 @@ module DopeSheet
     # stop, as `on` says.
     def cues: () -> Array[Cue]
 
-    # Everything the sheet has been given to cue.
-    attr_reader cue_list: voice
-
-    # What gives the cues of the sheet and of its parts, for another Sheet.
-    attr_reader heard: voice
-
-    # The rows of cues named `name` on the sheet and its parts, for Recall.
-    def rows: (Symbol name) -> Array[_Row]
-
     # The sheet's beat, or `nil`. A sheet on a Clock has none.
     attr_reader beat: Beat?
 
@@ -167,7 +158,5 @@ module DopeSheet
     # ArgumentError. The clock can miss a cue that such a part, or a curve of yours,
     # passes and comes back over between two looks, as Clock#elapsed says.
     def on: (Clock | Start clock) -> Sheet
-
-    private def clocked: (Clock | Start clock) -> Hash[Symbol, _Part]
   end
 end

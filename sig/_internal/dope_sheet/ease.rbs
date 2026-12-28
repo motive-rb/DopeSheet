@@ -6,5 +6,17 @@ module DopeSheet
     # A third of a turn, in radians: how far the wave of `:out_elastic`
     # turns in each tenth of the motion.
     THIRD_OF_A_TURN: Float
+
+    private def self.back: (Float behind, Float overshoot) -> Float
+
+    private def self.cubed: (Float behind, Float factor) -> Float
+
+    private def self.out_elastic: (Float progress) -> Float
+
+    private def self.decay: (Float progress) -> Float
+
+    private def self.spring: (Float progress) -> Float
+
+    private def self.wave: (Float progress) -> Float
   end
 end

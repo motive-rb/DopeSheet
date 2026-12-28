@@ -19,22 +19,9 @@ module DopeSheet
     # Where the typist's rhythm starts.
     attr_reader seed: Integer
 
-    # How long a key whose random number is `seed` takes, as a share of the
-    # average: 0.6 to 1.4.
-    def self.stretch: (Integer seed) -> Float
-
-    # The time `at`, then each time `gaps` later than the one before.
-    def self.running: (Float at, Array[Float] gaps) -> Array[Float]
-
     # When each key of `string` falls as the typist types it from the time
     # `at`, at which the first key falls.
     def type: (String string, at: Float) -> Typing
-
-    private def keys: (Float at, Integer count) -> Array[Float]
-
-    private def gaps: (Integer count) -> Array[Float]
-
-    private def seeds: () -> Enumerator[Integer, bot]
   end
 
   # A string, and when each of its characters is typed: its #times.

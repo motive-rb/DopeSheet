@@ -42,7 +42,7 @@ module DopeSheet
     # number to number.
     def self.new: (?steps: Array[Symbol]) -> instance
 
-    def initialize: (?steps: Array[Symbol], ?rig: Rig) -> void
+    def initialize: (?steps: Array[Symbol]) -> void
 
     # The channels that hold a value until it changes. The value can be anything,
     # such as a Symbol, a String, or an object of yours. It changes when a key
@@ -65,9 +65,6 @@ module DopeSheet
     # The channel holds the object that you give it, and not a copy. If you change
     # that object, it has changed at every time.
     attr_reader steps: Array[Symbol]
-
-    # Everything the track has been given to do.
-    attr_reader rig: Rig
 
     # The track with a key at `time`, when each channel in `changes` arrives at
     # the number given for it there. The channel leaves when the track last
@@ -219,9 +216,5 @@ module DopeSheet
     # The time by which every move has arrived and every hold is over, or 0
     # without keys. A channel in `steps` has arrived as soon as it changes.
     def finish: () -> Float
-
-    private def add: (Float time, Hash[Symbol, Trip] trips) -> Track
-
-    private def moves: (Hash[Symbol, untyped] changes) -> Hash[Symbol, Move]
   end
 end

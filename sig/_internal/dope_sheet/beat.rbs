@@ -8,5 +8,8 @@ module DopeSheet
     private def counts: (Range[Float] range) -> Range[Integer]
 
     private def last_by: (Float time) -> Integer
+
+    # The same beat, counted from `seconds` later.
+    def later: (Float seconds) -> Beat
   end
 end

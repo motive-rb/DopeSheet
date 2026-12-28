@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Dial
+    # A dial whose number is that of `channel`, and whose turns move along `ease`.
+    # For a dial that isn't part of a track, use `steady`.
+    def self.new: (channel: Track::Channel, ease: Ease::curve) -> instance
+
+    def initialize: (channel: Track::Channel, ease: Ease::curve) -> void
+
+    # The number and the turns it has been given.
+    attr_reader channel: Track::Channel
+
+    # When the dial can turn a corner, for a Clock: when each turn starts, is halfway,
+    # and ends. When `film` is given, those far from it are missing.
+    def corners: (?Range[Float] film) -> Array[Float]
+  end
+end

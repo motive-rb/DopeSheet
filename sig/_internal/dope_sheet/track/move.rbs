@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    class Move
+      # The move that `change` asks for, along `ease` when it's a number or
+      # doesn't have a curve. Raises KeyError for a curve that Ease doesn't have.
+      def self.along: (Ease::curve ease, change change) -> Move
+
+      private def self.like: (Move move, Ease::curve ease) -> Move
+
+      private def self.known: (Ease::curve ease) -> Ease::curve
+
+      # What this was given that isn't a number, and has to be one.
+      def others: () -> Array[untyped]
+
+      # The trip that a channel makes when it moves this way at `timing`.
+      def trip: (Timing timing) -> Trip
+
+      # The trip that a channel makes when it moves this way to a key, leaving and
+      # arriving at `timing`.
+      def arrival: (Timing timing) -> Arrival
+
+      # Where a channel that left from `value` is once `progress` of the time
+      # has gone, from 0 to 1: exactly at `to` once all of it has.
+      def call: (Float value, Float progress) -> Float
+
+      # How much a change in where the channel left from still counts, once
+      # `progress` of the time has gone: in full at 0, and not at all at 1.
+      def kept: (Float progress) -> Float
+
+      # This move with `share` times its number and its bend.
+      def scaled: (Float share) -> Move
+
+      private def between: (Float value, Float eased) -> Float
+    end
+  end
+end

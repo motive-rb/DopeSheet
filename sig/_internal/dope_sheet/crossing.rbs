@@ -6,5 +6,13 @@ module DopeSheet
     HAIR: Float
 
     SHARE: Float
+
+    # The crossings of `marks` by `part` in `range`, for Part#crossings.
+    def self.all: (_Part part, _Marks marks, Range[Float?] range) -> Array[Crossing]
+
+    private def self.around: (_Part part, _Marks marks, Range[Float?] range) -> Array[Crossing]
+
+    # How far from `number` another can be and differ only by rounding.
+    def self.leeway: (Float number) -> Float
   end
 end

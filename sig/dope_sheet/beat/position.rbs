@@ -7,13 +7,6 @@ module DopeSheet
     # bar, count from 1. The bar before the first is bar 0, and the one before that is -1,
     # so an upbeat has a place.
     class Position < Data
-      # `count` without the last few digits, which come from rounding, for a Meter.
-      def self.rounded: (Float count) -> Float
-
-      # The position that comes `bars` whole bars and `beats` beats after bar 1 starts, for
-      # a Meter.
-      def self.after: (Integer bars, Float beats) -> Position
-
       # The beat numbered `beat` of the bar numbered `bar`.
       def self.new: (bar: Integer, beat: Float) -> instance
 

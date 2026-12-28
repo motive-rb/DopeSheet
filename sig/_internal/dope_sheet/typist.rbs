@@ -6,5 +6,18 @@ module DopeSheet
     MODULUS: Integer
 
     MULTIPLIER: Integer
+
+    # How long a key whose random number is `seed` takes, as a share of the
+    # average: 0.6 to 1.4.
+    def self.stretch: (Integer seed) -> Float
+
+    # The time `at`, then each time `gaps` later than the one before.
+    def self.running: (Float at, Array[Float] gaps) -> Array[Float]
+
+    private def keys: (Float at, Integer count) -> Array[Float]
+
+    private def gaps: (Integer count) -> Array[Float]
+
+    private def seeds: () -> Enumerator[Integer, bot]
   end
 end
