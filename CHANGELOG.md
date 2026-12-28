@@ -9,8 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- **Breaking:** The classes that `DopeSheet::Beat`, `DopeSheet::Fade`, and `DopeSheet::Timeline` work with inside are private: `Beat::Counting`, `Beat::Meter`, `Beat::Unmetered`, `Fade::In`, `Fade::Out`, and `Timeline::Shares`. `Beat::Position`, `Timeline::Span`, and `Timeline::Seconds` stay.
 - **Breaking:** The signatures and the reference no longer have the methods that are there only for other parts of DopeSheet, such as `Dial.new`, a track's `rig`, a sheet's `rows`, and `corners`. A type checker rejects a call to one. Make a dial with `Dial.steady`.
+
+## [0.9.0] - 2026-12-28
+
+### Removed
+
+- **Breaking:** The classes that `DopeSheet::Beat`, `DopeSheet::Fade`, and `DopeSheet::Timeline` work with inside are private: `Beat::Counting`, `Beat::Meter`, `Beat::Unmetered`, `Fade::In`, `Fade::Out`, and `Timeline::Shares`. `Beat::Position`, `Timeline::Span`, and `Timeline::Seconds` stay.
 
 ## [0.8.5] - 2026-12-28
 
@@ -232,7 +237,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.8.5...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.9.0
 [0.8.5]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.5
 [0.8.4]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.4
 [0.8.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.3
