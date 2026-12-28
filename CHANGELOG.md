@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.4] - 2026-12-28
+
 ### Added
 
 - `DopeSheet::Clock.new` takes a number as its `speed:`, for a scene that runs at one speed from start to finish, such as `DopeSheet::Clock.new(speed: 0.5)` for half speed.
@@ -185,7 +187,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.7.3...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.7.4...HEAD
+[0.7.4]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.4
 [0.7.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.3
 [0.7.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.2
 [0.7.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.7.1
