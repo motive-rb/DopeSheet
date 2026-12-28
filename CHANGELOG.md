@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-28
+
 ### Changed
 
 - **Breaking:** A key at the time when a move ends, or when another channel arrives, no longer makes its channels jump there. They're on their way from when the track last arrived before that. If you want the jump, put a hold there first: `track.hold(3.0).key(3.0, sway: 9.0)`.
@@ -274,7 +276,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.16.0
 [0.15.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.15.0
 [0.14.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.14.0
 [0.13.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.13.0
