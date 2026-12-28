@@ -38,47 +38,5 @@ module DopeSheet
     # When the fade can turn a corner, for a Clock: when it starts to rise or fall,
     # and when it stops.
     def corners: (?Range[Float]? _film) -> Array[Float]
-
-    private def rise: () -> In
-
-    private def fall: () -> Out
-
-    # How far a fade in that starts at #start has gone.
-    class In < Data
-      # A fade in from `start` over `length` seconds.
-      def self.new: (Float start, Float length) -> instance
-
-      def initialize: (Float start, Float length) -> void
-
-      # When the fade starts.
-      attr_reader start: Float
-
-      # How long the fade takes; 0 for a cut.
-      attr_reader length: Float
-
-      # How far the fade has gone at `time`, from 0 to 1.
-      def at: (Float time) -> Float
-
-      private def share: (Float time) -> Float
-    end
-
-    # How far a fade out that ends at #finish has still to go.
-    class Out < Data
-      # A fade out to `finish` over `length` seconds.
-      def self.new: (Float finish, Float length) -> instance
-
-      def initialize: (Float finish, Float length) -> void
-
-      # When the fade ends.
-      attr_reader finish: Float
-
-      # How long the fade takes; 0 for a cut.
-      attr_reader length: Float
-
-      # How far the fade has still to go at `time`, from 1 to 0.
-      def at: (Float time) -> Float
-
-      private def share: (Float time) -> Float
-    end
   end
 end

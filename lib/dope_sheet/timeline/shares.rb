@@ -16,5 +16,6 @@ module DopeSheet
 
       private def shared = holds.values.grep_v(Seconds).sum
     end
+    private_constant :Shares
   end
 end

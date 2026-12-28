@@ -84,11 +84,5 @@ module DopeSheet
     # `from..to` keeps it. A beat within a microsecond of `from` or `to`
     # falls at that time, so ranges that meet give each beat once.
     def within: (Range[Float] range) -> Array[Float]
-
-    private def meter: () -> (Meter | Unmetered)
-
-    private def counts: (Range[Float] range) -> Range[Integer]
-
-    private def last_by: (Float time) -> Integer
   end
 end

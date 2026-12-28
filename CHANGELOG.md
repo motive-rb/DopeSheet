@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking:** The classes that `DopeSheet::Beat`, `DopeSheet::Fade`, and `DopeSheet::Timeline` work with inside are private: `Beat::Counting`, `Beat::Meter`, `Beat::Unmetered`, `Fade::In`, `Fade::Out`, and `Timeline::Shares`. `Beat::Position`, `Timeline::Span`, and `Timeline::Seconds` stay.
+
 ## [0.8.5] - 2026-12-28
 
 ### Added

@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Beat
+    private def meter: () -> (Meter | Unmetered)
+
+    private def counts: (Range[Float] range) -> Range[Integer]
+
+    private def last_by: (Float time) -> Integer
+  end
+end

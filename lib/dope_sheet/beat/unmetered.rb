@@ -12,5 +12,6 @@ module DopeSheet
 
       private def refuse = raise(ArgumentError, "this beat wasn't told how many beats are in a bar, so give Beat.new a bar:, such as bar: 4")
     end
+    private_constant :Unmetered
   end
 end

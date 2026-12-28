@@ -18,6 +18,7 @@ module DopeSheet
 
       private def share(time) = [1.0, (finish - time).fdiv(length)].min
     end
+    private_constant :In, :Out
 
     def initialize(start:, finish: Float::INFINITY, fade_in: 0.0, fade_out: 0.0) = super
 

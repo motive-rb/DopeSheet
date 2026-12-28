@@ -26,5 +26,6 @@ module DopeSheet
 
       private def place(count) = Position.after(count.div(beats), count % beats)
     end
+    private_constant :Meter
   end
 end

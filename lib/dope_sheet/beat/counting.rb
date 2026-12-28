@@ -16,5 +16,6 @@ module DopeSheet
 
       private def now?(moment) = (moment - time).abs <= Moment::GRAIN
     end
+    private_constant :Counting
   end
 end
