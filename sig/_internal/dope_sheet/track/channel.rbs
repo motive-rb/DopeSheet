@@ -57,4 +57,6 @@ module DopeSheet
       def stopped: (Float time) -> Channel
     end
   end
+
+  class Channel = Track::Channel
 end

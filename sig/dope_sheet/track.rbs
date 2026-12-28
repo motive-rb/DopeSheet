@@ -201,7 +201,7 @@ module DopeSheet
     # add to the track later is in the new track's channel, and not in this one.
     #
     # Raises KeyError for a channel that the first key didn't set.
-    def []: (Symbol name) -> Channel
+    def []: (Symbol name) -> Part
 
     # What each channel has once every move has arrived, or `nil` without keys.
     def last: () -> values?

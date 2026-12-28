@@ -12,5 +12,6 @@ module DopeSheet
 
       def going(_time) = Nudges::NONE
     end
+    private_constant :Rest
   end
 end

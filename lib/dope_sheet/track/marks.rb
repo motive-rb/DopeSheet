@@ -22,5 +22,6 @@ module DopeSheet
 
       private def count(time) = timings.bsearch_index { Moment.to_come?(it.finish, time) } || timings.size
     end
+    private_constant :Marks
   end
 end

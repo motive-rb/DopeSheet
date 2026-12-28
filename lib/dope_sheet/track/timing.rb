@@ -23,4 +23,12 @@ module DopeSheet
       private def share(time) = (time - start).fdiv(finish - start)
     end
   end
+
+  # A dial's turns are timed as a track's moves are.
+  Timing = Track::Timing
+  private_constant :Timing
+
+  class Track
+    private_constant :Timing
+  end
 end

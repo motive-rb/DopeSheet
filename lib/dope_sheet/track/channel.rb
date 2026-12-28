@@ -31,4 +31,12 @@ module DopeSheet
       def stopped(time) = with(plan: plan.cut(Hold.from(time, at(time))))
     end
   end
+
+  # A dial is a channel of a track on its own.
+  Channel = Track::Channel
+  private_constant :Channel
+
+  class Track
+    private_constant :Channel
+  end
 end

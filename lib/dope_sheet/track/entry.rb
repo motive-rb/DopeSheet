@@ -18,5 +18,6 @@ module DopeSheet
 
       def followed_by(change) = Entry.new(change:, leg: change.after(leg))
     end
+    private_constant :Entry
   end
 end

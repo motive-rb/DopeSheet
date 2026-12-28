@@ -14,5 +14,7 @@ class PublicNamesTest < Minitest::Test
 
   def test_how_a_sheet_works_is_private = assert_empty DopeSheet::Sheet.constants
 
+  def test_how_a_track_works_is_private = assert_equal [:Key, :Move], DopeSheet::Track.constants.sort
+
   private def constants(*owners) = owners.map { it.constants.sort }
 end

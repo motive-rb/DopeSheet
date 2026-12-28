@@ -22,5 +22,6 @@ module DopeSheet
 
       private def every(&) = with(named: named.transform_values(&))
     end
+    private_constant :Channels
   end
 end

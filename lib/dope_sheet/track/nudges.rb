@@ -27,5 +27,6 @@ module DopeSheet
         over.empty? ? going : [Nudge.sum(over), *going]
       end
     end
+    private_constant :Nudges
   end
 end

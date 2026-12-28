@@ -36,5 +36,6 @@ module DopeSheet
 
       private def left = leg.finish - time
     end
+    private_constant :Handover
   end
 end

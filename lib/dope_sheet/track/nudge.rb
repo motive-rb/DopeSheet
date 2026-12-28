@@ -25,5 +25,6 @@ module DopeSheet
 
       def scaled(share) = with(move: move.scaled(share))
     end
+    private_constant :Nudge
   end
 end

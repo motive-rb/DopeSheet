@@ -44,4 +44,6 @@ module DopeSheet
       private def share: (Float time) -> Float
     end
   end
+
+  class Timing = Track::Timing
 end

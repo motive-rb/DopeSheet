@@ -12,5 +12,6 @@ module DopeSheet
 
       private def origin_after(leg) = Rest.new(leg.at(start))
     end
+    private_constant :Hold
   end
 end

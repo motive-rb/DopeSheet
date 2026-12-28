@@ -16,5 +16,6 @@ module DopeSheet
 
       private def refuse(name, other) = raise(TypeError, format("channel %p takes a number, not %p, since it isn't in steps: %p", name, other, steps))
     end
+    private_constant :Changes
   end
 end

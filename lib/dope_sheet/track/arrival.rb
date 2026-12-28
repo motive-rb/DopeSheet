@@ -18,5 +18,6 @@ module DopeSheet
 
       private def leaving(time) = with(timing: timing.with(start: time))
     end
+    private_constant :Arrival
   end
 end

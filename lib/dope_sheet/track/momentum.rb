@@ -18,5 +18,6 @@ module DopeSheet
 
       private def braking(time) = Timing.over(time, 2 * reach / speed)
     end
+    private_constant :Momentum
   end
 end

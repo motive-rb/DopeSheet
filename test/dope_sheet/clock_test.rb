@@ -237,7 +237,7 @@ class ClockTest < Minitest::Test
     refute_equal RAMP, RAMP.speed
   end
 
-  def test_says_what_it_is_told_by = assert_equal [Dial, nil, nil, Track::Channel], [RAMP.speed.class, RAMP.time, REPLAY.speed, REPLAY.time.class]
+  def test_says_what_it_is_told_by = assert_equal ["DopeSheet::Dial", nil, nil, "DopeSheet::Track::Channel"], [RAMP.speed.class.name, RAMP.time, REPLAY.speed, REPLAY.time.class.name]
 
   def test_a_clock_can_be_saved_and_loaded = assert_equal RAMP.at(6.0), Marshal.load(Marshal.dump(RAMP)).at(6.0)
 

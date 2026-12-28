@@ -7,9 +7,9 @@ module DopeSheet
   class Dial < Data.define(:channel, :ease)
     include Cornered
 
-    def self.steady(setting, ease: :linear) = new(channel: Track::Channel.steady(setting), ease:)
+    def self.steady(setting, ease: :linear) = new(channel: Channel.steady(setting), ease:)
 
-    def turn(to, at:, over:) = with(channel: channel.move(Track::Move.along(ease, to), Track::Timing.over(at, over)))
+    def turn(to, at:, over:) = with(channel: channel.move(Track::Move.along(ease, to), Timing.over(at, over)))
 
     def at(time) = channel.at(time)
 

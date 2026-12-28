@@ -38,5 +38,6 @@ module DopeSheet
 
       private def progress(time) = timing.progress(time)
     end
+    private_constant :Trip
   end
 end

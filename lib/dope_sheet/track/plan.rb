@@ -26,5 +26,6 @@ module DopeSheet
 
       private def count(&later) = entries.bsearch_index(&later) || entries.size
     end
+    private_constant :Plan
   end
 end

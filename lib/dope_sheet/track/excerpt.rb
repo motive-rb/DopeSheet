@@ -17,5 +17,6 @@ module DopeSheet
 
       private def ends = entries.drop(1).map(&:start)
     end
+    private_constant :Excerpt
   end
 end

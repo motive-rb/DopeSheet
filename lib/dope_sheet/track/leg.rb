@@ -26,5 +26,6 @@ module DopeSheet
 
       private def without(going) = with(nudges: nudges + going.scaled(-1.0))
     end
+    private_constant :Leg
   end
 end

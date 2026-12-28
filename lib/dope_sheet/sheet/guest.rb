@@ -9,7 +9,7 @@ module DopeSheet
       include Known
 
       # A clock has to run for every part that may have cues, so it doesn't for these.
-      SILENT = [Dial, Fade, Timeline, Track, Track::Channel, Tween].freeze
+      SILENT = [Dial, Fade, Timeline, Track, Channel, Tween].freeze
       private_constant :SILENT
 
       def self.of(part) = sounds?(part) ? new(part:) : CueList::NONE

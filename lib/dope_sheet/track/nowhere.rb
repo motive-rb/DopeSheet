@@ -14,5 +14,6 @@ module DopeSheet
 
       def add(_trips) = raise(ArgumentError, "a move can't start at #{time}, before the track's first key")
     end
+    private_constant :Nowhere
   end
 end

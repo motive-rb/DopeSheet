@@ -3,7 +3,42 @@
 
 module DopeSheet
   class Track
-    class Handover
+    # One trip taking over from another.
+    class Handover < Data
+      # The leg `leg` giving way at `time`, when its channel is at `here`.
+      def self.new: (leg: Leg, time: Float, here: Float) -> instance
+
+      def initialize: (leg: Leg, time: Float, here: Float) -> void
+
+      # The leg `leg` giving way at `time`.
+      def self.of: (Leg leg, Float time) -> Handover
+
+      # What gives way.
+      attr_reader leg: Leg
+
+      # When it gives way.
+      attr_reader time: Float
+
+      # The channel's number then.
+      attr_reader here: Float
+
+      # How the channel goes on from there, beneath the next trip.
+      def trip: () -> Trip
+
+      private def momentum: (Float speed) -> Momentum
+
+      private def speed: () -> Float
+
+      private def speeds: () -> Array[Float]
+
+      private def farthest: (Float speed) -> Float
+
+      private def distances: () -> Array[Float]
+
+      private def distance: (Float seconds) -> Float
+
+      private def left: () -> Float
+
       GRAINS: Array[Float]
 
       GLIMPSES: Array[Float]

@@ -24,5 +24,6 @@ module DopeSheet
 
       private def arriving(target) = (@eased ** 2) * target
     end
+    private_constant :Slide, :Bend
   end
 end

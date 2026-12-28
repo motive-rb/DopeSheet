@@ -28,5 +28,6 @@ module DopeSheet
 
       private def arrived(time) = [marks.latest(time), *channels.landed(time)].max
     end
+    private_constant :Rig
   end
 end

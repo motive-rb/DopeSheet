@@ -12,5 +12,6 @@ module DopeSheet
 
       def arrival(timing) = Hold.new(timing:, move: self)
     end
+    private_constant :Cut
   end
 end
