@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-28
+
 ### Removed
 
 - **Breaking:** The classes that find crossings, such as `Crossing::Search` and `Crossing::Mark`, are private. `Crossing` stays.
@@ -243,7 +245,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.11.0
 [0.10.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.10.0
 [0.9.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.9.0
 [0.8.5]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.5
