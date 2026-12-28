@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Beat
+    # How many beats are in a bar.
+    class Meter < Data
+      # The meter whose bars have `bar` beats, or Unmetered for `nil`. Raises ArgumentError
+      # for anything else that isn't an Integer, 1 or more.
+      def self.of: (Integer? bar) -> (Meter | Unmetered)
+
+      # Bars of `beats`.
+      def self.new: (beats: Integer) -> instance
+
+      def initialize: (beats: Integer) -> void
+
+      # How many beats a bar has.
+      attr_reader beats: Integer
+
+      # How many beats it is from bar 1 to the beat numbered `beat` of the bar numbered
+      # `bar`. Raises ArgumentError for a beat that a bar doesn't have.
+      def count: (Integer bar, Float beat) -> Float
+
+      # Where the time is that comes `count` beats after bar 1 starts.
+      def position: (Float count) -> Position
+
+      private def self.whole: (Integer bar) -> Meter
+
+      private def self.refuse: (untyped bar) -> bot
+
+      private def past: (Float beat) -> Float
+
+      private def within?: (Float beat) -> bool
+
+      private def place: (Float count) -> Position
+    end
+  end
+end

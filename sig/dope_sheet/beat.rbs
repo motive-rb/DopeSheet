@@ -8,18 +8,34 @@ module DopeSheet
   # says where beats fall and moves nothing onto one: an accent can come
   # before, on, or after a beat, so a caller that wants a time on the beat
   # asks for #nearest.
+  #
+  # Musicians count in bars as well as beats. Say how many beats are in a bar, and a beat
+  # counts them too:
+  #
+  #     beat = DopeSheet::Beat.new(length: 0.5, bar: 4)
+  #     beat.time(bar: 5, beat: 3)      # => 9.0
+  #     beat.position(9.0).to_s         # => "bar 5, beat 3"
+  #
+  # Bars, and the beats in a bar, count from 1. Beats that are counted from #origin, with
+  # no bar, as #at and #count do, start at 0.
   class Beat < Data
     # Beats every `length` seconds, which must be positive, counted from
-    # `origin`, which is 0 unless given.
-    def self.new: (length: Float, ?origin: Float) -> instance
+    # `origin`, which is 0 unless given. `bar` is how many beats are in a bar, the first
+    # of which starts at `origin`.
+    #
+    # Raises ArgumentError for a `bar` that isn't an Integer, 1 or more.
+    def self.new: (length: Float, ?origin: Float, ?bar: Integer?) -> instance
 
-    def initialize: (length: Float, ?origin: Float) -> void
+    def initialize: (length: Float, ?origin: Float, ?bar: Integer?) -> void
 
     # How long a beat is.
     attr_reader length: Float
 
     # When beat 0 falls.
     attr_reader origin: Float
+
+    # How many beats are in a bar, or `nil` when it wasn't told.
+    attr_reader bar: Integer?
 
     # When the beat `count` beats from #origin falls; a fraction falls
     # between beats, and a negative count before #origin.
@@ -35,6 +51,28 @@ module DopeSheet
     # A time within a microsecond of a beat is on that beat, so the count is whole there.
     def count: (Float time) -> Float
 
+    # When the beat numbered `beat` of the bar numbered `bar` falls, or when the bar starts
+    # unless `beat` is given. A fraction falls between beats:
+    #
+    #     beat = DopeSheet::Beat.new(length: 0.5, bar: 4)
+    #     beat.time(bar: 5)               # => 8.0
+    #     beat.time(bar: 5, beat: 3.5)    # => 9.25
+    #
+    # The bar before the first is bar 0, so an upbeat to bar 1 can be `bar: 0, beat: 4`.
+    #
+    # Raises ArgumentError for a beat that the bar doesn't have, such as 0, or 5 in a bar
+    # of 4, and when the beat wasn't told how many beats are in a bar.
+    def time: (bar: Integer, ?beat: Float) -> Float
+
+    # Which bar and which beat of it `time` is on, the way back from #time:
+    #
+    #     here = DopeSheet::Beat.new(length: 0.5, bar: 4).position(9.05)
+    #     here.bar                        # => 5
+    #     here.beat                       # => 3.1
+    #
+    # Raises ArgumentError when the beat wasn't told how many beats are in a bar.
+    def position: (Float time) -> Position
+
     # The same beat, counted from `seconds` later.
     def later: (Float seconds) -> Beat
 
@@ -47,12 +85,10 @@ module DopeSheet
     # falls at that time, so ranges that meet give each beat once.
     def within: (Range[Float] range) -> Array[Float]
 
+    private def meter: () -> (Meter | Unmetered)
+
     private def counts: (Range[Float] range) -> Range[Integer]
 
     private def last_by: (Float time) -> Integer
-
-    private def nearly: (Float time) -> Float
-
-    private def whole: (Integer count, Float time) -> Float?
   end
 end

@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Beat
+    # A time, as a beat counts it.
+    class Counting < Data
+      # `time`, counted in beats of `beat`.
+      def self.new: (beat: Beat, time: Float) -> instance
+
+      def initialize: (beat: Beat, time: Float) -> void
+
+      # The beat.
+      attr_reader beat: Beat
+
+      # The time.
+      attr_reader time: Float
+
+      # How many beats it is from the beat's origin, as Beat#count says.
+      def count: () -> Float
+
+      private def between: () -> Float
+
+      private def since_origin: () -> Float
+
+      private def whole: (Integer count) -> Float?
+
+      private def now?: (Float moment) -> bool
+    end
+  end
+end

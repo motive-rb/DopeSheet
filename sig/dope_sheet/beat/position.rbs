@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Beat
+    # Where a time is in a piece of music, as musicians count it. Bars, and the beats in a
+    # bar, count from 1. The bar before the first is bar 0, and the one before that is -1,
+    # so an upbeat has a place.
+    class Position < Data
+      DIGITS: Integer
+
+      # `count` without the last few digits, which come from rounding, for a Meter.
+      def self.rounded: (Float count) -> Float
+
+      # The position that comes `bars` whole bars and `beats` beats after bar 1 starts, for
+      # a Meter.
+      def self.after: (Integer bars, Float beats) -> Position
+
+      # The beat numbered `beat` of the bar numbered `bar`.
+      def self.new: (bar: Integer, beat: Float) -> instance
+
+      def initialize: (bar: Integer, beat: Float) -> void
+
+      # Which bar it is.
+      attr_reader bar: Integer
+
+      # Which beat of the bar it is, with a fraction between beats: 3.1 is a tenth of a beat
+      # after beat 3.
+      attr_reader beat: Float
+
+      # The position in words, such as "bar 5, beat 3" or "bar 5, beat 3.1".
+      def to_s: () -> String
+    end
+  end
+end

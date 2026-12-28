@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `DopeSheet::Beat` counts bars when you tell it how many beats are in one, as in `DopeSheet::Beat.new(length: 0.5, bar: 4)`. `beat.time(bar: 5, beat: 3)` says when that beat falls, and `beat.position(9.0)` says which bar and beat a time is on. Bars, and the beats in a bar, count from 1.
+
 ## [0.8.4] - 2026-12-28
 
 ### Added

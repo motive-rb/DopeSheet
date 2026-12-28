@@ -49,4 +49,37 @@ class BeatTest < Minitest::Test
     assert_equal [19.5, 21.5, 23.5], bars.within(19.5...25.0)
     assert_equal [23.5, 17.5], [bars.at(2), bars.nearest(17.0)]
   end
+
+  # Four beats of half a second to a bar, from 1 second on.
+  MARCH = Beat.new(length: 0.5, origin: 1.0, bar: 4)
+
+  def test_says_when_a_beat_of_a_bar_falls = assert_equal [1.0, 9.0, 10.0, 10.25], [MARCH.time(bar: 1), MARCH.time(bar: 5), MARCH.time(bar: 5, beat: 3), MARCH.time(bar: 5, beat: 3.5)]
+
+  def test_says_which_beat_of_which_bar_a_time_is_on
+    assert_equal [[1, 1.0], [5, 3.0], [5, 3.1], [5, 4.9]], places(1.0, 10.0, 10.05, 10.95)
+    assert_equal [[2, 1.0], [2, 1.0]], places(3.0, 2.9999995)
+  end
+
+  def test_an_upbeat_has_a_place_before_the_first_bar
+    assert_equal [[0, 4.0], [0, 1.0], [-1, 4.0]], places(0.5, -1.0, -1.5)
+    assert_equal 0.5, MARCH.time(bar: 0, beat: 4)
+  end
+
+  def test_a_position_reads_as_musicians_say_it = assert_equal ["bar 5, beat 3", "bar 5, beat 3.1"], [10.0, 10.05].map { MARCH.position(it).to_s }
+
+  def test_a_beat_that_the_bar_does_not_have_is_an_error = [5, 0, 0.9].each do |beat|
+    assert_equal "there's no beat #{beat} in a bar of 4", assert_raises(ArgumentError) { MARCH.time(bar: 2, beat:) }.message
+  end
+
+  def test_a_bar_is_a_whole_number_of_beats = [0, -4, 3.5, "4", false].each do |bar|
+    assert_equal "bar: is a whole number of beats, 1 or more, not #{bar.inspect}", assert_raises(ArgumentError) { Beat.new(length: 0.5, bar:) }.message
+  end
+
+  def test_bars_need_to_know_how_many_beats_are_in_one = [-> { HALF_SECOND.time(bar: 1) }, -> { HALF_SECOND.position(1.0) }].each do |ask|
+    assert_equal "this beat wasn't told how many beats are in a bar, so give Beat.new a bar:, such as bar: 4", assert_raises(ArgumentError, &ask).message
+  end
+
+  def test_a_beat_that_starts_later_keeps_its_bars = assert_equal 11.0, MARCH.later(2.0).time(bar: 5)
+
+  private def places(*times) = times.map { MARCH.position(it) }.map { [it.bar, it.beat] }
 end
