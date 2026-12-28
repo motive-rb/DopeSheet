@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # Five looks at a part, evenly apart, and more wherever those don't tell which way
+    # the number goes.
+    class Sweep < Data
+      # The sweep of five `looks`, between which `search` can look again.
+      def self.new: (search: Search, looks: Array[Look]) -> instance
+
+      def initialize: (search: Search, looks: Array[Look]) -> void
+
+      # What looks at the part.
+      attr_reader search: Search
+
+      # The looks, in order.
+      attr_reader looks: Array[Look]
+
+      # What the number does along the sweep, in order, wherever it's near a mark.
+      def gaits: () -> Array[Leap | Walk]
+
+      private def nearby: () -> Array[Leap | Walk]
+
+      private def closer: () -> Array[Leap | Walk]
+
+      private def halves: () -> Array[Array[Look]]
+
+      private def walks: () -> Array[Walk]
+
+      private def bow: () -> Bow
+
+      private def numbers: () -> Array[Float]
+
+      private def interval: () -> Interval
+
+      private def lens: () -> Lens
+    end
+  end
+end

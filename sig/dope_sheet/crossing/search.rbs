@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # The search for when a part's number crosses marks. Where it looks depends on the
+    # part alone, and never on the film, so ranges that meet share out the crossings.
+    class Search < Data
+      # The search for when what `lens` looks at crosses `marks` while the film goes
+      # through `film`.
+      def self.new: (lens: Lens, marks: _Marks, film: Range[Float]) -> instance
+
+      def initialize: (lens: Lens, marks: _Marks, film: Range[Float]) -> void
+
+      # What looks at the part.
+      attr_reader lens: Lens
+
+      # What the number crosses.
+      attr_reader marks: _Marks
+
+      # When.
+      attr_reader film: Range[Float]
+
+      # The crossings, earliest first. Some can come just before or after #film.
+      def crossings: () -> Array[Crossing]
+
+      # What the number does along each of `rows` of looks that's in #film, wherever it's
+      # near a mark.
+      def gaits: (Enumerable[Array[Look]] rows) -> Array[Leap | Walk]
+
+      # Whether a part that has `numbers` in a row could get to a mark meanwhile.
+      def near?: (Array[Float] numbers) -> bool
+
+      private def during?: (Array[Look] looks) -> bool
+
+      private def sweep: (Array[Look] looks) -> Sweep
+
+      private def laps: () -> Array[Lap]
+
+      private def corners: () -> (Clock::Corners | Clock::Ticks)
+    end
+  end
+end

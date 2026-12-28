@@ -6,8 +6,10 @@
 module DopeSheet
   class Clock
     class Ticks < Data.define(:length)
+      include Windowed
+
       def index(time)
-        raise ArgumentError, "the part that tells this clock may never stop, so ask about a range with two ends" if time + length == time
+        raise ArgumentError, "the part may never stop, so ask about a range with two ends" if time + length == time
 
         (time / length).floor
       end

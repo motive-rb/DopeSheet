@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # Something that tells which marks a number gets to.
+    interface _Marks
+      # The marks in `reach`, but for rounding, in order.
+      def between: (Reach reach) -> Array[Float]
+
+      # Whether there are any.
+      def near?: (Reach reach) -> bool
+    end
+
+    # One mark.
+    class Mark < Data
+      # A mark at `number`.
+      def self.new: (number: Float) -> instance
+
+      def initialize: (number: Float) -> void
+
+      # Where the mark is.
+      attr_reader number: Float
+
+      # The mark, if it's in `reach`, but for rounding.
+      def between: (Reach reach) -> Array[Float]
+
+      # Whether it is.
+      def near?: (Reach reach) -> bool
+    end
+  end
+end

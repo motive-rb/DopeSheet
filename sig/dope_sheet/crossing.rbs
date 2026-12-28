@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  # A moment when a number that moves passes a mark, as Part#crossings answers it.
+  class Crossing < Data
+    HAIR: Float
+
+    SHARE: Float
+
+    # A crossing of `mark` at `time`, by a number that was `rising` or falling.
+    def self.new: (time: Float, mark: Float, rising: bool) -> instance
+
+    def initialize: (time: Float, mark: Float, rising: bool) -> void
+
+    # When the number gets to the mark.
+    attr_reader time: Float
+
+    # The mark.
+    attr_reader mark: Float
+
+    # Whether the number was on its way up, as #rising? says.
+    attr_reader rising: bool
+
+    # Whether the number was on its way up. When it's `false`, it was falling.
+    def rising?: () -> bool
+
+    # The crossings of `marks` by `part` in `range`, for Part#crossings.
+    def self.all: (_Part part, _Marks marks, Range[Float?] range) -> Array[Crossing]
+
+    private def self.around: (_Part part, _Marks marks, Range[Float?] range) -> Array[Crossing]
+
+    # How far from `number` another can be and differ only by rounding.
+    def self.leeway: (Float number) -> Float
+  end
+end

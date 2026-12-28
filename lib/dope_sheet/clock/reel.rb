@@ -20,7 +20,7 @@ module DopeSheet
 
       def window(index) = @corners.window(index)
 
-      def over(range) = Range.new(index(range.begin), index(range.end))
+      def over(range) = @corners.over(range)
 
       def back_from(index) = @corners.back_from(index)
 

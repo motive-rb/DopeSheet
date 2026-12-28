@@ -250,7 +250,7 @@ class ClockTest < Minitest::Test
   def test_a_part_that_answers_anything_but_a_number_is_an_error
     error = assert_raises(TypeError) { Clock.new(time: Track.new.key(0.0, time: 0.0)) }
 
-    assert_equal "a clock is told by a part that answers a number, and this one answers {time: 0.0}", error.message
+    assert_equal "expected a part that answers a number, and this one answers {time: 0.0}", error.message
   end
 
   # The time that goes by from `from` to `to`, by Gauss's rule for two points on

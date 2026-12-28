@@ -8,5 +8,7 @@ module DopeSheet
     def on(clock) = Clocked.new(part: self, clock:)
 
     def cues_in(_range) = []
+
+    def crossings(of:, within:) = Crossing.all(self, Crossing::Mark.new(number: of.to_f), within)
   end
 end

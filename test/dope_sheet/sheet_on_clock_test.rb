@@ -145,7 +145,7 @@ class SheetOnClockTest < Minitest::Test
     loops = SCENE.on(Clock.new(time: Own.new(-> (time) { time % 4.0 })))
 
     [-> { loops.cues }, -> { loops.cues_in(1.0..) }, -> { loops.cues_in(..1.0) }, -> { loops.on(at_speed(0.5)).cues }].each do |ask|
-      assert_equal "the part that tells this clock may never stop, so ask about a range with two ends", assert_raises(ArgumentError, &ask).message
+      assert_equal "the part may never stop, so ask about a range with two ends", assert_raises(ArgumentError, &ask).message
     end
     assert_equal [0.0, 2.0, 6.0, 8.0], loops.on(at_speed(0.5)).cues_in(0.0..8.0).map { it.time.round(6) }
   end

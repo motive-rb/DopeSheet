@@ -16,7 +16,7 @@ module DopeSheet
 
       def self.travel(points) = points.each_cons(2).sum(0.0) { it.fetch(0).rise(it.fetch(-1)) }
 
-      private_class_method def self.number?(answer) = answer.is_a?(Numeric) || raise(TypeError, "a clock is told by a part that answers a number, and this one answers #{answer.inspect}")
+      private_class_method def self.number?(answer) = answer.is_a?(Numeric) || raise(TypeError, "expected a part that answers a number, and this one answers #{answer.inspect}")
 
       def at?(number) = (self.number - number).abs <= HAIR
 

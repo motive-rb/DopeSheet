@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Every part that answers a number, such as one channel of a `DopeSheet::Track`, a `DopeSheet::Tween`, or a `DopeSheet::Dial`, has `crossings`, which says when the number gets to a mark. `lift.crossings(of: 40.0, within: 0.0...4.0)` answers a list of `DopeSheet::Crossing`s, earliest first, each with its `time`, its `mark`, and `rising?`. A part of yours has it too when it includes `DopeSheet::Part`.
+
 ## [0.8.1] - 2026-12-28
 
 ### Changed

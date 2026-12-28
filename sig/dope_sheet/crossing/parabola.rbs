@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # The parabola through three numbers, evenly apart in time. Its speeds are how far it
+    # would go in the whole time.
+    class Parabola < Data
+      # The parabola from `start`, through `middle`, to `finish`.
+      def self.through: (Float start, Float middle, Float finish) -> Parabola
+
+      # The parabola from `start` that goes as fast as `setting_off` there, and as fast as
+      # `arriving` at the end.
+      def self.new: (start: Float, setting_off: Float, arriving: Float) -> instance
+
+      def initialize: (start: Float, setting_off: Float, arriving: Float) -> void
+
+      # The first number.
+      attr_reader start: Float
+
+      # Its speed at the start: less than 0 when it falls.
+      attr_reader setting_off: Float
+
+      # Its speed at the end.
+      attr_reader arriving: Float
+
+      # The number when `share` of the time has gone.
+      def at: (Float share) -> Float
+
+      # What share of the time has gone when it turns round, or `nil` when it doesn't.
+      def turn: () -> Float?
+
+      # How fast it goes where it goes slowest, up or down.
+      def slowest: () -> Float
+
+      private def self.climbing: (Float start, Float first, Float second) -> Parabola
+
+      private def average: (Float share) -> Float
+
+      private def gain: () -> Float
+
+      private def turns?: () -> bool
+    end
+  end
+end

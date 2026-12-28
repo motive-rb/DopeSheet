@@ -48,5 +48,35 @@ module DopeSheet
     # Answer an Array of Cue, in any order. `range` is a Range of times, and either end
     # can be infinite, as both are when someone asks a sheet for all its `cues`.
     def cues_in: (Range[Float?] _range) -> Array[Cue]
+
+    # Each time in `within`, a Range of times, that the part's number gets to the mark
+    # `of`, earliest first. So a sound can come when a number gets somewhere, and it
+    # still does after you change the move:
+    #
+    #     lift = DopeSheet::Tween.new(from: 0.0, to: 80.0, duration: 4.0)
+    #     bell = lift.crossings(of: 40.0, within: 0.0...4.0).fetch(0)
+    #     bell.time                   # => 2.0
+    #     bell.rising?                # => true
+    #
+    # A number that touches the mark and turns back crosses it once. One that stops on it
+    # crosses it as it arrives, and not again when it goes on. One that has always been
+    # there doesn't cross it. A number that jumps, as a track does at a cut, crosses the
+    # mark that it lands on, and none that it jumps over.
+    #
+    # `0.0...0.5` leaves out a crossing at 0.5, and `0.0..0.5` keeps it. One within a
+    # microsecond of either end falls at that end. So a game can ask about one frame
+    # after another, each range starting where the last ended, and get each crossing
+    # once. A frame takes no longer after thousands of moves.
+    #
+    # Times are exact to a microsecond, and along the curves that Ease has, no crossing is
+    # missed. With a curve of yours, a number can go past a mark and come back unseen in
+    # less than a 32nd of the move. With a part of yours, or any part that's on a Clock,
+    # it can in less than a 64th of a second.
+    #
+    # Raises TypeError when the part answers anything but a number, as a whole Track does,
+    # so take one channel of it first. Raises ArgumentError for a range without an end, or
+    # without a beginning, when the part is one of yours or is on a Clock, since it may
+    # never stop.
+    def crossings: (of: Float, within: Range[Float?]) -> Array[Crossing]
   end
 end

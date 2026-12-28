@@ -10,7 +10,7 @@ module DopeSheet
 
       @kind: singleton(Arc)
 
-      @corners: _Corners
+      @corners: Corners | Ticks
 
       @stretches: Hash[Integer, Array[Arc]]
 

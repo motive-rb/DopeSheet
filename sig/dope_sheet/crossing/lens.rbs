@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # What looks at a part.
+    class Lens < Data
+      # A little longer than a microsecond, since a part of DopeSheet's is past a corner
+      # from a microsecond before it.
+      INSTANT: Float
+
+      ENOUGH: Integer
+
+      # The lens that looks at `part`.
+      def self.new: (part: _Part) -> instance
+
+      def initialize: (part: _Part) -> void
+
+      # What moves.
+      attr_reader part: _Part
+
+      # The part's number at `time`.
+      def look: (Float time) -> Look
+
+      # The part's number at `time`, where it may stop or turn.
+      def corner: (Float time) -> Look
+
+      # The part's number an instant before `look`.
+      def before: (Look look) -> Look
+
+      # The part's number an instant after `look`.
+      def after: (Look look) -> Look
+
+      # `looks`, which are evenly apart, with enough more between them for a sweep.
+      def fill: (Array[Look] looks) -> Array[Look]
+
+      private def finer: (Array[Look] looks) -> Array[Look]
+
+      private def started: (Array[Look] looks) -> Array[Look]
+
+      private def midway: (Array[Look] looks) -> Look
+    end
+  end
+end

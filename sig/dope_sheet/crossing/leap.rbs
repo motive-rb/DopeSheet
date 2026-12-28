@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # A jump, which crosses only the mark that it lands on.
+    class Leap < Data
+      include Gait
+
+      # The jump in `interval`.
+      def self.new: (interval: Interval) -> instance
+
+      def initialize: (interval: Interval) -> void
+
+      # The looks before and after it.
+      attr_reader interval: Interval
+
+      # Whether the number lands on `mark`.
+      def crosses?: (Float mark) -> bool
+
+      # When it lands.
+      def time_of: (Float _mark) -> Float
+    end
+  end
+end

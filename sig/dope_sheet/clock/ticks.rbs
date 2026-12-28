@@ -6,6 +6,8 @@ module DopeSheet
     # What stands in for the corners of a part that can't say when they are: the
     # ticks of a clock.
     class Ticks < Data
+      include Windowed
+
       # Ticks every `length` seconds.
       def self.new: (length: Float) -> instance
 

@@ -79,7 +79,7 @@ class SheetLatestTest < Minitest::Test
     film = Sheet.new.put(:walk, WALK).put(:loop, Sheet.new.cue(1.0, :drip).on(Clock.new(time: Struct.new(:lap) { def at(time) = time % lap }.new(3.0))))
 
     assert_equal 0.18, film.since(:land, 6.4)
-    assert_equal "the part that tells this clock may never stop, so ask about a range with two ends", assert_raises(ArgumentError) { film.since(:drip, 6.4) }.message
+    assert_equal "the part may never stop, so ask about a range with two ends", assert_raises(ArgumentError) { film.since(:drip, 6.4) }.message
   end
 
   # On sheets of every kind, against a search of everything that has fallen.

@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # The time from one look to another, and how the number gets from one to the other.
+    class Interval < Data
+      # From each of `looks` to the next.
+      def self.all: (Array[Look] looks) -> Array[Interval]
+
+      # From the first of `looks` to the last.
+      def self.across: (Array[Look] looks) -> Interval
+
+      # From `from` to `to`.
+      def self.new: (from: Look, to: Look) -> instance
+
+      def initialize: (from: Look, to: Look) -> void
+
+      # The look it starts from.
+      attr_reader from: Look
+
+      # The look it ends at.
+      attr_reader to: Look
+
+      # The time when `share` of it has gone.
+      def time: (Float share) -> Float
+
+      # When it starts and ends.
+      def span: () -> Range[Float]
+
+      # How long it takes.
+      def length: () -> Float
+
+      # The numbers between the two.
+      def reach: () -> Reach
+
+      # How far the number gets, up or down.
+      def rise: () -> Float
+    end
+  end
+end

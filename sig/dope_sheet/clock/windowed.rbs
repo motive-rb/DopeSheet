@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # What cuts a film into windows, by number.
+    module Windowed : _Corners
+      # The numbers of the windows that `film` goes through.
+      def over: (Range[Float] film) -> Range[Integer]
+
+      # The windows that `film` goes through, in order.
+      def windows: (Range[Float] film) -> Array[Window]
+    end
+  end
+end

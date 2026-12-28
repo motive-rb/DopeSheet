@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # A number that goes all the way from one look to another, and crosses every mark
+    # between them.
+    class Walk < Data
+      include Gait
+
+      # The walk in `interval`, which `lens` looks along.
+      def self.new: (lens: Lens, interval: Interval) -> instance
+
+      def initialize: (lens: Lens, interval: Interval) -> void
+
+      # What looks along it.
+      attr_reader lens: Lens
+
+      # The looks where it starts and ends.
+      attr_reader interval: Interval
+
+      # When the number gets to `mark`.
+      def time_of: (Float mark) -> Float
+
+      private def time_past: (Float mark) -> Float?
+
+      private def past?: (Float time, Float mark) -> bool
+    end
+  end
+end

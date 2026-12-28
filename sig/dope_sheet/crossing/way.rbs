@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # Where a number goes that turns round once at most.
+    class Way < Data
+      # The way in `interval`, which `lens` looks along. `turn` is what share of the time
+      # has gone when the number turns round, or `nil`.
+      def self.new: (lens: Lens, interval: Interval, turn: Float?) -> instance
+
+      def initialize: (lens: Lens, interval: Interval, turn: Float?) -> void
+
+      # What looks along it.
+      attr_reader lens: Lens
+
+      # The looks where it starts and ends.
+      attr_reader interval: Interval
+
+      # When the number turns round, as a share of the time.
+      attr_reader turn: Float?
+
+      # The way as one walk, or as two when the number does turn.
+      def walks: () -> Array[Walk]
+
+      private def stops: () -> Array[Look]
+
+      private def peak: () -> Array[Look]
+
+      private def turns: () -> Array[Look]
+
+      private def corner: (Float share) -> Look
+    end
+  end
+end

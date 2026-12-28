@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # A part from one of its corners to the next.
+    class Lap < Data
+      # The lap of `window`, which `search` looks along.
+      def self.new: (search: Search, window: Clock::Window) -> instance
+
+      def initialize: (search: Search, window: Clock::Window) -> void
+
+      # What looks along it.
+      attr_reader search: Search
+
+      # When it starts and ends.
+      attr_reader window: Clock::Window
+
+      # What the number does along it, in order, wherever it's near a mark.
+      def gaits: () -> Array[Leap | Walk]
+
+      private def cut_short: () -> Array[Leap | Walk]
+
+      private def along: (Look finish) -> Array[Leap | Walk]
+
+      private def quarters: (Look finish) -> Enumerable[Array[Look]]
+
+      private def start: () -> Look
+
+      private def finish: () -> Look
+
+      private def last_step: () -> Step
+
+      private def lens: () -> Lens
+    end
+  end
+end

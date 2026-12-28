@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # Something that a number does from one look to another.
+    interface _Going
+      # The two looks.
+      def interval: () -> Interval
+
+      # When the number gets to `mark`.
+      def time_of: (Float mark) -> Float
+    end
+
+    # A number going one way.
+    module Gait : _Going
+      # The crossings of `marks`.
+      def crossings: (_Marks marks) -> Array[Crossing]
+
+      # Whether the number crosses `mark`, which is between the two looks. A number that
+      # starts out from a mark crossed it when it got there.
+      def crosses?: (Float mark) -> bool
+
+      private def crossed: (_Marks marks) -> Array[Float]
+
+      private def way: () -> Integer
+
+      private def start: () -> Look
+
+      private def finish: () -> Look
+    end
+  end
+end

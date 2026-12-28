@@ -6,6 +6,8 @@
 module DopeSheet
   class Clock
     class Corners < Data.define(:times)
+      include Windowed
+
       # Longer than any film. Twice as long is still a Float.
       FOREVER = Float::MAX / 4
 

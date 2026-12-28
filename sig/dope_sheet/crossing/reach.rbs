@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Crossing
+    # The numbers from #low to #high.
+    class Reach < Data
+      # From the lowest of `numbers` to the highest.
+      def self.of: (Array[Float] numbers) -> Reach
+
+      # From `low` to `high`.
+      def self.new: (low: Float, high: Float) -> instance
+
+      def initialize: (low: Float, high: Float) -> void
+
+      # The lowest.
+      attr_reader low: Float
+
+      # The highest.
+      attr_reader high: Float
+
+      # Whether `number` is one of them.
+      def covers?: (Float number) -> bool
+
+      # The reach, and what differs from its ends only by rounding.
+      def blurred: () -> Reach
+
+      # The reach, and as much again at either end. A number that's seen five times can
+      # go past what's seen between two of them, but not by as much as that.
+      def roomy: () -> Reach
+
+      private def widened: (Float room) -> Reach
+    end
+  end
+end

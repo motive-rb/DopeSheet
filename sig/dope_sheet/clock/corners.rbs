@@ -21,6 +21,8 @@ module DopeSheet
     # The corners of a part that can say when they are, and 0, from which a clock
     # counts.
     class Corners < Data
+      include Windowed
+
       FOREVER: Float
 
       APART: Float
@@ -28,7 +30,7 @@ module DopeSheet
       TICK: Float
 
       # The corners of `part` around `film`, or Ticks when it can't say.
-      def self.of: (_Part part, Range[Float] film) -> _Corners
+      def self.of: (_Part part, Range[Float] film) -> (Corners | Ticks)
 
       # Corners at 0 and at `times`.
       def self.at: (Array[Float] times) -> Corners
