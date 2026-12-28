@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-28
+
 ### Fixed
 
 - A `Tween` and a `Beat` given whole numbers answer as they do with Floats, and their signatures take an Integer. A tween of 2 seconds stood still until it was over, and a beat of 2 seconds counted 1 where 1.5 had gone by.
@@ -280,7 +282,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.16.1...HEAD
+[0.16.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.16.1
 [0.16.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.16.0
 [0.15.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.15.0
 [0.14.0]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.14.0
