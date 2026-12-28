@@ -10,17 +10,19 @@ module DopeSheet
 
       def latest(time) = entries.fetch(started(time) - 1).leg
 
-      def until(time) = first(started(time))
+      def until(time) = rewritten(started(time), [])
 
-      def add(change) = entries.drop(place(change)).reduce(cut(change)) { |plan, later| plan.append(later.change) }
+      def add(change) = place(change).then { rewritten(it, [change, *changes_from(it)]) }
 
-      def cut(change) = first(place(change)).append(change)
+      def cut(change) = rewritten(place(change), [change])
 
       def started(time) = count { it.to_come?(time) }
 
-      protected def append(change) = with(entries: [*entries, entries.fetch(-1).followed_by(change)])
+      private def rewritten(count, changes) = with(entries: draft(count).write(changes).entries)
 
-      private def first(count) = with(entries: entries.first(count))
+      private def draft(count) = Draft.new(entries.first(count))
+
+      private def changes_from(index) = entries.drop(index).flat_map(&:changes)
 
       private def place(change) = count { it.follows?(change) }
 

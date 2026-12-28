@@ -57,10 +57,8 @@ module DopeSheet
     #     face.at(3.25)               # => { mood: :relieved, tilt: 4.0 }
     #
     # The channel changes at once, so it doesn't use the curve that a key or a move
-    # is given, or how long a move takes. It's never on its way anywhere, so a move
-    # doesn't take over from a key that arrives later: both of them change it. To
-    # change it halfway through a move of other channels, give it a move of its own
-    # there.
+    # is given, or how long a move takes. To change it halfway through a move of
+    # other channels, give it a move of its own there.
     #
     # The channel holds the object that you give it, and not a copy. If you change
     # that object, it has changed at every time.
@@ -76,11 +74,26 @@ module DopeSheet
     # the channel arrives that far from the key's number. One that was added before
     # the channel left is part of where it leaves from.
     #
-    # The first key sets every channel the track will have. A key in the
-    # middle of a channel's way to a later key is a stop on that way: the
-    # channel goes on from it, and arrives at the later key on time. A key
-    # before the first moves the track's start back, and a channel that isn't
-    # in it waits at its first number.
+    # A key in the middle of a move of its channel is a stop on the way: the
+    # channel arrives at the key's number at `time`, goes on from there, and
+    # arrives at the move's number when the move ends. It doesn't matter which of
+    # the two you add first:
+    #
+    #     head = DopeSheet::Track.new
+    #       .key(0.0, sway: 0.0)
+    #       .move(1.0, over: 3.0, sway: 3.0)
+    #       .key(3.0, sway: 9.0)
+    #     head.at(3.0)                # => { sway: 9.0 }
+    #     head.at(3.5)                # => { sway: 6.0 }
+    #     head.at(4.0)                # => { sway: 3.0 }
+    #
+    # A key in the middle of a channel's way to a later key is a stop on that way
+    # too. A move that's over before the key arrives comes first: the channel goes
+    # on from the move's number, and still arrives at the key's on time.
+    #
+    # The first key sets every channel the track will have. A key before the first
+    # moves the track's start back, and a channel that isn't in it waits at its
+    # first number.
     #
     # Raises KeyError for a channel that the first key didn't set, and for a
     # curve that Ease doesn't have. Raises TypeError for a channel that isn't in
@@ -102,6 +115,11 @@ module DopeSheet
     #       .move(1.0, over: 2.0, ease: :smooth, sway: 10.0)
     #       .move(1.4, over: 0.2, brow: 1.0)
     #     face.at(2.0)                # => { sway: 5.0, brow: 1.0 }
+    #
+    # A key in the middle of the move is a stop on the way: the channel arrives at
+    # the key's number at the key's time, goes on from there, and arrives at the
+    # move's number when the move ends. It doesn't matter which of the two you add
+    # first. A key that arrives after the move still arrives on time.
     #
     # A move that starts while another is moving the same channel takes over
     # from it. The channel leaves from where it is, at the speed it has, and

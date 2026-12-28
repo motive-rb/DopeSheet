@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # The first entries of a plan, while the rest are worked out from them.
+    class Draft < Data
+      # A draft of `entries`: at least one, in order.
+      def self.new: (Array[Entry] entries) -> instance
+
+      def initialize: (Array[Entry] entries) -> void
+
+      # The entries so far.
+      attr_reader entries: Array[Entry]
+
+      # The draft with an entry for each of `changes`, which are in order of when
+      # they start, and for each time that the channel goes on along its route.
+      def write: (Array[Trip] changes) -> self
+
+      # The draft with the channel going on along its route up to `time`.
+      def by: (Float time) -> self
+
+      # The draft with an entry for `change` right after the last.
+      def then_on: (Trip change) -> self
+
+      # The draft with `entry` last.
+      def add: (Entry entry) -> self
+
+      private def last: () -> Entry
+    end
+  end
+end

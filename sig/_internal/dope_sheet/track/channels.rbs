@@ -21,7 +21,7 @@ module DopeSheet
 
       # The channels making a key's `trips`, by name. The first key's set which
       # channels there are.
-      def key: (Hash[Symbol, Trip] trips) -> Channels
+      def key: (Hash[Symbol, Arrival] trips) -> Channels
 
       # The channels making `trips`, by name. Raises KeyError for a name that
       # none of them has.
@@ -35,6 +35,10 @@ module DopeSheet
 
       # When each channel last arrived, as of `time`.
       def landed: (Float time) -> Array[Float]
+
+      private def change: [T < Trip] (Hash[Symbol, T] trips) { (Channel channel, T trip) -> Channel } -> Channels
+
+      private def changed: [T < Trip] (Hash[Symbol, T] trips) { (Channel channel, T trip) -> Channel } -> Hash[Symbol, Channel]
 
       private def every: () { (Channel channel) -> Channel } -> Channels
     end

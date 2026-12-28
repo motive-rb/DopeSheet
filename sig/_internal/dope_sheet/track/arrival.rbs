@@ -7,24 +7,18 @@ module DopeSheet
     # stop on its way, rather than the end of it.
     class Arrival < Trip
       # The trip to a key for each of `moves`, by channel, all at `timing`.
-      def self.all: (Hash[Symbol, Move] moves, Timing timing) -> Hash[Symbol, Trip]
+      def self.all: (Hash[Symbol, Move] moves, Timing timing) -> Hash[Symbol, Arrival]
 
-      # `channel` making this trip, as a stop on its way to a later key, if it's
-      # on its way to one when this trip arrives.
-      def join: (Channel channel) -> Channel
+      # `entry` followed by one for this, which makes this a stop on the channel's
+      # route.
+      def join: (Entry entry) -> Entry
 
-      # The trips that the channel makes when `stop` arrives while it's on this one:
-      # `stop`, then a trip from there that arrives when this one does. When this
-      # one has arrived by then, `stop` alone.
-      def by_way_of: (Arrival stop) -> Array[Trip]
+      # `stop` as a stop on the way to this key, which the channel is on from when
+      # this one leaves.
+      def by_way_of: (Arrival stop) -> Arrival
 
-      # This trip as a stop on `way`, which it leaves no sooner than. Otherwise `way`
-      # would take over from it before it arrives.
-      def on: (Trip way) -> Arrival
-
-      private def onward: (Float time) -> Array[Trip]
-
-      private def leaving: (Float time) -> Arrival
+      # This trip, leaving at `time` if it would have left before.
+      def no_sooner_than: (Float time) -> Arrival
     end
   end
 end

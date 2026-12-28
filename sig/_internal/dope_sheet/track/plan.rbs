@@ -23,7 +23,7 @@ module DopeSheet
       # What the channel does at `time`.
       def latest: (Float time) -> Leg
 
-      # The plan without the entries that start after `time`.
+      # The plan without what starts after `time`.
       def until: (Float time) -> Plan
 
       # The plan with an entry for `change` in its place. Of two trips that start
@@ -37,10 +37,11 @@ module DopeSheet
       # How many entries have started by `time`.
       def started: (Float time) -> Integer
 
-      # The plan with an entry for `change` last.
-      def append: (Trip change) -> Plan
+      private def rewritten: (Integer count, Array[Trip] changes) -> Plan
 
-      private def first: (Integer count) -> Plan
+      private def draft: (Integer count) -> Draft
+
+      private def changes_from: (Integer index) -> Array[Trip]
 
       private def place: (Trip change) -> Integer
 

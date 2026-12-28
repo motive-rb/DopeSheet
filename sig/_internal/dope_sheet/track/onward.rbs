@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # An entry for a channel that arrives at one place on its route and goes on to
+    # the next. It follows from the entries before it, so a plan that changes works
+    # it out again.
+    class Onward < Entry
+      # The entry for setting off on `leg`, with `route` to go.
+      def self.along: (Route route, Leg leg) -> Onward
+
+      # None, since nobody asked for it.
+      def changes: () -> Array[Trip]
+    end
+  end
+end

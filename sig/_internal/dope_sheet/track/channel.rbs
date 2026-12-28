@@ -40,15 +40,15 @@ module DopeSheet
       # are missing.
       def corners: (?Range[Float] film) -> Array[Float]
 
-      # The channel with `trip`, of any kind, too.
+      # The channel with `trip`, of any kind, in its plan.
       def add: (Trip trip) -> Channel
+
+      # The channel with a key that it arrives at by `arrival`. When it's on its way
+      # to a later key by then, it leaves no sooner than it does on that way.
+      def key: (Arrival arrival) -> Channel
 
       # The channel making `move` at `timing` too.
       def move: (Move move, Timing timing) -> Channel
-
-      # The channel with `trip` in its plan. It takes over from any trip that's
-      # under way when it starts, or adds to that one if it's an amount.
-      def go: (Trip trip) -> Channel
 
       # The channel without what starts after `time`.
       def before: (Float time) -> Channel

@@ -8,15 +8,11 @@ module DopeSheet
     class Arrival < Trip
       def self.all(moves, timing) = moves.transform_values { it.arrival(timing) }
 
-      def join(channel) = channel.trip(finish).by_way_of(self).reduce(channel) { |longer, trip| longer.go(trip) }
+      def join(entry) = entry.turn(self, entry.route.via(self))
 
-      def by_way_of(stop) = [stop.on(self), *onward(stop.finish)]
+      def by_way_of(stop) = stop.no_sooner_than(start)
 
-      def on(way) = leaving([start, way.start].max)
-
-      private def onward(time) = over?(time) ? [] : [leaving(time)]
-
-      private def leaving(time) = with(timing: timing.with(start: time))
+      def no_sooner_than(time) = leaving([start, time].max)
     end
     private_constant :Arrival
   end

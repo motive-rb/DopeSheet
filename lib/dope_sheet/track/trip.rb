@@ -28,9 +28,11 @@ module DopeSheet
 
       def after(leg) = Leg.new(passage: Passage.new(trip: self, origin: origin_after(leg), since: leg.landed(start)))
 
-      def join(channel) = channel.go(self)
+      def leaving(time) = with(timing: timing.with(start: time))
 
-      def by_way_of(stop) = [stop]
+      def join(entry) = entry.turn(self, entry.route.toward(self))
+
+      def by_way_of(stop) = stop
 
       private def origin_after(leg) = leg.origin_at(start)
 

@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Track
+    # A channel that stops for good: it stays where it is, and nothing that it was
+    # bound for is left.
+    class Halt < Hold
+      # `entry` followed by one for this.
+      def join: (Entry entry) -> Entry
+    end
+  end
+end

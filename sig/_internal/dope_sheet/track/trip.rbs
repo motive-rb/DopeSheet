@@ -54,12 +54,16 @@ module DopeSheet
       # What the channel does once it's on this trip instead of `leg`.
       def after: (Leg leg) -> Leg
 
-      # `channel` making this trip.
-      def join: (Channel channel) -> Channel
+      # This trip, leaving at `time` and arriving when it would have.
+      def leaving: (Float time) -> self
 
-      # The trips that the channel makes when `stop` arrives while it's on this one:
-      # `stop` alone, since a key takes over from a move.
-      def by_way_of: (Arrival stop) -> Array[Trip]
+      # `entry` followed by one for this, which puts this in place of the move that
+      # was under way.
+      def join: (Entry entry) -> Entry
+
+      # `stop`, when it arrives while the channel is on this trip: the same, since a
+      # move doesn't keep a key waiting.
+      def by_way_of: (Arrival stop) -> Arrival
 
       private def origin_after: (Leg leg) -> _Origin
 

@@ -21,7 +21,7 @@ module DopeSheet
 
       def follows?(other) = Moment.come?(other.start, start)
 
-      def after(leg) = leg.nudged(self)
+      def join(entry) = entry.nudged(self)
 
       def scaled(share) = with(move: move.scaled(share))
     end

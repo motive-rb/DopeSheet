@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** A key and a move of the same channel no longer cancel each other. A key in the middle of a move is a stop on its way: the channel is at the key's number at the key's time, and goes on to the move's number by the move's end. A key that arrives after a move still arrives, where the move took its place before. If you want the channel to stay at the key's number instead, cut to that number at the key's time too: `track.key(3.0, sway: 9.0).move(3.0, over: 0.0, sway: 9.0)`.
+
 ## [0.14.0] - 2026-12-28
 
 ### Removed

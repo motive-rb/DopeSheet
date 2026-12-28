@@ -11,14 +11,14 @@ module DopeSheet
 
       def initialize: (passage: Passage, ?nudges: Nudges) -> void
 
+      # A leg of `trip` that the channel has been at the end of all along.
+      def self.opening: (Trip trip) -> Leg
+
       # The trip that the channel is on, and where that left from.
       attr_reader passage: Passage
 
       # The amounts added since that trip left.
       attr_reader nudges: Nudges
-
-      # The trip that the channel is on.
-      def trip: () -> Trip
 
       # When the trip arrives.
       def finish: () -> Float

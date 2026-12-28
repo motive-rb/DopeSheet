@@ -31,7 +31,40 @@ class TrackMovesTest < Minitest::Test
 
   def test_a_key_during_a_move_leaves_when_the_track_last_arrived = assert_equal 0.5, FACE.key(1.3, brow: 1.0).at(0.65)[:brow]
 
-  def test_a_key_that_leaves_during_a_move_of_its_channel_takes_over = assert_equal [0.0, 0.0], [2.5, 9.0].map { FACE.key(2.5, sway: 0.0).at(it)[:sway] }
+  # Whether or not the brow has lifted in the meantime.
+  def test_a_key_in_the_middle_of_a_move_of_its_channel_arrives_at_its_number
+    sway = Track.new.key(0.0, sway: 0.0, brow: 0.0).move(1.0, over: 3.0, sway: 3.0)
+
+    assert_equal [9.0, 9.0], [sway, sway.move(1.2, over: 0.2, brow: 1.0)].map { it.key(3.0, sway: 9.0).at(3.0)[:sway] }
+  end
+
+  def test_a_move_goes_on_from_a_key_in_the_middle_of_it = assert_equal [0.0, 1.5625, 10.0, 10.0], [2.5, 2.625, 3.0, 9.0].map { FACE.key(2.5, sway: 0.0).at(it)[:sway] }
+
+  def test_a_key_in_the_middle_of_a_move_is_listed_with_the_number_that_the_track_has = assert_equal [[0.0, 0.0], [2.5, 7.0]], FACE.key(2.5, sway: 7.0).keys.map { [it.time, it.values[:sway]] }
+
+  def test_a_key_when_a_move_starts_is_where_that_move_leaves_from = assert_equal [6.0, 8.0, 10.0], [1.0, 2.0, 3.0].map { FACE.key(1.0, sway: 6.0).at(it)[:sway] }
+
+  def test_only_the_times_of_keys_and_moves_decide_and_not_what_was_written_first
+    changes = [[:move, 1.0, 3.0, 3.0], [:key, 3.0, 9.0], [:key, 3.5, 5.0], [:move, 5.0, 1.0, 0.0], [:move_by, 3.6, 1.0, 2.0]]
+    answers = changes.permutation.map do |order|
+      track = order.reduce(Track.new.key(0.0, x: 0.0)) { |plan, (way, time, *over, x)| (way == :key) ? plan.key(time, x:) : plan.public_send(way, time, over: over.fetch(0), x:) }
+      (0..70).map { track.at(it / 10.0)[:x].round(9) }
+    end
+
+    assert_equal 1, answers.uniq.size
+  end
+
+  # The second move is over before the key, so it has taken the place of the rest
+  # of the first one.
+  def test_a_move_that_another_took_over_from_does_not_come_back_after_a_key
+    track = ROLL.key(0.8, x: 5.0).move(0.2, over: 0.2, x: 40.0)
+
+    assert_equal [40.0, 5.0, 5.0], [0.4, 0.8, 9.0].map { track.at(it)[:x] }
+  end
+
+  def test_before_keeps_a_key_in_the_middle_of_a_move_under_way_and_where_the_move_ends = assert_equal [7.0, 10.0], [2.5, 9.0].map { FACE.key(2.5, sway: 7.0).before(1.7).at(it)[:sway] }
+
+  def test_from_forgets_a_key_in_the_middle_of_a_move_and_where_the_move_ends = assert_equal [5.0, 5.0], [2.5, 9.0].map { FACE.from(2.0).at(it)[:sway] }
 
   def test_a_move_that_never_arrived_is_not_when_the_track_last_arrived
     track = ROLL.move(0.5, over: 0.25, x: 0.0).key(1.75, x: 10.0)
@@ -98,7 +131,7 @@ class TrackMovesTest < Minitest::Test
     assert_equal [40.0, 20.0, 0.0], [2.0, 3.5, 4.0].map { track.at(it)[:x] }
   end
 
-  def test_a_move_takes_over_from_a_keys_move = assert_equal [30.0, 30.0], [1.5, 2.0].map { Track.new.key(0.0, x: 0.0).key(2.0, x: 100.0).move(1.0, over: 0.5, x: 30.0).at(it)[:x] }
+  def test_a_key_still_arrives_after_a_move_that_took_over_on_the_way_to_it = assert_equal [30.0, 65.0, 100.0], [1.5, 1.75, 2.0].map { Track.new.key(0.0, x: 0.0).key(2.0, x: 100.0).move(1.0, over: 0.5, x: 30.0).at(it)[:x] }
 
   def test_adding_a_move_never_changes_an_earlier_answer
     random = Random.new(5)

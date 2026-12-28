@@ -6,9 +6,9 @@
 module DopeSheet
   class Track
     class Leg < Data.define(:passage, :nudges)
-      def initialize(passage:, nudges: Nudges::NONE) = super
+      def self.opening(trip) = new(passage: Passage.opening(trip))
 
-      def trip = passage.trip
+      def initialize(passage:, nudges: Nudges::NONE) = super
 
       def finish = passage.finish
 

@@ -28,8 +28,8 @@ module DopeSheet
       # later or at the same time, so that it adds to a trip that it starts with.
       def follows?: (Trip other) -> bool
 
-      # `leg` with this added to it.
-      def after: (Leg leg) -> Leg
+      # `entry` followed by one for this, which adds this to what the channel does.
+      def join: (Entry entry) -> Entry
 
       # This nudge with `share` times its amount.
       def scaled: (Float share) -> Nudge

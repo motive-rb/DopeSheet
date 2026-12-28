@@ -10,15 +10,19 @@ module DopeSheet
 
       def at(time) = named.transform_values { it.at(time) }
 
-      def key(trips) = named.empty? ? with(named: trips.transform_values { Channel.opening(it) }) : add(trips)
+      def key(trips) = named.empty? ? with(named: trips.transform_values { Channel.opening(it) }) : change(trips) { |channel, trip| channel.key(trip) }
 
-      def add(trips) = with(named: named.merge(trips.to_h { |name, trip| [name, self[name].add(trip)] }))
+      def add(trips) = change(trips) { |channel, trip| channel.add(trip) }
 
       def before(time) = every { it.before(time) }
 
       def stopped(time) = every { it.stopped(time) }
 
       def landed(time) = named.each_value.map { it.landed(time) }
+
+      private def change(trips, &) = with(named: named.merge(changed(trips, &)))
+
+      private def changed(trips) = trips.to_h { |name, trip| [name, yield(self[name], trip)] }
 
       private def every(&) = with(named: named.transform_values(&))
     end
