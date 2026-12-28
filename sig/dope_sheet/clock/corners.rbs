@@ -21,8 +21,6 @@ module DopeSheet
     # The corners of a part that can say when they are, and 0, from which a clock
     # counts.
     class Corners < Data
-      EARLY: Float
-
       FOREVER: Float
 
       APART: Float

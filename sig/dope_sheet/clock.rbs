@@ -87,12 +87,11 @@ module DopeSheet
     # what goes by in both together.
     #
     # It's as close for a curve or a part of yours, except for what the clock doesn't
-    # see. The clock looks at a curve of yours at least 32 times in each move. It looks
-    # at a part of yours, or at any part that's on a clock, at least 64 times a second.
+    # see. The clock looks at a curve of yours 32 times in each move, evenly apart. It
+    # looks at a part of yours, or at any part that's on a clock, 64 times a second.
     # Wherever what it sees isn't smooth, it looks closer. So it can miss a dip that's
-    # shorter than a twentieth of the move, or than a fortieth of a second. Each jump
-    # that a part of yours makes can also put the answer off by what goes by in a
-    # microsecond.
+    # shorter than a 32nd of the move, or than a 64th of a second. Each jump that a part
+    # of yours makes can also put the answer off by what goes by in a microsecond.
     def elapsed: (Float from, Float to) -> Float
 
     # How the clock gets to a scene's cues while the film goes through `range`, for a

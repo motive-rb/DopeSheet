@@ -7,9 +7,6 @@ module DopeSheet
     class Speed
       @tally: Tally
 
-      # What the scene's time does through `view`, in which the part says how fast it runs.
-      def self.stretches: (View view) -> Array[Reel::stretch]
-
       # The part that says `speed` all the time when that's a number, or `speed` itself.
       def self.part: (_Part | Float speed) -> _Part
 

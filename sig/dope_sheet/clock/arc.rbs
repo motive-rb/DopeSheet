@@ -62,6 +62,9 @@ module DopeSheet
       # How far the middle is from halfway between the ends' numbers.
       def bend: () -> Float
 
+      # Whether the scene's time jumps in the arc: never, unless its class says otherwise.
+      def jump?: () -> bool
+
       # Whether the arc is too short to look at more closely.
       def short?: () -> bool
 

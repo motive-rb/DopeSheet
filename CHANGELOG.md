@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- A `DopeSheet::Clock` looks at a curve of yours 32 times in each move, and at a part of yours 64 times a second, evenly apart. So it can miss a dip that's shorter than a 32nd of the move, or than a 64th of a second, where it used to be a 20th and a 40th.
+
 ## [0.8.0] - 2026-12-28
 
 ### Changed

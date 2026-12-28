@@ -169,13 +169,13 @@ class ClockTest < Minitest::Test
     (0..60).each { |step| assert_in_delta gauss(clock.speed, 1.0, 1 + (step / 60.0)), clock.at(1 + (step / 60.0)), CLOSE, step }
   end
 
-  # Time stops for a twentieth of a move, or for a fortieth of a second.
+  # Time stops for a 32nd of a move, or for a 64th of a second.
   def test_a_clock_misses_nothing_that_lasts_as_long_as_it_says
     stops = -> (from, till) { -> (at) { at.between?(from, till) ? 0.0 : 1.0 } }
 
     (0..189).map { (it + 0.9) / 200 }.each do |from|
-      assert_in_delta 0.95, Clock.new(speed: Dial.steady(0.0, ease: stops.call(from, from + 0.05)).turn(1.0, at: 1.0, over: 1.0)).elapsed(1.0, 2.0), CLOSE, from
-      assert_in_delta 0.975, Clock.new(speed: Own.new(stops.call(from, from + 0.025))).at(1.0), CLOSE, from
+      assert_in_delta 31 / 32.0, Clock.new(speed: Dial.steady(0.0, ease: stops.call(from, from + (1 / 32.0))).turn(1.0, at: 1.0, over: 1.0)).elapsed(1.0, 2.0), CLOSE, from
+      assert_in_delta 63 / 64.0, Clock.new(speed: Own.new(stops.call(from, from + (1 / 64.0)))).at(1.0), CLOSE, from
     end
   end
 

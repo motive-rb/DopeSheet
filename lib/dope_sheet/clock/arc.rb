@@ -24,6 +24,8 @@ module DopeSheet
 
       def bend = middle.number - level
 
+      def jump? = false
+
       def short? = length <= Moment::GRAIN
 
       private def looks = [first, middle, last]

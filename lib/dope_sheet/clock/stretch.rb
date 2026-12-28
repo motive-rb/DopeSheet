@@ -5,20 +5,23 @@
 
 module DopeSheet
   class Clock
-    class Stretch < Data.define(:window, :travel)
-      def self.of(window, pace, travel) = pace.steady? ? Steady.new(window:, rate: pace.level) : new(window:, travel:)
+    class Stretch < Arc
+      # How far the middle of a jump has to be from halfway, in seconds of the scene. A
+      # corner in an arc as short as a jump's gets nowhere near it.
+      JUMP = 1e-4
+      private_constant :JUMP
 
-      def turns = travel.slope.zeros
+      def seconds(number) = number
 
-      def gone(from, to) = traveled(to) - traveled(from)
+      def way_at(time) = view.at(time + LATER) <=> view.at(time)
 
-      private def traveled(time) = travel.at(window.nearest(time))
-    end
+      def jump? = short? && bend.abs > leeway
 
-    class Steady < Data.define(:window, :rate)
-      def turns = []
+      private def reach(time) = view.at(window.nearest(time))
 
-      def gone(from, to) = rate * window.shared(from, to)
+      # However steep a curve is, its middle is some way between its ends. That of a jump
+      # is at one of them.
+      private def leeway = [JUMP, rise.abs / 4].max
     end
   end
 end

@@ -3,50 +3,23 @@
 
 module DopeSheet
   class Clock
-    # A stretch of the film in which the scene's time runs smoothly.
-    class Stretch < Data
-      # The stretch through `window` in which time runs as fast as `pace` says, and
-      # gets as far as `travel` says.
-      def self.of: (Window window, Curve pace, Curve travel) -> (Stretch | Steady)
+    # An arc whose numbers are what time it is in the scene.
+    class Stretch < Arc
+      JUMP: Float
 
-      # The stretch through `window` in which time gets as far as `travel` says.
-      def self.new: (window: Window, travel: Curve) -> instance
+      # How far off a clock would be, in seconds of the scene, if the arc's numbers were
+      # off by `number`: as far.
+      def seconds: (Float number) -> Float
 
-      def initialize: (window: Window, travel: Curve) -> void
+      # Which way the scene's time goes at `time`.
+      def way_at: (Float time) -> Integer?
 
-      # When the stretch starts and ends.
-      attr_reader window: Window
+      # Whether the scene's time jumps in the arc, so that what's between doesn't go by.
+      def jump?: () -> bool
 
-      # How far the scene's time has got, counted from anywhere.
-      attr_reader travel: Curve
+      private def reach: (Float time) -> Float
 
-      # When the scene's time may turn round in this stretch.
-      def turns: () -> Array[Float]
-
-      # How much of the scene's time goes by from `from` to `to`, in this stretch.
-      def gone: (Float from, Float to) -> Float
-
-      private def traveled: (Float time) -> Float
-    end
-
-    # A stretch of the film in which the scene's time runs at one speed.
-    class Steady < Data
-      # The stretch through `window`, at the speed `rate`.
-      def self.new: (window: Window, rate: Float) -> instance
-
-      def initialize: (window: Window, rate: Float) -> void
-
-      # When the stretch starts and ends.
-      attr_reader window: Window
-
-      # How fast the scene's time runs.
-      attr_reader rate: Float
-
-      # Never, since a stretch at one speed doesn't turn round.
-      def turns: () -> Array[Float]
-
-      # How much of the scene's time goes by from `from` to `to`, in this stretch.
-      def gone: (Float from, Float to) -> Float
+      private def leeway: () -> Float
     end
   end
 end

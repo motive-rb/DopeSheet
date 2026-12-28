@@ -14,15 +14,13 @@ module DopeSheet
 
       private_class_method def self.enough(footages) = footages.reduce(join([])) { |whole, footage| whole.enough? ? (break whole) : yield(whole, footage) }
 
-      def enough? = travel > 2 * Moment::GRAIN
+      def enough? = Point.travel(points) > 2 * Moment::GRAIN
 
       def passes = [first.rolling, *takes.drop(1)].flat_map(&:passes)
 
       private def first = takes.fetch(0)
 
       private def takes = runs.slice_when { |before, after| before.cuts_to?(after) }.map { Take.of(it) }
-
-      private def travel = points.each_cons(2).sum(0.0) { Gap.across(it).rise }
 
       private def points = runs.flat_map { [it.first, it.last] }
     end

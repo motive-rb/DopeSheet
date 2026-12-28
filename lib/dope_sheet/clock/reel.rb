@@ -6,10 +6,10 @@
 module DopeSheet
   class Clock
     class Reel
-      def initialize(part, teller)
+      def initialize(part, kind)
         Point.of(part, 0.0)
         @part = part
-        @teller = teller
+        @kind = kind
         @corners = Corners.of(part)
         @stretches = {}
       end
@@ -26,7 +26,9 @@ module DopeSheet
 
       def on_from(index) = @corners.on_from(index)
 
-      def stretches(index) = @stretches[index] ||= @teller.stretches(View.new(part: @part, window: window(index)))
+      def stretches(index) = @stretches[index] ||= draw(View.new(part: @part, window: window(index)))
+
+      private def draw(view) = Drawing.all(@kind.across(view.ends, view)).reject(&:jump?)
 
       private def indexes(*times) = Moment.span(times.map { index(it) }.sort)
 

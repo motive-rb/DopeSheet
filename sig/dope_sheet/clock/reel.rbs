@@ -3,31 +3,22 @@
 
 module DopeSheet
   class Clock
-    # What a part's numbers say about the scene's time.
-    interface _Teller
-      # What the scene's time does through `view`, in order of time.
-      def stretches: (View view) -> Array[Reel::stretch]
-    end
-
     # How the scene's time runs through the film, worked out window by window as
     # it's asked for, and remembered.
     class Reel
-      # A stretch of the film in which the scene's time runs smoothly.
-      type stretch = Stretch | Steady | Arc
-
       @part: _Part
 
-      @teller: _Teller
+      @kind: singleton(Arc)
 
       @corners: _Corners
 
-      @stretches: Hash[Integer, Array[stretch]]
+      @stretches: Hash[Integer, Array[Arc]]
 
-      # How time runs when `part` tells it, as `teller` reads the numbers. Raises
+      # How time runs when `part` tells it, whose numbers make arcs of `kind`. Raises
       # TypeError for a part that doesn't answer a number.
-      def self.new: (_Part part, _Teller teller) -> instance
+      def self.new: (_Part part, singleton(Arc) kind) -> instance
 
-      def initialize: (_Part part, _Teller teller) -> void
+      def initialize: (_Part part, singleton(Arc) kind) -> void
 
       # How much of the scene's time goes by from `from` to `to`.
       def elapsed: (Float from, Float to) -> Float
@@ -48,7 +39,9 @@ module DopeSheet
       def on_from: (Integer number) -> Enumerable[Integer]
 
       # What the scene's time does in the window numbered `index`, in order of time.
-      def stretches: (Integer index) -> Array[stretch]
+      def stretches: (Integer index) -> Array[Arc]
+
+      private def draw: (View view) -> Array[Arc]
 
       private def indexes: (*Float times) -> Range[Integer]
 

@@ -8,15 +8,13 @@ module DopeSheet
     class Speed
       attr_reader :reel
 
-      def self.stretches(view) = Drawing.all(Pace.across(view.ends, view))
-
       def self.part(speed) = case speed
         when Float, Integer, Rational then Dial.steady(speed.to_f)
         else speed
       end
 
       def initialize(speed)
-        @reel = Reel.new(Speed.part(speed), Speed)
+        @reel = Reel.new(Speed.part(speed), Pace)
         @tally = Tally.new(@reel)
       end
 

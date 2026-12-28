@@ -8,12 +8,6 @@ module DopeSheet
     class Hand
       @part: _Part
 
-      # What the scene's time does through `view`, in which the part says what it is.
-      def self.stretches: (View view) -> Array[Reel::stretch]
-
-      # What the scene's time does where `look` found what it is.
-      def self.stretch: (Look look) -> (Stretch | Steady)
-
       # Time that is what `part` says.
       def self.new: (_Part part) -> instance
 

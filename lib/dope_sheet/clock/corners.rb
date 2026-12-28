@@ -6,10 +6,6 @@
 module DopeSheet
   class Clock
     class Corners < Data.define(:times)
-      # A part of DopeSheet's is past a corner from a microsecond before it, so the
-      # clock looks at what's before the corner no later than a hair before that.
-      EARLY = 1.001 * Moment::GRAIN
-
       # Longer than any film. Twice as long is still a Float.
       FOREVER = Float::MAX / 4
 
@@ -19,7 +15,7 @@ module DopeSheet
 
       # How often to look at a part that can't say when its corners are.
       TICK = 0.25
-      private_constant :EARLY, :FOREVER, :APART, :TICK
+      private_constant :FOREVER, :APART, :TICK
 
       def self.of(part) = case part
         when Cornered then at(part.corners.select(&:finite?))
@@ -32,7 +28,7 @@ module DopeSheet
 
       def index(time) = (times.bsearch_index { it > time } || last).clamp(1, last)
 
-      def window(index) = Window.new(from: times.fetch(index - 1), to: times.fetch(index), early: EARLY)
+      def window(index) = Window.new(from: times.fetch(index - 1), to: times.fetch(index))
 
       def back_from(number) = (number - 1).downto(index(-FOREVER))
 

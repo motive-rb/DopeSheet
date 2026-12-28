@@ -36,8 +36,6 @@ module DopeSheet
 
       private def takes: () -> Array[Take]
 
-      private def travel: () -> Float
-
       private def points: () -> Array[Point]
     end
   end
