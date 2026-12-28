@@ -11,6 +11,9 @@ class ClockTest < Minitest::Test
   Ease = DopeSheet::Ease
   Track = DopeSheet::Track
 
+  # What a clock is right to within: a tenth of a millisecond.
+  CLOSE = 0.000_1
+
   # Full speed for 4 seconds, then slow motion.
   RAMP = Clock.new(speed: Dial.steady(1.0).turn(0.1, at: 4.0, over: 0.5))
 
@@ -59,13 +62,13 @@ class ClockTest < Minitest::Test
   def test_as_much_of_the_scene_goes_by_as_each_curve_lets = Ease::CURVES.keys.product([0.0, 700.0], [0.05, 1.0, 8.0]).each do |ease, start, over|
     clock = Clock.new(speed: Dial.steady(0.0, ease:).turn(2.0, at: start, over:))
 
-    [0.0, 0.1, 0.5, 0.77, 1.0].each { |share| assert_in_delta 2 * over * GONE.fetch(ease).call(share), clock.elapsed(start, start + (over * share)), 1e-11, [ease, start, over, share] }
+    [0.0, 0.1, 0.5, 0.77, 1.0].each { |share| assert_in_delta 2 * over * GONE.fetch(ease).call(share), clock.elapsed(start, start + (over * share)), CLOSE, [ease, start, over, share] }
   end
 
   def test_the_time_told_goes_by_as_each_curve_lets_it = Ease::CURVES.each_key do |ease|
     told = Track.new.key(0.0, time: 0.0).move(1.0, over: 2.0, ease:, time: 6.0)[:time]
 
-    assert_in_delta told.at(2.2) - told.at(1.3), Clock.new(time: told).elapsed(1.3, 2.2), 1e-12, ease
+    assert_in_delta told.at(2.2) - told.at(1.3), Clock.new(time: told).elapsed(1.3, 2.2), CLOSE, ease
   end
 
   # Speeding up to 300 in a second, and sent back to 0 halfway. The dial coasts on
@@ -73,8 +76,22 @@ class ClockTest < Minitest::Test
   def test_a_turn_that_takes_over_from_another_counts_as_the_dial_moves
     clock = Clock.new(speed: Dial.steady(0.0).turn(300.0, at: 0.0, over: 1.0).turn(0.0, at: 0.5, over: 1.0))
 
-    assert_in_delta 37.5, clock.elapsed(0.0, 0.5), 1e-12
-    assert_in_delta 112.5, clock.elapsed(0.5, 1.5), 1e-6
+    assert_in_delta 37.5, clock.elapsed(0.0, 0.5), CLOSE
+    assert_in_delta 112.5, clock.elapsed(0.5, 1.5), CLOSE
+  end
+
+  # Turns as short as a frame and as long as a minute, to speeds as high as 300, that
+  # take over from one another.
+  def test_a_clock_is_right_whatever_takes_over_from_what = [[0.02, 3.0], [2.0, 300.0], [60.0, 3.0]].each_with_index do |(over, high), seed|
+    random = Random.new(seed)
+
+    6.times do
+      dial = Ease::CURVES.keys.sample(5, random:).reduce(Dial.steady(1.0)) { |so_far, ease| so_far.with(ease:).turn(random.rand(-high..high), at: random.rand(over), over: random.rand(over)) }
+      clock = Clock.new(speed: dial)
+      stops = [*dial.corners.select(&:finite?), *Array.new(20) { random.rand(2 * over) }].select(&:positive?).sort
+
+      [0.0, *stops].each_cons(2).reduce(0.0) { |gone, (from, to)| (gone + gauss(dial, from, to)).tap { assert_in_delta it, clock.at(to), CLOSE, [dial, to] } }
+    end
   end
 
   # The speed bends, and is nudged by amounts, while one move takes over from another.
@@ -84,7 +101,7 @@ class ClockTest < Minitest::Test
     end[:speed]
     clock = Clock.new(speed:)
 
-    (0...70).each { |tenth| assert_in_delta gauss(speed, tenth / 10.0), clock.elapsed(tenth / 10.0, (tenth + 1) / 10.0), 1e-9, tenth }
+    (0...70).each { |tenth| assert_in_delta gauss(speed, tenth / 10.0, (tenth + 1) / 10.0), clock.elapsed(tenth / 10.0, (tenth + 1) / 10.0), CLOSE, tenth }
   end
 
   def test_time_that_runs_backward_goes_by_less_than_nothing
@@ -96,13 +113,28 @@ class ClockTest < Minitest::Test
 
   def test_from_a_later_time_to_an_earlier_one_is_as_far_the_other_way = [[4.2, 6.0], [-1.0, 5.0], [4.1, 4.2]].each { |from, to| assert_equal(-RAMP.elapsed(from, to), RAMP.elapsed(to, from)) }
 
-  # In a replay, the shot runs forward twice. Nothing ran backward when it cut.
-  def test_none_of_the_time_that_a_jump_passes_over_goes_by
-    assert_in_delta 2.0, REPLAY.elapsed(4.0, 6.0), 1e-12
-    assert_in_delta 8.0, REPLAY.elapsed(-1.0, 9.0), 1e-12
+  def test_two_stretches_add_up_to_both_together = Ease::CURVES.each_key do |ease|
+    clock = Clock.new(speed: Dial.steady(1.0, ease:).turn(-2.0, at: 0.7, over: 1.9).turn(3.0, at: 1.6, over: 0.8))
+
+    [0.0, 0.9, 1.1, 1.6, 2.3, 2.31, 5.0].each_cons(3) { |from, between, to| assert_in_delta clock.elapsed(from, to), clock.elapsed(from, between) + clock.elapsed(between, to), 1e-9, [ease, between] }
+    [0.0, 0.9, 1.1, 1.6, 2.3, 2.31, 5.0].each_cons(2) { |from, to| assert_in_delta clock.at(to) - clock.at(from), clock.elapsed(from, to), 1e-9, [ease, to] }
   end
 
-  def test_a_time_a_hair_before_a_jump_is_before_it = assert_in_delta 0.9999995, REPLAY.elapsed(4.0, 4.9999995), 1e-12
+  # In a replay, the shot runs forward twice. Nothing ran backward when it cut.
+  def test_none_of_the_time_that_a_jump_passes_over_goes_by
+    assert_in_delta 2.0, REPLAY.elapsed(4.0, 6.0), CLOSE
+    assert_in_delta 8.0, REPLAY.elapsed(-1.0, 9.0), CLOSE
+  end
+
+  def test_a_time_a_hair_before_a_jump_is_before_it = assert_in_delta 0.9999995, REPLAY.elapsed(4.0, 4.9999995), CLOSE
+
+  # Five seconds of the scene in 2 milliseconds, and two cuts within 2 microseconds.
+  def test_a_clock_keeps_up_with_moves_that_are_shorter_than_a_frame
+    fast = Track.new.key(0.0, time: 0.0).move(1.0, over: 0.002, ease: :in_quad, time: 5.0).move(3.0, over: 0.0, time: 1.0).move(3.000_002, over: 0.0, time: 9.0).move(4.0, over: 1.0, time: 7.0)
+
+    assert_in_delta 5.0, Clock.new(time: fast[:time]).elapsed(0.5, 3.5), CLOSE
+    assert_in_delta 3.0, Clock.new(time: fast[:time]).elapsed(0.5, 6.0), CLOSE
+  end
 
   def test_a_channel_in_steps_can_tell_the_time
     twos = (0..8).reduce(Track.new(steps: [:time])) { |track, pose| track.key(pose / 12.0, time: pose / 12.0) }[:time]
@@ -112,9 +144,9 @@ class ClockTest < Minitest::Test
   end
 
   def test_a_tween_and_a_fade_can_tell_a_clock_how_fast_time_runs
-    assert_in_delta 1.0, Clock.new(speed: DopeSheet::Tween.new(from: 0.0, to: 2.0, duration: 1.0, ease: :in_out_cubic, start: 3.0)).elapsed(3.0, 4.0), 1e-13
-    assert_in_delta 1.25, Clock.new(speed: DopeSheet::Fade.new(start: 1.0, finish: 3.0, fade_in: 0.5, fade_out: 1.0)).at(5.0), 1e-13
-    assert_in_delta 1.0 / 6, Clock.new(speed: DopeSheet::Fade.new(start: 0.0, finish: 1.0, fade_in: 1.0, fade_out: 2.0)).at(5.0), 1e-13
+    assert_in_delta 1.0, Clock.new(speed: DopeSheet::Tween.new(from: 0.0, to: 2.0, duration: 1.0, ease: :in_out_cubic, start: 3.0)).elapsed(3.0, 4.0), CLOSE
+    assert_in_delta 1.25, Clock.new(speed: DopeSheet::Fade.new(start: 1.0, finish: 3.0, fade_in: 0.5, fade_out: 1.0)).at(5.0), CLOSE
+    assert_in_delta 1.0 / 6, Clock.new(speed: DopeSheet::Fade.new(start: 0.0, finish: 1.0, fade_in: 1.0, fade_out: 2.0)).at(5.0), CLOSE
   end
 
   # Curves of a caller's: one that starts at an endless speed, one with corners, and
@@ -125,8 +157,16 @@ class ClockTest < Minitest::Test
     fours = -> (progress) { (progress * 4).floor / 4.0 }
 
     { round => Math::PI / 4, bounce => 0.5, fours => 0.375 }.each do |ease, gone|
-      assert_in_delta gone, Clock.new(speed: Dial.steady(0.0, ease:).turn(1.0, at: 1.0, over: 1.0)).elapsed(1.0, 2.0), 1e-9
+      assert_in_delta gone, Clock.new(speed: Dial.steady(0.0, ease:).turn(1.0, at: 1.0, over: 1.0)).elapsed(1.0, 2.0), CLOSE
     end
+  end
+
+  # A curve that goes there, back, and there again, with a corner at each third.
+  def test_a_curve_of_yours_with_corners_counts_all_along_its_way
+    bounce = -> (progress) { 1 - (((progress * 3) % 2) - 1).abs }
+    clock = Clock.new(speed: Dial.steady(0.0, ease: bounce).turn(1.0, at: 1.0, over: 1.0))
+
+    (0..60).each { |step| assert_in_delta gauss(clock.speed, 1.0, 1 + (step / 60.0)), clock.at(1 + (step / 60.0)), CLOSE, step }
   end
 
   # Time stops for a twentieth of a move, or for a fortieth of a second.
@@ -134,22 +174,22 @@ class ClockTest < Minitest::Test
     stops = -> (from, till) { -> (at) { at.between?(from, till) ? 0.0 : 1.0 } }
 
     (0..189).map { (it + 0.9) / 200 }.each do |from|
-      assert_in_delta 0.95, Clock.new(speed: Dial.steady(0.0, ease: stops.call(from, from + 0.05)).turn(1.0, at: 1.0, over: 1.0)).elapsed(1.0, 2.0), 1e-6, from
-      assert_in_delta 0.975, Clock.new(speed: Own.new(stops.call(from, from + 0.025))).at(1.0), 1e-6, from
+      assert_in_delta 0.95, Clock.new(speed: Dial.steady(0.0, ease: stops.call(from, from + 0.05)).turn(1.0, at: 1.0, over: 1.0)).elapsed(1.0, 2.0), CLOSE, from
+      assert_in_delta 0.975, Clock.new(speed: Own.new(stops.call(from, from + 0.025))).at(1.0), CLOSE, from
     end
   end
 
   def test_a_part_of_yours_can_say_how_fast_time_runs
     clock = Clock.new(speed: Own.new(-> (time) { Math.cos(time) }))
 
-    [-7.3, -0.1, 0.0, 0.2, 5.0, 61.7].each { assert_in_delta Math.sin(it), clock.at(it), 1e-12 }
+    [-7.3, -0.1, 0.0, 0.2, 5.0, 61.7].each { assert_in_delta Math.sin(it), clock.at(it), CLOSE }
   end
 
   def test_a_part_of_yours_can_say_what_time_it_is
     looped = Clock.new(time: Own.new(-> (time) { time % 1.5 }))
 
     assert_equal 0.5, looped.at(2.0)
-    assert_in_delta 10.0, looped.elapsed(-2.0, 8.0), 1e-9
+    assert_in_delta 10.0, looped.elapsed(-2.0, 8.0), CLOSE
   end
 
   def test_the_order_of_the_questions_changes_no_answer
@@ -185,7 +225,7 @@ class ClockTest < Minitest::Test
     twos = Own.new(-> (time) { (asked += 1) && ((time * 12).floor / 12.0) })
     clock = Clock.new(speed: twos)
 
-    assert_in_delta 59.5 / 12, clock.at(10.0) / 10, 1e-9
+    assert_in_delta 59.5 / 12, clock.at(10.0) / 10, CLOSE
     assert_operator asked, :<, 120 * 200
   end
 
@@ -213,11 +253,11 @@ class ClockTest < Minitest::Test
     assert_equal "a clock is told by a part that answers a number, and this one answers {time: 0.0}", error.message
   end
 
-  # The time that goes by in a tenth of a second from `from`, by Gauss's rule for two
-  # points on fiftieths of it.
-  private def gauss(speed, from)
-    step = 0.1 / 50
-    speeds = (0...50).flat_map { |index| [-1, 1].map { speed.at(from + (step * (index + 0.5 + (it / Math.sqrt(12))))) } }
+  # The time that goes by from `from` to `to`, by Gauss's rule for two points on
+  # sixtieths of it.
+  private def gauss(speed, from, to)
+    step = (to - from) / 60
+    speeds = (0...60).flat_map { |index| [-1, 1].map { speed.at(from + (step * (index + 0.5 + (it / Math.sqrt(12))))) } }
     speeds.sum * step / 2
   end
 end

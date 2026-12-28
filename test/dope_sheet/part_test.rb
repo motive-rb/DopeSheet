@@ -37,6 +37,8 @@ class PartTest < Minitest::Test
 
   def test_a_part_on_a_clock_changes_when_the_clock_gets_there = assert_equal %i[down up], [7.9, 8.0].map { CARD.on(HALF).at(it)[:face] }
 
+  def test_a_part_on_a_clock_is_somewhere_forever_ago_and_ever_after = assert_equal [40.0, 0.0], [Float::INFINITY, -Float::INFINITY].map { CARD[:x].on(HALF).at(it) }
+
   def test_a_part_on_a_clock_can_go_on_another = assert_equal CARD.at(1.0), CARD.on(HALF).on(HALF).at(4.0)
 
   def test_a_part_of_yours_can_go_on_a_clock = assert_equal 6.0, Wheel.new(3.0).on(HALF).at(4.0)
@@ -45,7 +47,7 @@ class PartTest < Minitest::Test
     back = Clock.new(time: CARD[:x].on(Clock.new(speed: Dial.steady(1.0).turn(-1.0, at: 3.0, over: 0.0))))
 
     assert_equal [30.0, 20.0], [3.0, 4.0].map { back.at(it) }
-    assert_in_delta(-10.0, back.elapsed(1.0, 6.0), 1e-9)
+    assert_in_delta(-10.0, back.elapsed(1.0, 6.0), 0.000_1)
   end
 
   def test_says_which_part_is_on_which_clock = assert_equal [CARD, HALF], [CARD.on(HALF).part, CARD.on(HALF).clock]

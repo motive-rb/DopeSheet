@@ -11,7 +11,7 @@ module DopeSheet
   #
   #     ramp = DopeSheet::Clock.new(speed: DopeSheet::Dial.steady(1.0).turn(0.1, at: 4.0, over: 0.5))
   #     ramp.at(4.0)                # => 4.0
-  #     ramp.at(6.0)                # => 4.425
+  #     ramp.at(6.0).round(3)       # => 4.425
   #
   # For a scene that runs at one speed from start to finish, the speed can be a number:
   #
@@ -61,7 +61,7 @@ module DopeSheet
     # What tells the clock what time it is, or `nil`.
     attr_reader time: _Part?
 
-    # What time it is in the scene at `time` in the film.
+    # What time it is in the scene at `time` in the film, as closely as #elapsed says.
     #
     # A clock that's told its speed adds up everything between 0 and `time` the
     # first time you ask, and remembers it after that. In a game that turns the speed
@@ -82,14 +82,17 @@ module DopeSheet
     #
     #     replay.elapsed(4.0, 6.0)    # => 2.0
     #
-    # The answer is exact, but for how a Float rounds, along every curve that Ease
-    # has, whatever takes over from what. For a curve or a part of yours, it's
-    # within a microsecond, corners and jumps included, once the clock has seen
-    # them. The clock looks at a curve of yours at least 32 times in each move. It
-    # looks at a part of yours, or at any part that's on a clock, at least 64 times a
-    # second. Wherever what it sees isn't smooth, it looks closer. So it can miss
-    # what comes and goes between two looks: a dip that's shorter than a twentieth of
-    # the move, or than a fortieth of a second.
+    # The answer is right to within a tenth of a millisecond, along every curve that
+    # Ease has, whatever takes over from what. What goes by in two stretches adds up to
+    # what goes by in both together.
+    #
+    # It's as close for a curve or a part of yours, except for what the clock doesn't
+    # see. The clock looks at a curve of yours at least 32 times in each move. It looks
+    # at a part of yours, or at any part that's on a clock, at least 64 times a second.
+    # Wherever what it sees isn't smooth, it looks closer. So it can miss a dip that's
+    # shorter than a twentieth of the move, or than a fortieth of a second. Each jump
+    # that a part of yours makes can also put the answer off by what goes by in a
+    # microsecond.
     def elapsed: (Float from, Float to) -> Float
 
     # How the clock gets to a scene's cues while the film goes through `range`, for a

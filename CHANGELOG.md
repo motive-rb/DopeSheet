@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `DopeSheet::Clock` is right to within a tenth of a millisecond, along every curve that `DopeSheet::Ease` has, whatever takes over from what. The answers of `elapsed`, and of a clock that's told its `speed:`, used to be exact but for how a `Float` rounds. If your code or your tests compare them with `==`, allow a difference of `0.0001`.
+
 ## [0.7.4] - 2026-12-28
 
 ### Added

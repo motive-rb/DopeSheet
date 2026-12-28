@@ -30,7 +30,7 @@ class SheetOnClockTest < Minitest::Test
     slowed = SCENE.on(Clock.new(speed: Dial.steady(1.0, ease: :smooth).turn(0.1, at: 2.0, over: 0.5)))
 
     assert_equal [0.0, 1.0], slowed.cues_in(0.0...6.0).map(&:time)
-    assert_in_delta 2.5 + ((3.0 - 2.275) / 0.1), slowed.cues_in(6.0..).first.time, 1e-9
+    assert_in_delta 2.5 + ((3.0 - 2.275) / 0.1), slowed.cues_in(6.0..).first.time, 0.001
   end
 
   def test_a_clock_at_full_speed_changes_nothing
@@ -134,6 +134,13 @@ class SheetOnClockTest < Minitest::Test
     assert_equal [-1.0], loops.cues_in(-2.0...0.0).map { it.time.round(6) }
   end
 
+  # A loop of 1.3 seconds, which passes over the slam each time that it starts over.
+  def test_a_part_of_yours_can_jump_at_any_time
+    laps = SCENE.on(Clock.new(time: Own.new(-> (time) { time % 1.3 }))).cues_in(0.0..4.0)
+
+    assert_equal [[0.0, :left], [1.0, :right], [1.3, :left], [2.3, :right], [2.6, :left], [3.6, :right], [3.9, :left]], laps.map { [it.time.round(5), it.details[:foot]] }
+  end
+
   def test_the_cues_of_a_clock_that_may_never_stop_need_a_range_with_two_ends
     loops = SCENE.on(Clock.new(time: Own.new(-> (time) { time % 4.0 })))
 
@@ -174,7 +181,7 @@ class SheetOnClockTest < Minitest::Test
     clock = Clock.new([:speed, :time].sample(random:) => wander(random))
     scene = (0..60).reduce(Sheet.new) { |sheet, index| sheet.cue(index / 10.0, :step, due: index / 10.0) }
 
-    scene.on(clock).cues_in(0.0..10.0).each { assert_in_delta it.details[:due], clock.at(it.time), 1e-5, seed }
+    scene.on(clock).cues_in(0.0..10.0).each { assert_in_delta it.details[:due], clock.at(it.time), 0.000_1, seed }
   end
 
   def test_what_is_put_on_the_sheet_afterward_goes_by_the_film
