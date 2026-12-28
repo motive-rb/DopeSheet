@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.4] - 2026-12-28
+
 ### Added
 
 - `DopeSheet::Beat#count` says which beat a time is on, counted from the beat's `origin`, with a fraction between beats. It's the way back from `at`.
@@ -219,7 +221,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.8.3...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.8.4...HEAD
+[0.8.4]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.4
 [0.8.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.3
 [0.8.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.2
 [0.8.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.8.1
