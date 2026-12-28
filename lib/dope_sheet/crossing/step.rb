@@ -30,5 +30,6 @@ module DopeSheet
 
       private def finish = interval.to
     end
+    private_constant :Step
   end
 end

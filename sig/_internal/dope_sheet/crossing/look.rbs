@@ -3,7 +3,50 @@
 
 module DopeSheet
   class Crossing
-    class Look
+    # A part's number at one time.
+    class Look < Data
+      # The number of `part` at `time`. Raises TypeError when the part answers anything but
+      # a number.
+      def self.at: (_Part part, Float time) -> Look
+
+      # The number `number` at `time`.
+      def self.new: (time: Float, number: Float, still: bool) -> instance
+
+      def initialize: (time: Float, number: Float, still: bool) -> void
+
+      # When the part had the number.
+      attr_reader time: Float
+
+      # The part's number.
+      attr_reader number: Float
+
+      # Whether the number may stop or turn there.
+      attr_reader still: bool
+
+      # The same look, where the number may stop or turn.
+      def resting: () -> Look
+
+      # Which way it is from the number to `mark`: 1 for up, -1 for down, and 0 when
+      # they're the same.
+      def way_to: (Float mark) -> Integer
+
+      # Whether a number going `way`, 1 for up or -1 for down, has got to `mark`, but for
+      # rounding.
+      def there?: (Float mark, Integer way) -> bool
+
+      # Whether a number going `way` has got to `mark`.
+      def past?: (Float mark, Integer way) -> bool
+
+      # Whether the number is at `mark`, but for rounding.
+      def at?: (Float mark) -> bool
+
+      # Whether the number may stop or turn at `mark`, but for rounding.
+      def stops_at?: (Float mark) -> bool
+
+      private def side: (Float mark) -> Integer
+
+      private def leeway: (Float mark) -> Float
+
       ROUNDING: Float
     end
   end

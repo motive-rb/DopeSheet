@@ -20,5 +20,6 @@ module DopeSheet
 
       private def corners = Clock::Corners.of(lens.part, film)
     end
+    private_constant :Search
   end
 end

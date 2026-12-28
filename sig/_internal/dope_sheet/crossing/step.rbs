@@ -3,7 +3,41 @@
 
 module DopeSheet
   class Crossing
-    class Step
+    # About a microsecond of a part, in which its number may jump.
+    class Step < Data
+      # The step that ends at `finish`.
+      def self.up_to: (Lens lens, Look finish) -> Step
+
+      # The step in `interval`, which `lens` looks at.
+      def self.new: (lens: Lens, interval: Interval) -> instance
+
+      def initialize: (lens: Lens, interval: Interval) -> void
+
+      # What looks at it.
+      attr_reader lens: Lens
+
+      # The looks where it starts and ends.
+      attr_reader interval: Interval
+
+      # The look it starts from.
+      def start: () -> Look
+
+      # What the number does in it.
+      def gait: () -> (Leap | Walk)
+
+      # Whether the number jumps.
+      def jump?: () -> bool
+
+      private def slack: () -> Float
+
+      private def around: () -> Float
+
+      private def before: () -> Interval
+
+      private def after: () -> Interval
+
+      private def finish: () -> Look
+
       SUDDEN: Integer
     end
   end

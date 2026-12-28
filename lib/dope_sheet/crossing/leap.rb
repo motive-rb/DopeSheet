@@ -14,5 +14,6 @@ module DopeSheet
 
       def time_of(_mark) = finish.time
     end
+    private_constant :Leap
   end
 end

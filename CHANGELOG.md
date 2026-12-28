@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking:** The classes that find crossings, such as `Crossing::Search` and `Crossing::Mark`, are private. `Crossing` stays.
+
 ## [0.10.0] - 2026-12-28
 
 ### Removed

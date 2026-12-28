@@ -20,5 +20,6 @@ module DopeSheet
 
       private def finish = interval.to
     end
+    private_constant :Gait
   end
 end

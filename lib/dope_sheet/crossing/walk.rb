@@ -18,5 +18,6 @@ module DopeSheet
 
       private def past?(time, mark) = lens.look(time).past?(mark, way)
     end
+    private_constant :Walk
   end
 end

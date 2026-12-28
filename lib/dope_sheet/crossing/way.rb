@@ -17,5 +17,6 @@ module DopeSheet
 
       private def corner(share) = lens.corner(interval.time(share))
     end
+    private_constant :Way
   end
 end

@@ -22,5 +22,6 @@ module DopeSheet
 
       def rise = (to.number - from.number).abs
     end
+    private_constant :Interval
   end
 end

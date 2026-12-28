@@ -14,5 +14,6 @@ module DopeSheet
 
       private def counts(reach) = reach.blurred.counts(step)
     end
+    private_constant :Multiples
   end
 end

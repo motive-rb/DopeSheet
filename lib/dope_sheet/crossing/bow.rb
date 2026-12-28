@@ -25,5 +25,6 @@ module DopeSheet
 
       private def middle = numbers.fetch(2)
     end
+    private_constant :Bow
   end
 end

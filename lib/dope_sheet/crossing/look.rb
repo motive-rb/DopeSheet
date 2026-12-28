@@ -30,5 +30,6 @@ module DopeSheet
       # counts as there where it stops or turns.
       private def leeway(mark) = still ? Crossing.leeway(mark) : mark.abs * ROUNDING
     end
+    private_constant :Look
   end
 end

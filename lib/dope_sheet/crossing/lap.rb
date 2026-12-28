@@ -24,5 +24,6 @@ module DopeSheet
 
       private def lens = search.lens
     end
+    private_constant :Lap
   end
 end

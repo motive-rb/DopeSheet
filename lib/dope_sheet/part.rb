@@ -9,6 +9,6 @@ module DopeSheet
 
     def cues_in(_range) = []
 
-    def crossings(within:, of: nil, every: nil) = Crossing.all(self, Crossing::Mark.told(of, every), within)
+    def crossings(within:, of: nil, every: nil) = Crossing.all(self, within, of:, every:)
   end
 end

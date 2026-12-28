@@ -7,8 +7,8 @@ module DopeSheet
 
     SHARE: Float
 
-    # The crossings of `marks` by `part` in `range`, for Part#crossings.
-    def self.all: (_Part part, _Marks marks, Range[Float?] range) -> Array[Crossing]
+    # The crossings, by `part`, of the marks that `of` or `every` gives in `range`, for Part#crossings.
+    def self.all: (_Part part, Range[Float?] range, **Float? told) -> Array[Crossing]
 
     private def self.around: (_Part part, _Marks marks, Range[Float?] range) -> Array[Crossing]
 

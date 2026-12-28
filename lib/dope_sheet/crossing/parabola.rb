@@ -23,5 +23,6 @@ module DopeSheet
 
       private def turns? = (setting_off * arriving).negative?
     end
+    private_constant :Parabola
   end
 end

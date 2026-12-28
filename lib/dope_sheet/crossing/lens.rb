@@ -33,5 +33,6 @@ module DopeSheet
 
       private def midway(looks) = look(Interval.across(looks).time(0.5))
     end
+    private_constant :Lens
   end
 end

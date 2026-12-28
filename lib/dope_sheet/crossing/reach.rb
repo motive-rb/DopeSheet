@@ -18,5 +18,6 @@ module DopeSheet
 
       private def widened(room) = with(low: low - room, high: high + room)
     end
+    private_constant :Reach
   end
 end

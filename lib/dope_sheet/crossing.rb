@@ -13,7 +13,7 @@ module DopeSheet
 
     alias rising? rising
 
-    def self.all(part, marks, range) = around(part, marks, range).select { Moment.in?(it.time, range) }
+    def self.all(part, range, **told) = around(part, Mark.told(**told), range).select { Moment.in?(it.time, range) }
 
     private_class_method def self.around(part, marks, range) = Search.new(lens: Lens.new(part:), marks:, film: Moment.around(range)).crossings
 

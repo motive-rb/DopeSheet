@@ -16,7 +16,7 @@ module DopeSheet
     class Mark < Data
       # The mark at `of`, or the multiples of `every`. Raises ArgumentError when it's given
       # both, or neither.
-      def self.told: (Float? of, Float? every) -> (Mark | Multiples)
+      def self.told: (?of: Float?, ?every: Float?) -> (Mark | Multiples)
 
       # A mark at `number`.
       def self.new: (number: Float) -> instance
