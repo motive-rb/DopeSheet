@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  class Cue < Data.define(:time, :name, :details, :direction)
+  class Cue < Floating.define(:time, :name, :details, :direction)
     OTHER = { forward: :backward, backward: :forward }.freeze
     private_constant :OTHER
 

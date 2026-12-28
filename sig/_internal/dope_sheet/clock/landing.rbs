@@ -29,7 +29,7 @@ module DopeSheet
       def during?: (Range[Float] range) -> bool
 
       # The cues of `list` that the clock lands on.
-      def cues: (_Cued list, Range[Float?] _range) -> Array[Cue]
+      def cues: (_Cued list, Range[Float | Integer | nil] _range) -> Array[Cue]
     end
   end
 end

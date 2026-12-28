@@ -10,6 +10,11 @@ module DopeSheet
       DIGITS = 9
       private_constant :DIGITS
 
+      def initialize(bar:, beat:)
+        beat = Floating.of(beat)
+        super
+      end
+
       def self.rounded(count) = count.round(DIGITS) #: Float
 
       def self.after(bars, beats) = new(bar: bars + 1, beat: rounded(beats + 1))

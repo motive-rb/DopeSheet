@@ -45,9 +45,9 @@ module DopeSheet
     #
     # Raises ArgumentError unless it's given one of the two. Raises TypeError for a
     # part that answers anything but a number, such as a whole Track.
-    def self.new: (?speed: _Part | Float | nil, ?time: _Part?) -> instance
+    def self.new: (?speed: _Part | Float | Integer | nil, ?time: _Part?) -> instance
 
-    def initialize: (?speed: _Part | Float | nil, ?time: _Part?) -> void
+    def initialize: (?speed: _Part | Float | Integer | nil, ?time: _Part?) -> void
 
     # What tells the clock how fast time runs, a part or a number, or `nil`.
     attr_reader speed: _Part | Float | nil
@@ -62,7 +62,7 @@ module DopeSheet
     # for hours, and makes another clock at each turn, that's more to add up every
     # time. There, add up `elapsed` from one frame to the next instead: it takes no
     # longer after thousands of turns.
-    def at: (Float time) -> Float
+    def at: (Float | Integer time) -> Float
 
     # How much of the scene's time goes by between `from` and `to` in the film. It's
     # negative when time runs backward, and when `to` comes before `from`:
@@ -86,6 +86,6 @@ module DopeSheet
     # Wherever what it sees isn't smooth, it looks closer. So it can miss a dip that's
     # shorter than a 32nd of the move, or than a 64th of a second. Each jump that a part
     # of yours makes can also put the answer off by what goes by in a microsecond.
-    def elapsed: (Float from, Float to) -> Float
+    def elapsed: (Float | Integer from, Float | Integer to) -> Float
   end
 end

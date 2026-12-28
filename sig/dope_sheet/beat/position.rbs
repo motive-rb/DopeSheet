@@ -8,9 +8,9 @@ module DopeSheet
     # so an upbeat has a place.
     class Position < Data
       # The beat numbered `beat` of the bar numbered `bar`.
-      def self.new: (bar: Integer, beat: Float) -> instance
+      def self.new: (bar: Integer, beat: Float | Integer) -> instance
 
-      def initialize: (bar: Integer, beat: Float) -> void
+      def initialize: (bar: Integer, beat: Float | Integer) -> void
 
       # Which bar it is.
       attr_reader bar: Integer

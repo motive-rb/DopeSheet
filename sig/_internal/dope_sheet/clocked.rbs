@@ -26,7 +26,7 @@ module DopeSheet
 
     # The cues of the part that come in `range`, when the clock gets to them, as
     # Sheet#on says.
-    def cues_in: (Range[Float?] range) -> Array[Cue]
+    def cues_in: (Range[Float | Integer | nil] range) -> Array[Cue]
 
     # What gives the part's cues, for a Sheet.
     def heard: () -> Sheet::voice

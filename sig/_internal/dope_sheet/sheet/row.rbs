@@ -44,7 +44,7 @@ module DopeSheet
       def by_name: () -> Hash[Symbol, Row]
 
       # The cues that fall in `range`, in order.
-      def cues_in: (Range[Float?] range) -> Array[Cue]
+      def cues_in: (Range[Float | Integer | nil] range) -> Array[Cue]
 
       # The last cue to fall by `time`, or `nil` before the first.
       def latest: (Float time) -> Cue?

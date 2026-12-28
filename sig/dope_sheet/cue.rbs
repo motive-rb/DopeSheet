@@ -8,9 +8,9 @@ module DopeSheet
   class Cue < Data
     # A cue at `time` named `name`, with `details`, none unless given, and
     # `direction`, which is `:forward` unless given.
-    def self.new: (time: Float, name: Symbol, ?details: Hash[Symbol, untyped], ?direction: Symbol) -> instance
+    def self.new: (time: Float | Integer, name: Symbol, ?details: Hash[Symbol, untyped], ?direction: Symbol) -> instance
 
-    def initialize: (time: Float, name: Symbol, ?details: Hash[Symbol, untyped], ?direction: Symbol) -> void
+    def initialize: (time: Float | Integer, name: Symbol, ?details: Hash[Symbol, untyped], ?direction: Symbol) -> void
 
     # When the cue falls.
     attr_reader time: Float

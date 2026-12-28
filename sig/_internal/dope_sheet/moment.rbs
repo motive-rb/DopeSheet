@@ -21,7 +21,7 @@ module DopeSheet
 
     # How many seconds have gone by since `moment` at `time`, to the microsecond: 0
     # until it comes.
-    def self.since: (Float moment, Float time) -> Float
+    def self.since: (Float | Integer moment, Float | Integer time) -> Float
 
     # Whether `moment` falls in `range`, a Range of times, either end of which can
     # be `nil`. One within a microsecond of an end falls at that end, so of two

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  class Fade < Data.define(:start, :finish, :fade_in, :fade_out)
+  class Fade < Floating.define(:start, :finish, :fade_in, :fade_out)
     include Cornered
 
     class In < Data.define(:start, :length)

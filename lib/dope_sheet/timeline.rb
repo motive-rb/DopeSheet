@@ -4,12 +4,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  class Timeline < Data.define(:spans, :finish)
+  class Timeline < Floating.define(:spans, :finish)
     include Part
 
     def self.of(**lengths) = (spans = Span.laid(lengths, 0.0)) && new(spans:, finish: Span.past(spans))
 
-    def self.sharing(holds, from:, to:) = new(spans: Span.laid(Shares.new(holds:, from:, to:).lengths, from), finish: to)
+    def self.sharing(holds, from:, to:) = new(spans: Span.laid(Shares.new(holds:, from:, to:).lengths, Floating.of(from)), finish: to)
 
     def [](name) = spans.fetch(name)
 

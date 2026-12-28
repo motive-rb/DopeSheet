@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A `Timeline` and its spans, a `Fade`, a `Typist`, a `Clock`, a `Sheet`, a `Cue`, and `crossings` take an Integer wherever they take a time, a length, or a number, and answer as they do with Floats. A part of yours that a sheet or a clock asks is handed a Float. `_Part#at` is typed to take any time, so a type checker accepts `sheet[:door].at(1)`, and a part of yours whose signature takes a Float.
+
 ## [0.16.2] - 2026-12-28
 
 ### Fixed

@@ -54,7 +54,7 @@ module DopeSheet
     # Before a part starts, the sheet asks it about times below 0. A Tween is where it
     # starts from then, and a Track that hasn't arrived answers `nil`. A cue that a scene
     # has below 0, such as a sound that leads into it, comes before the scene starts.
-    def put: (Symbol name, _Part part, ?at: Float) -> Sheet
+    def put: (Symbol name, _Part part, ?at: Float | Integer) -> Sheet
 
     # The part named `name`, by the sheet's time, so `film[:pour].at(8.5)` is
     # `film.at(8.5)[:pour]`. Raises KeyError for a name the sheet doesn't have.
@@ -66,10 +66,10 @@ module DopeSheet
     def []: (Symbol name) -> _Part
 
     # Where each part is at `time`, by name.
-    def at: (Float time) -> Hash[Symbol, untyped]
+    def at: (Float | Integer time) -> Hash[Symbol, untyped]
 
     # The sheet with a cue named `name` at `time`, with `details`.
-    def cue: (Float time, Symbol name, **untyped details) -> Sheet
+    def cue: (Float | Integer time, Symbol name, **untyped details) -> Sheet
 
     # The cues of the sheet and of its parts that fall in `range`, a Range of times, in
     # order: `from...to` leaves out a cue at `to`, `from..to` keeps it, and `from..` has
@@ -82,7 +82,7 @@ module DopeSheet
     #     sheet = DopeSheet::Sheet.new.cue(0.1 + 0.2, :step)   # at 0.30000000000000004
     #     sheet.cues_in(0.2...0.3).size                        # => 0
     #     sheet.cues_in(0.3...0.4).size                        # => 1
-    def cues_in: (Range[Float?] range) -> Array[Cue]
+    def cues_in: (Range[Float | Integer | nil] range) -> Array[Cue]
 
     # The last cue named `name` to fall by `time`, on the sheet or on a part of it, or
     # `nil` before the first. A cue within a microsecond of `time` has fallen. Of cues
@@ -105,7 +105,7 @@ module DopeSheet
     # Clock that has the name, works out all of that part's or scene's cues. Then it
     # remembers them. So it raises ArgumentError when that Clock may never stop, as `on`
     # says.
-    def latest: (Symbol name, Float time) -> Cue?
+    def latest: (Symbol name, Float | Integer time) -> Cue?
 
     # How many seconds before `time` the last cue named `name` fell, to the microsecond,
     # or `nil` before the first. It finds the cue as `latest` does, and raises the same
@@ -120,7 +120,7 @@ module DopeSheet
     #     dust = DopeSheet::Fade.new(start: 0.0, finish: 0.5, fade_out: 0.5)
     #     ago = walk.since(:land, 6.4)
     #     ago ? dust.at(ago) : 0.0    # => 0.64
-    def since: (Symbol name, Float time) -> Float?
+    def since: (Symbol name, Float | Integer time) -> Float?
 
     # The sheet as `clock` runs it, to slow it down, stop it, run it backward, or play
     # it again. Every part is where it is at the clock's time, and every cue comes

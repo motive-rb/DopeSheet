@@ -6,9 +6,9 @@ module DopeSheet
     # Where a span starts, and how long it is.
     class Span < Data
       # A span from `start` for `length` seconds.
-      def self.new: (start: Float, length: Float) -> instance
+      def self.new: (start: Float | Integer, length: Float | Integer) -> instance
 
-      def initialize: (start: Float, length: Float) -> void
+      def initialize: (start: Float | Integer, length: Float | Integer) -> void
 
       # When the span starts.
       attr_reader start: Float
@@ -18,15 +18,15 @@ module DopeSheet
 
       # How many seconds of the span have gone by `time`, to the microsecond: 0
       # until it starts, and more than #length once it's over.
-      def since: (Float time) -> Float
+      def since: (Float | Integer time) -> Float
     end
 
     # A line's hold given in seconds, rather than as a share.
     class Seconds < Data
       # A hold of `count` seconds.
-      def self.new: (Float count) -> instance
+      def self.new: (Float | Integer count) -> instance
 
-      def initialize: (Float count) -> void
+      def initialize: (Float | Integer count) -> void
 
       # How many seconds the line holds.
       attr_reader count: Float

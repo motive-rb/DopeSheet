@@ -7,12 +7,12 @@ module DopeSheet
     # and is at 0 when the sheet is at #time.
     class Start < Data
       # `part`, whose time starts at `time` on a sheet: the part itself when that's 0.
-      def self.put: (_Part part, Float time) -> _Part
+      def self.put: (_Part part, Float | Integer time) -> _Part
 
       # A start at `time`.
-      def self.new: (time: Float) -> instance
+      def self.new: (time: Float | Integer) -> instance
 
-      def initialize: (time: Float) -> void
+      def initialize: (time: Float | Integer) -> void
 
       # When the part starts, in the sheet's time.
       attr_reader time: Float
@@ -21,7 +21,7 @@ module DopeSheet
       def at: (Float film) -> Float
 
       # The part's times for `range` on the sheet, and a hair more at each end.
-      def before: (Range[Float?] range) -> Range[Float]
+      def before: (Range[Float | Integer | nil] range) -> Range[Float]
 
       # `cue` of the part, if there is one, at the sheet's time.
       def delay: (Cue cue) -> Cue

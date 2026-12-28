@@ -29,7 +29,7 @@ module DopeSheet
 
     def [](name) = parts.fetch(name)
 
-    def at(time) = parts.transform_values { it.at(time) }
+    def at(time) = Floating.of(time).then { |now| parts.transform_values { it.at(now) } }
 
     def cue(time, name, **details) = with(cues: cue_list.add(Cue.new(time:, name:, details:)))
 

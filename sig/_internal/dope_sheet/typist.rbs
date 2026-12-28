@@ -12,9 +12,9 @@ module DopeSheet
     def self.stretch: (Integer seed) -> Float
 
     # The time `at`, then each time `gaps` later than the one before.
-    def self.running: (Float at, Array[Float] gaps) -> Array[Float]
+    def self.running: (Float | Integer at, Array[Float] gaps) -> Array[Float]
 
-    private def keys: (Float at, Integer count) -> Array[Float]
+    private def keys: (Float | Integer at, Integer count) -> Array[Float]
 
     private def gaps: (Integer count) -> Array[Float]
 

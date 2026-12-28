@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  class Crossing < Data.define(:time, :mark, :rising)
+  class Crossing < Floating.define(:time, :mark, :rising)
     # How far apart two numbers can be and still differ only by rounding: this much,
     # and more for numbers so great that a Float rounds them by more.
     HAIR = 1e-10

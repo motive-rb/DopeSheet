@@ -6,7 +6,7 @@ module DopeSheet
     # Something that gives cues in a range.
     interface _Cued
       # The cues that fall in `range`, in order.
-      def cues_in: (Range[Float?] range) -> Array[Cue]
+      def cues_in: (Range[Float | Integer | nil] range) -> Array[Cue]
     end
 
     # A clock's way past some of a scene's cues.
@@ -30,13 +30,13 @@ module DopeSheet
 
       # The cues of `list` that the clock passes while the film goes through `range`,
       # each at the film's time when it does. Some can fall just outside `range`.
-      def cues: (_Cued list, Range[Float?] range) -> Array[Cue]
+      def cues: (_Cued list, Range[Float | Integer | nil] range) -> Array[Cue]
 
       private def replay: (Cue cue) -> Cue
 
-      private def passed: (_Cued list, Range[Float?] range) -> Array[Cue]
+      private def passed: (_Cued list, Range[Float | Integer | nil] range) -> Array[Cue]
 
-      private def scene: (Range[Float?] range) -> Range[Float]
+      private def scene: (Range[Float | Integer | nil] range) -> Range[Float]
     end
   end
 end

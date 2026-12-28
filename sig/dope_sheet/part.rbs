@@ -5,8 +5,9 @@ module DopeSheet
   # Something that is somewhere at every time, such as a Tween, a Track, one channel
   # of a Track, a Dial, or a Fade.
   interface _Part
-    # Where the part is at `time`.
-    def at: (Float time) -> untyped
+    # Where the part is at `time`. What DopeSheet hands a part of yours is a Float,
+    # even when it was given an Integer, so `def at: (Float time)` is a part.
+    def at: (untyped time) -> untyped
   end
 
   # What every part of DopeSheet's can do. A part of yours only has to answer `at`,
@@ -58,7 +59,7 @@ module DopeSheet
     #
     # Answer an Array of Cue, in any order. `range` is a Range of times, and either end
     # can be infinite, as both are when someone asks a sheet for all its `cues`.
-    def cues_in: (Range[Float?] _range) -> Array[Cue]
+    def cues_in: (Range[Float | Integer | nil] _range) -> Array[Cue]
 
     # Each time in `within`, a Range of times, that the part's number gets to the mark
     # `of`, earliest first. So a sound can come when a number gets somewhere, and it
@@ -99,6 +100,6 @@ module DopeSheet
     # without a beginning, when the part is one of yours or is on a Clock, since it may
     # never stop. It also raises ArgumentError for both `of` and `every`, for neither, and
     # for an `every` of 0.
-    def crossings: (within: Range[Float?], ?of: Float?, ?every: Float?) -> Array[Crossing]
+    def crossings: (within: Range[Float | Integer | nil], ?of: Float | Integer | nil, ?every: Float | Integer | nil) -> Array[Crossing]
   end
 end

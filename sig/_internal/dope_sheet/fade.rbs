@@ -12,9 +12,9 @@ module DopeSheet
     # How far a fade in that starts at #start has gone.
     class In < Data
       # A fade in from `start` over `length` seconds.
-      def self.new: (Float start, Float length) -> instance
+      def self.new: (Float | Integer start, Float | Integer length) -> instance
 
-      def initialize: (Float start, Float length) -> void
+      def initialize: (Float | Integer start, Float | Integer length) -> void
 
       # When the fade starts.
       attr_reader start: Float
@@ -23,17 +23,17 @@ module DopeSheet
       attr_reader length: Float
 
       # How far the fade has gone at `time`, from 0 to 1.
-      def at: (Float time) -> Float
+      def at: (Float | Integer time) -> Float
 
-      private def share: (Float time) -> Float
+      private def share: (Float | Integer time) -> Float
     end
 
     # How far a fade out that ends at #finish has still to go.
     class Out < Data
       # A fade out to `finish` over `length` seconds.
-      def self.new: (Float finish, Float length) -> instance
+      def self.new: (Float | Integer finish, Float | Integer length) -> instance
 
-      def initialize: (Float finish, Float length) -> void
+      def initialize: (Float | Integer finish, Float | Integer length) -> void
 
       # When the fade ends.
       attr_reader finish: Float
@@ -42,9 +42,9 @@ module DopeSheet
       attr_reader length: Float
 
       # How far the fade has still to go at `time`, from 1 to 0.
-      def at: (Float time) -> Float
+      def at: (Float | Integer time) -> Float
 
-      private def share: (Float time) -> Float
+      private def share: (Float | Integer time) -> Float
     end
 
     # When the fade can turn a corner, for a Clock: when it starts to rise or fall,

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module DopeSheet
-  class Clock < Data.define(:speed, :time)
+  class Clock < Floating.define(:speed, :time)
     include Remembering
 
     def initialize(speed: nil, time: nil)
@@ -16,9 +16,9 @@ module DopeSheet
       super
     end
 
-    def at(time) = @told.at(time)
+    def at(time) = Floating.of(@told.at(Floating.of(time)))
 
-    def elapsed(from, to) = @told.reel.elapsed(from, to)
+    def elapsed(from, to) = @told.reel.elapsed(Floating.of(from), Floating.of(to))
 
     def passes(range) = @course.passes(range)
 

@@ -22,7 +22,7 @@ module DopeSheet
 
     def self.before(time) = time - ROOM
 
-    def self.since(moment, time) = [0.0, time - moment].max.round(6) #: Float
+    def self.since(moment, time) = [0.0, time.to_f - moment].max.round(6) #: Float
 
     def self.in?(moment, range) = come?(range.begin || -Float::INFINITY, moment) && by_end?(moment, range)
 

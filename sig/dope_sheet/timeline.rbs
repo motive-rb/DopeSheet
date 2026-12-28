@@ -9,17 +9,17 @@ module DopeSheet
     include Part
 
     # Scenes from 0, each `lengths` seconds long, in order.
-    def self.of: (**Float lengths) -> Timeline
+    def self.of: (**Float | Integer lengths) -> Timeline
 
     # Lines from `from` to `to`, in order, each held for its share of the
     # time left once the holds in Seconds have theirs: `holds` gives each
     # line a share, a number, or a length, in Seconds.
-    def self.sharing: (Hash[untyped, Float | Integer | Seconds] holds, from: Float, to: Float) -> Timeline
+    def self.sharing: (Hash[untyped, Float | Integer | Seconds] holds, from: Float | Integer, to: Float | Integer) -> Timeline
 
     # A timeline of `spans`, by name, in order, that ends at `finish`.
-    def self.new: (spans: Hash[untyped, Span], finish: Float) -> instance
+    def self.new: (spans: Hash[untyped, Span], finish: Float | Integer) -> instance
 
-    def initialize: (spans: Hash[untyped, Span], finish: Float) -> void
+    def initialize: (spans: Hash[untyped, Span], finish: Float | Integer) -> void
 
     # The spans by name, in order.
     attr_reader spans: Hash[untyped, Span]
@@ -49,6 +49,6 @@ module DopeSheet
     #     film = DopeSheet::Timeline.of(hook: 0.1, pour: 0.2, sip: 1.0)
     #     film.start_of(:sip)         # => 0.30000000000000004
     #     film.at(0.3)                # => [:sip, 0.0]
-    def at: (Float time) -> [untyped, Float]?
+    def at: (Float | Integer time) -> [untyped, Float]?
   end
 end

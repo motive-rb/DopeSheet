@@ -21,7 +21,7 @@ module DopeSheet
 
       # The part's cues in `range` and a hair more, since a part of the caller's may not
       # count a cue within a microsecond of an end as one that falls there.
-      def given: (Range[Float?] range) -> Array[Cue]
+      def given: (Range[Float | Integer | nil] range) -> Array[Cue]
 
       # The row of cues named `name`, if there's any. It has to ask the part for all its
       # cues to know.

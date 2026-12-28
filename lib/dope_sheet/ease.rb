@@ -44,6 +44,6 @@ module DopeSheet
 
     def self.call(curve, progress) = self[curve].call(progress.to_f.clamp(0.0, 1.0))
 
-    def self.done_by(curve, share) = -> (progress) { call(curve, progress / share) }
+    def self.done_by(curve, share) = -> (progress) { call(curve, progress.fdiv(share)) }
   end
 end

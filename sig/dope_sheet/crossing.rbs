@@ -5,9 +5,9 @@ module DopeSheet
   # A moment when a number that moves passes a mark, as Part#crossings answers it.
   class Crossing < Data
     # A crossing of `mark` at `time`, by a number that was `rising` or falling.
-    def self.new: (time: Float, mark: Float, rising: bool) -> instance
+    def self.new: (time: Float | Integer, mark: Float | Integer, rising: bool) -> instance
 
-    def initialize: (time: Float, mark: Float, rising: bool) -> void
+    def initialize: (time: Float | Integer, mark: Float | Integer, rising: bool) -> void
 
     # When the number gets to the mark.
     attr_reader time: Float

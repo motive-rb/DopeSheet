@@ -12,9 +12,9 @@ module DopeSheet
     # A fade from `start` to `finish`, which is never unless given, over
     # `fade_in` and `fade_out` seconds, which are 0 unless given: a cut,
     # which shows from `start` and is gone at `finish`.
-    def self.new: (start: Float, ?finish: Float, ?fade_in: Float, ?fade_out: Float) -> instance
+    def self.new: (start: Float | Integer, ?finish: Float | Integer, ?fade_in: Float | Integer, ?fade_out: Float | Integer) -> instance
 
-    def initialize: (start: Float, ?finish: Float, ?fade_in: Float, ?fade_out: Float) -> void
+    def initialize: (start: Float | Integer, ?finish: Float | Integer, ?fade_in: Float | Integer, ?fade_out: Float | Integer) -> void
 
     # When the fade in starts.
     attr_reader start: Float
@@ -33,6 +33,6 @@ module DopeSheet
     # to fade out, each the time since #start, or the time left
     # before #finish, as a share of its fade. A cut comes, and a fade is over,
     # from a microsecond before its time.
-    def at: (Float time) -> Float
+    def at: (Float | Integer time) -> Float
   end
 end

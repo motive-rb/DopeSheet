@@ -30,7 +30,7 @@ module DopeSheet
       def cues: () -> Array[Cue]
 
       # The cues that fall in `range`, in order.
-      def cues_in: (Range[Float?] range) -> Array[Cue]
+      def cues_in: (Range[Float | Integer | nil] range) -> Array[Cue]
 
       # The row of cues named `name`, if there's any.
       def rows: (Symbol name) -> Array[Row]

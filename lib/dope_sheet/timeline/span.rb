@@ -5,7 +5,7 @@
 
 module DopeSheet
   class Timeline
-    class Span < Data.define(:start, :length)
+    class Span < Floating.define(:start, :length)
       def self.laid(lengths, from) = lengths.transform_values { |length| new(start: from, length:).tap { from += length } }
 
       def since(time) = Moment.since(start, time)
@@ -13,6 +13,6 @@ module DopeSheet
       def self.past(spans) = spans.values.last&.then { it.start + it.length } || 0.0
     end
 
-    class Seconds < Data.define(:count); end
+    class Seconds < Floating.define(:count); end
   end
 end

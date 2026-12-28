@@ -9,7 +9,7 @@ module DopeSheet
 
     # How the clock gets to a scene's cues while the film goes through `range`, for a
     # Sheet.
-    def passes: (Range[Float?] range) -> Array[Landing | Pass]
+    def passes: (Range[Float | Integer | nil] range) -> Array[Landing | Pass]
 
     # What gives the cues of `scene` as the clock runs it, for a Sheet.
     def play: (Sheet::voice scene) -> Sheet::Rerun

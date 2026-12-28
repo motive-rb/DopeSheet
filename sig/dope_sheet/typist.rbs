@@ -21,15 +21,15 @@ module DopeSheet
 
     # When each key of `string` falls as the typist types it from the time
     # `at`, at which the first key falls.
-    def type: (String string, at: Float) -> Typing
+    def type: (String string, at: Float | Integer) -> Typing
   end
 
   # A string, and when each of its characters is typed: its #times.
   class Typing < Data
     # `string` typed at `times`, one for each character, in order.
-    def self.new: (string: String, times: Array[Float]) -> instance
+    def self.new: (string: String, times: Array[Float | Integer]) -> instance
 
-    def initialize: (string: String, times: Array[Float]) -> void
+    def initialize: (string: String, times: Array[Float | Integer]) -> void
 
     # What is typed.
     attr_reader string: String
@@ -39,9 +39,9 @@ module DopeSheet
 
     # How many characters have been typed by `time`, a key at `time` or within a
     # microsecond after it included.
-    def count_at: (Float time) -> Integer
+    def count_at: (Float | Integer time) -> Integer
 
     # What has been typed by `time`.
-    def shown_at: (Float time) -> String
+    def shown_at: (Float | Integer time) -> String
   end
 end

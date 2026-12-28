@@ -25,6 +25,11 @@ module DopeSheet
   end
 
   class Typing < Data.define(:string, :times)
+    def initialize(string:, times:)
+      times = times.map { Floating.of(it) }
+      super
+    end
+
     def count_at(time) = times.count { Moment.come?(it, time) }
 
     def shown_at(time) = string.chars.first(count_at(time)).join

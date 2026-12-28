@@ -5,7 +5,7 @@
 
 module DopeSheet
   class Sheet
-    class Start < Data.define(:time)
+    class Start < Floating.define(:time)
       def self.put(part, time) = time.zero? ? part : Clocked.of(part, new(time:))
 
       def at(film) = film - time

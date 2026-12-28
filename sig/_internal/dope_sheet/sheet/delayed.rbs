@@ -19,12 +19,12 @@ module DopeSheet
       attr_reader start: Start
 
       # The scene's cues for `range` on the sheet, at the sheet's times.
-      def given: (Range[Float?] range) -> Array[Cue]
+      def given: (Range[Float | Integer | nil] range) -> Array[Cue]
 
       # The scene's rows of cues named `name`, by the sheet's time.
       def rows: (Symbol name) -> Array[_Row]
 
-      private def due: (Range[Float?] range) -> Array[Cue]
+      private def due: (Range[Float | Integer | nil] range) -> Array[Cue]
     end
   end
 end

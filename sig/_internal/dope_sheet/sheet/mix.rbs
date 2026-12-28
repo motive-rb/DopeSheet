@@ -24,7 +24,7 @@ module DopeSheet
 
       # The cues that fall in `range`: those of one scene after another, and then the
       # sheet's.
-      def given: (Range[Float?] range) -> Array[Cue]
+      def given: (Range[Float | Integer | nil] range) -> Array[Cue]
 
       # The rows of cues named `name` that the scenes and the sheet have.
       def rows: (Symbol name) -> Array[_Row]

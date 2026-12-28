@@ -10,12 +10,12 @@ module DopeSheet
       @levels: Hash[Float, Float]
 
       # The part that says `speed` all the time when that's a number, or `speed` itself.
-      def self.part: (_Part | Float speed) -> _Part
+      def self.part: (_Part | Float | Integer speed) -> _Part
 
       # Time that runs as fast as `speed` is, or as fast as it says when it's a part.
-      def self.new: (_Part | Float speed) -> instance
+      def self.new: (_Part | Float | Integer speed) -> instance
 
-      def initialize: (_Part | Float speed) -> void
+      def initialize: (_Part | Float | Integer speed) -> void
 
       # What goes by when.
       attr_reader reel: Reel

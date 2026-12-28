@@ -8,9 +8,9 @@ module DopeSheet
     SHARE: Float
 
     # The crossings, by `part`, of the marks that `of` or `every` gives in `range`, for Part#crossings.
-    def self.all: (_Part part, Range[Float?] range, **Float? told) -> Array[Crossing]
+    def self.all: (_Part part, Range[Float | Integer | nil] range, **(Float | Integer | nil) told) -> Array[Crossing]
 
-    private def self.around: (_Part part, _Marks marks, Range[Float?] range) -> Array[Crossing]
+    private def self.around: (_Part part, _Marks marks, Range[Float | Integer | nil] range) -> Array[Crossing]
 
     # How far from `number` another can be and differ only by rounding.
     def self.leeway: (Float number) -> Float

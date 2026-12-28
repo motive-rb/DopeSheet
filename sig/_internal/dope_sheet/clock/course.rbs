@@ -18,7 +18,7 @@ module DopeSheet
       def initialize: (Speed | Hand told) -> void
 
       # How the clock gets to a scene's cues while the film goes through `range`.
-      def passes: (Range[Float?] range) -> Array[Landing | Pass]
+      def passes: (Range[Float | Integer | nil] range) -> Array[Landing | Pass]
 
       private def during: (Range[Float] film) -> Array[Landing | Pass]
 

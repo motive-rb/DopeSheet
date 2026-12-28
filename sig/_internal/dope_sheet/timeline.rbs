@@ -7,6 +7,6 @@ module DopeSheet
 
     private def position: (untyped name) -> Integer
 
-    private def current: (Float time) -> untyped
+    private def current: (Float | Integer time) -> untyped
   end
 end

@@ -9,7 +9,7 @@ module DopeSheet
     # Something that works out cues for each range that's asked about.
     interface _Given
       # The cues that fall in `range`, in any order. Some can fall just outside it.
-      def given: (Range[Float?] range) -> Array[Cue]
+      def given: (Range[Float | Integer | nil] range) -> Array[Cue]
     end
 
     # Cues that are worked out for each range that's asked about, since a clock can
@@ -24,7 +24,7 @@ module DopeSheet
 
       # The cues that fall in `range`, in order; of cues at one time, or within a
       # microsecond of each other, in the order they're given.
-      def cues_in: (Range[Float?] range) -> Array[Cue]
+      def cues_in: (Range[Float | Integer | nil] range) -> Array[Cue]
 
       # These with `cue` too, after any of these that fall at its time.
       def add: (Cue cue) -> Mix
