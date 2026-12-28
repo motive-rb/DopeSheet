@@ -10,7 +10,8 @@ module DopeSheet
   end
 
   # What every part of DopeSheet's can do. A part of yours only has to answer `at`,
-  # but include this too, and it can go on a Clock as they do, and have cues.
+  # and `cues_in` too when it has cues. Include this in its class, and it also has
+  # `on`.
   module Part : _Part
     # The part as `clock` runs it, to slow it down, stop it, run it backward, or play
     # it again:
@@ -26,13 +27,11 @@ module DopeSheet
     def on: (Clock | Sheet::Start clock) -> _Part
 
     # The part's cues that fall in `range`: none, unless its class says otherwise, as
-    # Sheet does. When something of yours both moves and sounds, include this module
-    # in its class, and define `cues_in` there. Then a Sheet that it's on gives its
-    # cues with the others, and so does a Clock:
+    # Sheet does. When something of yours both moves and sounds, define `cues_in` in
+    # its class, whether or not the class includes this module. Then a Sheet that it's
+    # on gives its cues with the others, and so does a Clock:
     #
     #     class Hopper
-    #       include DopeSheet::Part
-    #
     #       HOP = DopeSheet::Sheet.new
     #         .put(:height, DopeSheet::Tween.new(from: 10.0, to: 0.0, duration: 0.5))
     #         .cue(0.5, :thud)

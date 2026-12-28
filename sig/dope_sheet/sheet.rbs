@@ -61,8 +61,8 @@ module DopeSheet
     # you put the part at another time, and they go when you put something else under
     # its name. Don't cue them on the film as well, or each comes twice.
     #
-    # A part of yours brings its cues too, when its class includes Part and defines
-    # `cues_in`, as Part#cues_in shows.
+    # A part of yours brings its cues too, when it answers `cues_in`, as Part#cues_in
+    # shows.
     #
     # Before a part starts, the sheet asks it about times below 0. A Tween is where it
     # starts from then, and a Track that hasn't arrived answers `nil`. A cue that a scene

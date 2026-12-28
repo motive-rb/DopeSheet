@@ -9,17 +9,17 @@ module DopeSheet
 
       SILENT: Array[Class]
 
-      # What gives the cues of `part`: nothing, when it's one of DopeSheet's that has
-      # none.
+      # What gives the cues of `part`: nothing, when it doesn't answer `cues_in`, or is
+      # one of DopeSheet's that has none.
       def self.of: (untyped part) -> voice
 
       # The cues that `part` answers.
-      def self.new: (part: Part) -> instance
+      def self.new: (part: Clock::_Cued) -> instance
 
-      def initialize: (part: Part) -> void
+      def initialize: (part: Clock::_Cued) -> void
 
       # The part that has the cues.
-      attr_reader part: Part
+      attr_reader part: Clock::_Cued
 
       # The part's cues in `range` and a hair more, since a part of the caller's may not
       # count a cue within a microsecond of an end as one that falls there.
@@ -28,6 +28,8 @@ module DopeSheet
       # The row of cues named `name`, if there's any. It has to ask the part for all its
       # cues to know.
       def rows: (Symbol name) -> Array[_Row]
+
+      private def self.sounds?: (untyped part) -> boolish
     end
   end
 end

@@ -8,8 +8,7 @@ module DopeSheet
     module Voice
       def self.of(part) = case part
         when Sheet, Clocked then part.heard
-        when Part then Guest.of(part)
-        else CueList::NONE
+        else Guest.of(part)
       end
 
       def cues = cues_in(nil..)

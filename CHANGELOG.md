@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A part of yours that answers `cues_in` brings its cues along on a `DopeSheet::Sheet` and on a `DopeSheet::Clock`, whatever its class includes. The cues used to be left out unless the class included `DopeSheet::Part`. If your code cues them on the sheet as well, take that out, or each comes twice.
+
 ## [0.7.2] - 2026-12-28
 
 ### Added

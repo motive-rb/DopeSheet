@@ -12,7 +12,9 @@ module DopeSheet
       SILENT = [Dial, Fade, Timeline, Track, Track::Channel, Tween].freeze
       private_constant :SILENT
 
-      def self.of(part) = SILENT.include?(part.class) ? CueList::NONE : new(part:)
+      def self.of(part) = sounds?(part) ? new(part:) : CueList::NONE
+
+      private_class_method def self.sounds?(part) = defined?(part.cues_in) && !SILENT.include?(part.class)
 
       def initialize(part:)
         @known = {}

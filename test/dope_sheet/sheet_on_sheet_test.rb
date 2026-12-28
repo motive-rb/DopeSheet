@@ -3,6 +3,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+require "delegate"
 require "dope_sheet"
 
 class SheetOnSheetTest < Minitest::Test
@@ -31,6 +32,13 @@ class SheetOnSheetTest < Minitest::Test
     def at(time) = (time % 1.0) * 10
 
     def cues_in(range) = thuds.select { range.cover?(it.time) }
+  end
+
+  # Another performer, whose class includes nothing of DopeSheet's.
+  Tapper = Struct.new(:taps) do
+    def at(time) = taps.count { it <= time }
+
+    def cues_in(range) = taps.select { range.cover?(it) }.map { DopeSheet::Cue.new(time: it, name: :tap) }
   end
 
   # A part that only answers `at`, as any object can.
@@ -93,6 +101,17 @@ class SheetOnSheetTest < Minitest::Test
     assert_equal [1.5, 2.5, 3.5], sheet.cues.map(&:time)
     assert_equal [2.0], sheet.cues_in(1.6..2.5).map { it.details[:due] }
   end
+
+  def test_whatever_answers_cues_in_brings_its_cues_along
+    tapper = Tapper.new([1.0, 2.0])
+    late = Sheet.new.put(:tapper, tapper, at: 0.5)
+
+    assert_equal [[1.0, 2.0], [1.5, 2.5], [3.0, 5.0]], [Sheet.new.put(:tapper, tapper), late, late.on(HALF)].map { |sheet| sheet.cues.map(&:time) }
+    assert_equal [2.0, 4.0], DopeSheet::Clocked.new(part: tapper, clock: HALF).cues_in(0.0..9.0).map(&:time)
+    assert_equal [2.5, { tapper: 2 }], [late.latest(:tap, 3.0).time, late.at(3.0)]
+  end
+
+  def test_a_scene_in_a_wrapper_keeps_its_cues = assert_equal [8.2], Sheet.new.put(:hook, SimpleDelegator.new(HOOK), at: 7.0).cues.map(&:time)
 
   def test_a_part_that_never_said_what_its_cues_are_has_none
     wheel = Struct.new(:turns) do
