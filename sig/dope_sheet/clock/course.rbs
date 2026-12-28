@@ -32,7 +32,7 @@ module DopeSheet
 
       private def frame: (Integer index) -> Footage
 
-      private def runs: (Stretch | Steady stretch) -> Array[Run]
+      private def runs: (Reel::stretch stretch) -> Array[Run]
     end
   end
 end

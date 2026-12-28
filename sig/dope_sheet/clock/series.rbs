@@ -34,9 +34,6 @@ module DopeSheet
       # How steep the curve is at each place.
       def slope: () -> Series
 
-      # A curve that's as steep at each place as this one is high.
-      def integral: () -> Series
-
       private def strongest_last: (Float blur) -> Integer
     end
   end

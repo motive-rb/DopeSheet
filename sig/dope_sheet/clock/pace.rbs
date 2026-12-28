@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # An arc whose numbers are how fast the scene's time runs, so that what goes by is
+    # the area under the parabola.
+    class Pace < Arc
+      # How much of the scene's time goes by along the arc at the speed `number`.
+      def seconds: (Float number) -> Float
+
+      # Which way the scene's time goes at `time`.
+      def way_at: (Float time) -> Integer?
+
+      private def reach: (Float time) -> Float
+
+      private def later: (Float time) -> Float
+
+      private def share: (Float later) -> Float
+
+      private def average: (Float share) -> Float
+
+      private def climb: (Float share) -> Float
+
+      private def steepness: () -> Float
+    end
+  end
+end

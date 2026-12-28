@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # Something with two ends.
+    interface _Ends
+      # Where it starts.
+      def first: () -> Point
+
+      # Where it ends.
+      def last: () -> Point
+    end
+
+    # Something that goes from one point to another.
+    module Bounded : _Ends
+      # When it starts and ends.
+      def window: () -> Window
+
+      # How many seconds of the film it lasts.
+      def length: () -> Float
+
+      # How far the number gets from its start to its end.
+      def rise: () -> Float
+
+      # The number halfway between the one it starts at and the one it ends at.
+      def level: () -> Float
+
+      # The end that's nearest 0, from which a clock counts. The other can be so far away
+      # that nothing could be told apart from there.
+      def near: () -> Point
+    end
+  end
+end

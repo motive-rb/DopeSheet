@@ -1,0 +1,71 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # What each kind of Arc makes of its numbers.
+    interface _Arched
+      # How far the scene's time has got along the arc by `time`, counted from any time in
+      # it.
+      def reach: (Float time) -> Float
+
+      # How far off a clock would be, in seconds of the scene, if the arc's numbers were
+      # off by `number`.
+      def seconds: (Float number) -> Float
+
+      # Which way the scene's time goes at `time`: 1 for forward, -1 for backward, and 0
+      # when it stands still.
+      def way_at: (Float time) -> Integer?
+    end
+
+    # What a clock sees of a part between two times: its numbers at both and in the
+    # middle, and the parabola through the three.
+    class Arc < Data
+      include Bounded
+
+      include _Arched
+
+      LATER: Float
+
+      # The arc from the first of `ends` to the last, through `view`.
+      def self.across: (Array[Point] ends, View view) -> Arc
+
+      # The arc through `first`, `middle`, and `last`.
+      def self.new: (view: View, first: Point, middle: Point, last: Point) -> instance
+
+      def initialize: (view: View, first: Point, middle: Point, last: Point) -> void
+
+      # What the clock looks at.
+      attr_reader view: View
+
+      # Where the arc starts.
+      attr_reader first: Point
+
+      # Where it is halfway through its time.
+      attr_reader middle: Point
+
+      # Where it ends.
+      attr_reader last: Point
+
+      # The arc as two.
+      def halves: () -> Array[Arc]
+
+      # The times from each look to the next, for finding out where time turns round.
+      def legs: () -> Array[Range[Float]]
+
+      # When the scene's time may turn round, or stop, along the arc.
+      def turns: () -> Array[Float]
+
+      # How much of the scene's time goes by from `from` to `to`, along the arc.
+      def gone: (Float from, Float to) -> Float
+
+      # How far the middle is from halfway between the ends' numbers.
+      def bend: () -> Float
+
+      # Whether the arc is too short to look at more closely.
+      def short?: () -> bool
+
+      private def looks: () -> Array[Point]
+    end
+  end
+end

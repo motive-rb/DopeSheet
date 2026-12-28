@@ -26,7 +26,7 @@ module DopeSheet
 
       def on_from(index) = @corners.on_from(index)
 
-      def stretches(index) = @stretches[index] ||= Sketch.of(@part, window(index)).looks.map { @teller.stretch(it) }
+      def stretches(index) = @stretches[index] ||= @teller.stretches(View.new(part: @part, window: window(index)))
 
       private def indexes(*times) = Moment.span(times.map { index(it) }.sort)
 

@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # A part in one window, as though it went on past the window's end the way it was
+    # going.
+    class View < Data
+      EARLY: Float
+
+      # `part` in `window`.
+      def self.new: (part: _Part, window: Window) -> instance
+
+      def initialize: (part: _Part, window: Window) -> void
+
+      # The part.
+      attr_reader part: _Part
+
+      # When the clock looks at it.
+      attr_reader window: Window
+
+      # The part's number at `time`.
+      def at: (Float time) -> untyped
+
+      # The first point in the window, and the last.
+      def ends: () -> Array[Point]
+
+      # The times from each of `looks` to the next, no later than the part itself is there
+      # to see.
+      def legs: (Array[Point] looks) -> Array[Range[Float]]
+
+      private def seen: (Float time) -> Float
+
+      private def latest: () -> Float
+
+      private def further: (Float time) -> Float
+
+      private def limit: () -> Float
+
+      private def mirrored: (Float time) -> Float
+    end
+  end
+end

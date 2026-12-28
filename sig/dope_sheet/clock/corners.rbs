@@ -25,6 +25,8 @@ module DopeSheet
 
       FOREVER: Float
 
+      APART: Float
+
       TICK: Float
 
       # The corners of `part`, or Ticks when it can't say.
@@ -53,7 +55,7 @@ module DopeSheet
       # The numbers of the windows after the one numbered `number`, in order.
       def on_from: (Integer number) -> Enumerator[Integer, untyped]
 
-      private def next_after: (Float time) -> Integer
+      private def self.apart: (Array[Float] times) -> Array[Float]
 
       private def last: () -> Integer
     end

@@ -8,6 +8,8 @@ module DopeSheet
     class Hand
       attr_reader :reel
 
+      def self.stretches(view) = Sketch.of(view.part, view.window).looks.map { stretch(it) }
+
       def self.stretch(look) = look.curve.then { |travel| Stretch.of(look.window, travel.slope, travel) }
 
       def initialize(part)

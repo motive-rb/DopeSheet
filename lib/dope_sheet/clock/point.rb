@@ -10,7 +10,9 @@ module DopeSheet
       HAIR = 1e-10
       private_constant :HAIR
 
-      def self.of(part, time) = part.at(time).then { |number| number?(number) && new(time:, number:) }
+      def self.of(part, time) = part.at(time).then { |number| number?(number) && new(time:, number: number.to_f) }
+
+      def self.halfway(points) = points.sum(0.0, &:time) / points.size
 
       private_class_method def self.number?(answer) = answer.is_a?(Numeric) || raise(TypeError, "a clock is told by a part that answers a number, and this one answers #{answer.inspect}")
 
@@ -18,7 +20,9 @@ module DopeSheet
 
       def way_to(number) = at?(number) ? 0 : side(number)
 
-      def rise(other) = (other.number - number).abs
+      def to(other) = other.number - number
+
+      def rise(other) = to(other).abs
 
       private def side(number) = (number > self.number) ? 1 : -1
     end

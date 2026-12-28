@@ -6,15 +6,15 @@ module DopeSheet
     # What a clock says all through one Stretch.
     class Reading < Data
       # The reading of a clock that has the number of `point` at its time, in `stretch`.
-      def self.from: (Point point, Stretch | Steady stretch) -> Reading
+      def self.from: (Point point, Reel::stretch stretch) -> Reading
 
       # The reading of a clock that's at `level` at the time `since`, in `stretch`.
-      def self.new: (stretch: Stretch | Steady, since: Float, level: Float) -> instance
+      def self.new: (stretch: Reel::stretch, since: Float, level: Float) -> instance
 
-      def initialize: (stretch: Stretch | Steady, since: Float, level: Float) -> void
+      def initialize: (stretch: Reel::stretch, since: Float, level: Float) -> void
 
       # The stretch of the film.
-      attr_reader stretch: Stretch | Steady
+      attr_reader stretch: Reel::stretch
 
       # A time in it.
       attr_reader since: Float

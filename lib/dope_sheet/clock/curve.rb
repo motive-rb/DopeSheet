@@ -15,8 +15,6 @@ module DopeSheet
       def zeros = Zeros.new(series:).to_a.map { lens.time(it) }
 
       def slope = with(series: series.slope.scaled(lens.rate))
-
-      def integral = with(series: series.integral.scaled(lens.half))
     end
   end
 end

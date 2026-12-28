@@ -18,8 +18,6 @@ module DopeSheet
 
       def slope = with(terms: Slopes.new(terms:).to_a)
 
-      def integral = with(terms: Areas.new(terms:).to_a)
-
       private def strongest_last(blur) = terms.rindex { it.abs > blur } || 0
     end
   end

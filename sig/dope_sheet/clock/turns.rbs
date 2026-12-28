@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module DopeSheet
+  class Clock
+    # When the way that the scene's time goes changes along an arc.
+    class Turns < Data
+      # The turns along `arc`.
+      def self.new: (arc: Arc) -> instance
+
+      def initialize: (arc: Arc) -> void
+
+      # What the clock sees.
+      attr_reader arc: Arc
+
+      # Each time that it changes, in order. One look tells the way it goes from the next,
+      # so two turns between a look and the next go unseen.
+      def to_a: () -> Array[Float]
+
+      private def change: (Range[Float] leg, Integer? way) -> Float?
+
+      private def way_at: (Float time) -> Integer?
+    end
+  end
+end

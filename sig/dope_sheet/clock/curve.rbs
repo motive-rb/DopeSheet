@@ -30,9 +30,6 @@ module DopeSheet
 
       # How fast the curve rises at each time, in a second.
       def slope: () -> Curve
-
-      # A curve that rises as fast at each time as this one is high.
-      def integral: () -> Curve
     end
   end
 end
