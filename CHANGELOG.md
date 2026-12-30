@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.4] - 2026-12-30
+
 ### Added
 
 - DopeSheet is on RubyGems.org: run `gem install dope_sheet`, or `bundle add dope_sheet` in a project with a `Gemfile`.
@@ -298,7 +300,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DopeSheet::Typist` says when each key of a string falls as someone types it, in a rhythm that a seed repeats.
 - `DopeSheet::Ease` has Robert Penner's easing curves by name, and takes any lambda as a curve.
 
-[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.16.3...HEAD
+[Unreleased]: https://github.com/motive-rb/DopeSheet/compare/v0.16.4...HEAD
+[0.16.4]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.16.4
 [0.16.3]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.16.3
 [0.16.2]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.16.2
 [0.16.1]: https://github.com/motive-rb/DopeSheet/releases/tag/v0.16.1
