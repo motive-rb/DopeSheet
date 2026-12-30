@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- DopeSheet is on RubyGems.org: run `gem install dope_sheet`, or `bundle add dope_sheet` in a project with a `Gemfile`.
+
 ## [0.16.3] - 2026-12-28
 
 ### Fixed
